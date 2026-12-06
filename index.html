@@ -1538,6 +1538,196 @@
             text-align: right;
         }
 
+        /* Slide 08 Option A: Blueprint Split */
+        .te-a-layout {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 36px;
+            flex: 1;
+            min-height: 0;
+            margin: 24px 0 8px;
+        }
+
+        .te-a-stage {
+            position: relative;
+            background: radial-gradient(ellipse at 50% 48%, #ffffff 0%, #eaedf3 75%, #dfe4ed 100%);
+            border: 1px solid var(--te-line);
+            border-radius: 22px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .te-a-stage > img {
+            width: 88%;
+            height: 82%;
+            object-fit: contain;
+            filter: drop-shadow(0 18px 24px rgba(15, 20, 35, 0.22));
+        }
+
+        .te-a-inset {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 240px;
+            height: 155px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid var(--te-line);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 28px rgba(17, 19, 27, 0.12);
+        }
+
+        .te-a-inset img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .te-a-table {
+            background: var(--te-surface);
+            border: 1px solid var(--te-line);
+            border-radius: 22px;
+            padding: 32px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .te-a-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 17px 0;
+            border-bottom: 1px solid var(--te-line);
+            gap: 18px;
+        }
+
+        .te-a-row:last-child {
+            border-bottom: none;
+        }
+
+        /* Slide 09: Animated Payload & Liquid Battery (TE Light) */
+        .te-cap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            flex: 1;
+            min-height: 0;
+            margin: 26px 0 8px;
+        }
+
+        .te-cap-card {
+            background: var(--te-surface);
+            border: 1px solid var(--te-line);
+            border-radius: 24px;
+            padding: 34px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .te-cap-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            border-bottom: 1.5px solid var(--te-ink);
+        }
+
+        .te-cap-head h3 {
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--te-ink);
+        }
+
+        .te-cap-viz {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 18px 0;
+            background: var(--te-bg);
+            border: 1px solid var(--te-line);
+            border-radius: 18px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .te-cap-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .te-cap-stat {
+            background: var(--te-bg);
+            border: 1px solid var(--te-line);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .te-cap-stat small {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            color: var(--te-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .te-cap-stat strong {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--te-ink);
+        }
+
+        @keyframes waveSlide {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-200px); }
+        }
+        @keyframes waveSlideSlow {
+            0%   { transform: translateX(-200px); }
+            100% { transform: translateX(0); }
+        }
+        .bat-wave-front {
+            animation: waveSlide 3.4s linear infinite;
+        }
+        .bat-wave-back {
+            animation: waveSlideSlow 5.2s linear infinite;
+        }
+
+        @keyframes loadFloat1 {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-6px); }
+        }
+        @keyframes loadFloat2 {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-10px); }
+        }
+        @keyframes loadMeterSweep {
+            0%   { transform: scaleX(0.18); }
+            50%  { transform: scaleX(1); }
+            100% { transform: scaleX(0.18); }
+        }
+        .cargo-box-1 { animation: loadFloat1 3.2s ease-in-out infinite; }
+        .cargo-box-2 { animation: loadFloat2 3.2s ease-in-out infinite 0.35s; }
+        .cargo-meter-bar {
+            transform-origin: left;
+            animation: loadMeterSweep 4.4s var(--ease-expo) infinite;
+        }
+
         .te-three-cols {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -2590,7 +2780,7 @@
                 <div class="slide-pad" style="justify-content:center;">
                     <header class="top-bar reveal d1" style="position:absolute;top:54px;left:96px;right:96px;">
                         <span class="section-pill"><span class="pill-dot"></span>02 · O PROBLEMA</span>
-                        <span class="brand-mini">02 / 16</span>
+                        <span class="brand-mini">02 / 17</span>
                     </header>
 
                     <div style="margin-top:32px;">
@@ -2683,7 +2873,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>02 · IMPACTO NA OPERAÇÃO</span>
-                        <span class="brand-mini">03 / 16</span>
+                        <span class="brand-mini">03 / 17</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -2750,7 +2940,7 @@
                 <div class="slide-pad" style="position: relative; z-index: 3;">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>03 · A SOLUÇÃO</span>
-                        <span class="brand-mini">04 / 16</span>
+                        <span class="brand-mini">04 / 17</span>
                     </header>
 
                     <div class="sol-cine-header">
@@ -2803,7 +2993,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>03 · FUNCIONAMENTO NA PRÁTICA</span>
-                        <span class="brand-mini">05 / 16</span>
+                        <span class="brand-mini">05 / 17</span>
                     </header>
 
                     <div class="aaxion-shell">
@@ -2873,7 +3063,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>04 · APLICAÇÕES</span>
-                        <span class="brand-mini">06 / 16</span>
+                        <span class="brand-mini">06 / 17</span>
                     </header>
 
                     <div class="apps-header-row">
@@ -3052,7 +3242,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>04 · CENÁRIO OPERACIONAL</span>
-                        <span class="brand-mini">07 / 16</span>
+                        <span class="brand-mini">07 / 17</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -3125,14 +3315,13 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 08: ESPECIFICAÇÕES TÉCNICAS — FÍSICAS (TEENAGE ENGINEERING STYLE)
-                 Clean Light Industrial + Top & Angled CAD Renders
+                 SLIDE 08: ESPECIFICAÇÕES TÉCNICAS — FÍSICAS (OPÇÃO A: BLUEPRINT SPLIT)
                  =================================================== -->
             <section class="slide slide-te" aria-label="08 Especificações Técnicas Físicas">
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — CHASSI</span>
-                        <span class="brand-mini">08 / 16</span>
+                        <span class="brand-mini">08 / 17</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -3142,55 +3331,196 @@
                         </h2>
                     </div>
 
-                    <div class="te-layout">
-                        <div class="te-photos reveal-card d3">
-                            <div class="te-photo-box">
-                                <img src="assets/fusion_top_cutaway.png" alt="Vista superior completa do Eletron AGV no Fusion 360">
-                                <span class="te-caption">VISTA SUPERIOR · LAYOUT INTERNO (FUSION 360)</span>
-                                <span class="te-dim-badge">707 × 515 mm</span>
+                    <div class="te-a-layout">
+                        <div class="te-a-stage reveal-card d3">
+                            <span class="te-caption">VISTA SUPERIOR · FUSION 360</span>
+                            <img src="assets/fusion_top_cutaway.png" alt="Vista superior completa do Eletron AGV no Fusion 360">
+                            <div style="position:absolute; bottom:20px; left:22px; display:flex; gap:10px;">
+                                <span class="te-dim-badge" style="position:static;">707 × 515 × 271 mm</span>
+                                <span class="te-dim-badge" style="position:static; background:#fff; color:var(--te-ink); border:1px solid var(--te-line);">BITOLA 468 mm</span>
                             </div>
-                            <div class="te-photo-box">
+                            <div class="te-a-inset">
                                 <img src="assets/fusion_iso_detail.png" alt="Vista isométrica completa do Eletron AGV no Fusion 360">
-                                <span class="te-caption">TRAÇÃO 3:1, SENSORES &amp; ELETRÔNICA</span>
-                                <span class="te-dim-badge">ALT. 271 mm · BITOLA 468 mm</span>
                             </div>
                         </div>
 
-                        <div class="te-spec-panel reveal-card d4">
-                            <div class="te-hero-metrics">
-                                <div class="te-metric-box">
-                                    <small>Dimensões (C×L×A)</small>
-                                    <span class="te-spec-val">707×515×271 mm</span>
-                                </div>
-                                <div class="te-metric-box">
-                                    <small>Peso Próprio</small>
-                                    <span class="te-spec-val">~18 kg</span>
-                                </div>
-                                <div class="te-metric-box accent">
-                                    <small>Carga Útil (3:1)</small>
-                                    <span class="te-spec-val" style="color:var(--cobalt);">Até 60 kg</span>
-                                </div>
+                        <div class="te-a-table reveal-card d4">
+                            <div class="te-a-row">
+                                <span class="te-spec-key">Dimensões (C × L × A)</span>
+                                <span class="te-spec-val">707 × 515 × 271 mm</span>
                             </div>
-
-                            <div>
-                                <div class="te-spec-row">
-                                    <span class="te-spec-key">Estrutura / Chassi</span>
-                                    <span class="te-spec-val">Chapas metálicas + suportes 3D</span>
-                                </div>
-                                <div class="te-spec-row">
-                                    <span class="te-spec-key">Tração &amp; Rodagem</span>
-                                    <span class="te-spec-val">Diferencial · 2× Rodas 6" (152 mm)</span>
-                                </div>
-                                <div class="te-spec-row">
-                                    <span class="te-spec-key">Acoplamento Motriz</span>
-                                    <span class="te-spec-val">2× REV NEO v1.1 (redução 3:1)</span>
-                                </div>
-                                <div class="te-spec-row">
-                                    <span class="te-spec-key">Alimentação</span>
-                                    <span class="te-spec-val">Bateria 12 V / 18 Ah (216 Wh)</span>
-                                </div>
+                            <div class="te-a-row">
+                                <span class="te-spec-key">Bitola (Entre Rodas)</span>
+                                <span class="te-spec-val" style="color:var(--cobalt);">468 mm</span>
+                            </div>
+                            <div class="te-a-row">
+                                <span class="te-spec-key">Peso Próprio</span>
+                                <span class="te-spec-val">~18 kg (chassi + bateria)</span>
+                            </div>
+                            <div class="te-a-row">
+                                <span class="te-spec-key">Estrutura / Chassi</span>
+                                <span class="te-spec-val">Chapas metálicas + suportes 3D</span>
+                            </div>
+                            <div class="te-a-row">
+                                <span class="te-spec-key">Tração &amp; Rodagem</span>
+                                <span class="te-spec-val">Diferencial · 2× Rodas 6" (152 mm)</span>
+                            </div>
+                            <div class="te-a-row">
+                                <span class="te-spec-key">Acoplamento Motriz</span>
+                                <span class="te-spec-val">2× REV NEO v1.1 (redução 3:1)</span>
+                            </div>
+                            <div class="te-a-row">
+                                <span class="te-spec-key">Controle Embarcado</span>
+                                <span class="te-spec-val">Raspberry Pi 4B + ESP32</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 09: CAPACIDADE DE CARGA & BATERIA (TE LIGHT ANIMADO)
+                 =================================================== -->
+            <section class="slide slide-te" aria-label="09 Capacidade de Carga e Bateria">
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>05 · CAPACIDADE &amp; ENERGIA</span>
+                        <span class="brand-mini">09 / 17</span>
+                    </header>
+
+                    <div style="margin-top: 12px;">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Capacidade de carga</span>
+                            <span class="blur-word d2">e</span>
+                            <span class="blur-word d3 serif-it">autonomia energética.</span>
+                        </h2>
+                    </div>
+
+                    <div class="te-cap-grid">
+                        <!-- LEFT: ANIMATED PAYLOAD CAPACITY -->
+                        <article class="te-cap-card reveal-card d2">
+                            <div class="te-cap-head">
+                                <h3>Capacidade de Carga</h3>
+                                <span class="te-dim-badge" style="position:static; background:#eef2ff; color:var(--cobalt); border:1px solid rgba(79,107,255,0.28);">ATÉ 60 KG</span>
+                            </div>
+
+                            <div class="te-cap-viz">
+                                <svg viewBox="0 0 560 280" width="560" height="280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Floor line -->
+                                    <line x1="60" y1="224" x2="500" y2="224" stroke="rgba(17,19,27,0.18)" stroke-width="2" stroke-dasharray="6 4"/>
+                                    <!-- AGV Side Silhouette -->
+                                    <rect x="130" y="164" width="300" height="46" rx="12" fill="#11131b"/>
+                                    <rect x="150" y="174" width="260" height="10" rx="5" fill="#2c3347"/>
+                                    <!-- Drive wheel + caster -->
+                                    <circle cx="280" cy="206" r="24" fill="#2c3347" stroke="#11131b" stroke-width="4"/>
+                                    <circle cx="280" cy="206" r="9" fill="#4f6bff"/>
+                                    <circle cx="164" cy="214" r="10" fill="#7d8598"/>
+                                    <circle cx="396" cy="214" r="10" fill="#7d8598"/>
+
+                                    <!-- Animated KLT Payload Crates -->
+                                    <g class="cargo-box-1">
+                                        <rect x="168" y="106" width="108" height="52" rx="8" fill="#4f6bff" stroke="#11131b" stroke-width="2"/>
+                                        <line x1="184" y1="122" x2="260" y2="122" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round"/>
+                                        <text x="222" y="144" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="600">30 KG</text>
+                                    </g>
+                                    <g class="cargo-box-2">
+                                        <rect x="284" y="106" width="108" height="52" rx="8" fill="#7b61ff" stroke="#11131b" stroke-width="2"/>
+                                        <line x1="300" y1="122" x2="376" y2="122" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round"/>
+                                        <text x="338" y="144" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="600">+30 KG</text>
+                                    </g>
+
+                                    <!-- Dynamic Load Meter -->
+                                    <text x="80" y="42" fill="#4e5669" font-family="JetBrains Mono" font-size="12" letter-spacing="1.5">RESERVA DE TRAÇÃO · REDUÇÃO 3:1</text>
+                                    <text x="480" y="42" text-anchor="end" fill="#4f6bff" font-family="JetBrains Mono" font-size="13" font-weight="600">0 → 60 KG</text>
+                                    <rect x="80" y="54" width="400" height="10" rx="5" fill="rgba(17,19,27,0.1)"/>
+                                    <rect x="80" y="54" width="330" height="10" rx="5" fill="url(#loadGrad)" class="cargo-meter-bar"/>
+                                    <defs>
+                                        <linearGradient id="loadGrad" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#4f6bff"/>
+                                            <stop offset="100%" stop-color="#14b87a"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+
+                            <div class="te-cap-stats">
+                                <div class="te-cap-stat">
+                                    <small>Carga Útil</small>
+                                    <strong style="color:var(--cobalt);">Até 60 kg</strong>
+                                </div>
+                                <div class="te-cap-stat">
+                                    <small>Redução Motriz</small>
+                                    <strong>3:1 · 2× NEO</strong>
+                                </div>
+                                <div class="te-cap-stat">
+                                    <small>Margem (Piso Plano)</small>
+                                    <strong>Fator ~2×</strong>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- RIGHT: ANIMATED LIQUID BATTERY -->
+                        <article class="te-cap-card reveal-card d3">
+                            <div class="te-cap-head">
+                                <h3>Capacidade da Bateria</h3>
+                                <span class="te-dim-badge" style="position:static; background:#e8faf3; color:#0b7a4e; border:1px solid rgba(20,227,144,0.4);">12 V · 18 AH</span>
+                            </div>
+
+                            <div class="te-cap-viz">
+                                <svg viewBox="0 0 560 280" width="560" height="280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <clipPath id="batteryLiquidClip">
+                                            <rect x="172" y="64" width="216" height="176" rx="14"/>
+                                        </clipPath>
+                                        <linearGradient id="liqGradFront" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#14e390"/>
+                                            <stop offset="100%" stop-color="#4f6bff"/>
+                                        </linearGradient>
+                                        <linearGradient id="liqGradBack" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="rgba(79,107,255,0.55)"/>
+                                            <stop offset="100%" stop-color="rgba(123,97,255,0.75)"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Battery Terminals -->
+                                    <rect x="204" y="34" width="42" height="20" rx="5" fill="#11131b"/>
+                                    <rect x="314" y="34" width="42" height="20" rx="5" fill="#ff4d5a"/>
+                                    <text x="225" y="48" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="12" font-weight="700">−</text>
+                                    <text x="335" y="48" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="12" font-weight="700">+</text>
+
+                                    <!-- Battery Outer Shell -->
+                                    <rect x="164" y="54" width="232" height="196" rx="20" fill="#ffffff" stroke="#11131b" stroke-width="4"/>
+
+                                    <!-- Animated Liquid Waves inside Battery -->
+                                    <g clip-path="url(#batteryLiquidClip)">
+                                        <rect x="164" y="54" width="232" height="196" fill="#f3f5fa"/>
+                                        <!-- Back Wave -->
+                                        <path class="bat-wave-back" fill="url(#liqGradBack)" d="M160 112 Q 210 96, 260 112 T 360 112 T 460 112 T 560 112 T 660 112 L 660 260 L 160 260 Z"/>
+                                        <!-- Front Wave -->
+                                        <path class="bat-wave-front" fill="url(#liqGradFront)" d="M160 116 Q 210 132, 260 116 T 360 116 T 460 116 T 560 116 T 660 116 L 660 260 L 160 260 Z"/>
+                                    </g>
+
+                                    <!-- Center Energy Label -->
+                                    <text x="280" y="170" text-anchor="middle" fill="#ffffff" font-family="Outfit" font-size="40" font-weight="800" style="text-shadow:0 2px 10px rgba(17,19,27,0.35);">216 Wh</text>
+                                    <text x="280" y="196" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-family="JetBrains Mono" font-size="13" letter-spacing="1.5">BANCO 12 V / 18 AH</text>
+                                </svg>
+                            </div>
+
+                            <div class="te-cap-stats">
+                                <div class="te-cap-stat">
+                                    <small>Energia Total</small>
+                                    <strong style="color:#0b7a4e;">216 Wh</strong>
+                                </div>
+                                <div class="te-cap-stat">
+                                    <small>Autonomia*</small>
+                                    <strong>4 a 6 h</strong>
+                                </div>
+                                <div class="te-cap-stat">
+                                    <small>Recarga*</small>
+                                    <strong>4 a 5 h (4 A)</strong>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </section>
@@ -3202,7 +3532,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — OPERAÇÃO</span>
-                        <span class="brand-mini">09 / 16</span>
+                        <span class="brand-mini">10 / 17</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -3324,7 +3654,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · ARQUITETURA E ENGENHARIA</span>
-                        <span class="brand-mini">10 / 16</span>
+                        <span class="brand-mini">11 / 17</span>
                     </header>
 
                     <div>
@@ -3437,7 +3767,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · COMO FOI CONSTRUÍDO</span>
-                        <span class="brand-mini">11 / 16</span>
+                        <span class="brand-mini">12 / 17</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -3511,7 +3841,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · INTERFACE &amp; SUPERVISÃO</span>
-                        <span class="brand-mini">12 / 16</span>
+                        <span class="brand-mini">13 / 17</span>
                     </header>
 
                     <div class="monitor-layout">
@@ -3559,7 +3889,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>07 · DIFERENCIAIS COMPETITIVOS</span>
-                        <span class="brand-mini">13 / 16</span>
+                        <span class="brand-mini">14 / 17</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -3636,7 +3966,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08 · SEGURANÇA &amp; CONFIABILIDADE</span>
-                        <span class="brand-mini">14 / 16</span>
+                        <span class="brand-mini">15 / 17</span>
                     </header>
 
                     <div class="safety-top-center">
@@ -3686,7 +4016,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>08 · TRANSPARÊNCIA TÉCNICA</span>
-                        <span class="brand-mini">15 / 16</span>
+                        <span class="brand-mini">16 / 17</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -3755,7 +4085,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>09 · NOSSA PROPOSTA</span>
-                        <span class="brand-mini">16 / 16</span>
+                        <span class="brand-mini">17 / 17</span>
                     </header>
 
                     <div class="closing-grid">
