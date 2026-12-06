@@ -115,6 +115,7 @@
             opacity: 0;
             pointer-events: none;
             background: var(--slide-bg, #fff);
+            contain: layout style paint;
         }
 
         .slide.active,
@@ -2299,9 +2300,77 @@
             stroke-dasharray: 8 8;
             animation: dataFlow 1.2s linear infinite;
         }
+
+        /* ===========================================
+           PRELOADER GATE (LOCKS NAV UNTIL 100% READY)
+           =========================================== */
+        .deck-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            background: radial-gradient(ellipse 70% 50% at 50% 48%, #0e1635 0%, #05060d 65%, #03040a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: opacity 0.48s var(--ease-expo), visibility 0.48s var(--ease-expo);
+        }
+
+        .deck-preloader.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        html.instant-render .deck-preloader {
+            display: none;
+        }
+
+        .preloader-brand {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            color: #ffffff;
+            text-shadow: 0 0 28px rgba(79, 107, 255, 0.45);
+        }
+
+        .preloader-bar-wrap {
+            width: 320px;
+            height: 3px;
+            border-radius: 999px;
+            background: rgba(140, 160, 255, 0.16);
+            overflow: hidden;
+        }
+
+        .preloader-bar-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cobalt), var(--violet), #14e390);
+            transition: width 0.18s ease-out;
+        }
+
+        .preloader-status {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            color: var(--lavender);
+            text-transform: uppercase;
+        }
     </style>
 </head>
 <body>
+    <!-- Preloader Gate: blocks slide navigation until fonts & all images are decoded -->
+    <div class="deck-preloader" id="deckPreloader" role="status" aria-live="polite">
+        <div class="preloader-brand">ELETRON AGV</div>
+        <div class="preloader-bar-wrap">
+            <div class="preloader-bar-fill" id="preloaderBarFill"></div>
+        </div>
+        <div class="preloader-status" id="preloaderStatus">CARREGANDO RECURSOS · 0%</div>
+    </div>
+
     <!-- Top Progress Bar -->
     <div class="progress-track" aria-hidden="true">
         <div class="progress-fill" id="progressFill"></div>
@@ -3658,6 +3727,7 @@
                 this.dotsWrap = document.getElementById('dotsWrap');
                 this.currentSlide = 0;
                 this.wheelLock = false;
+                this.isReady = false;
 
                 this.buildDots();
                 this.setupStageScale();
@@ -3670,13 +3740,78 @@
                 const hashMatch = window.location.hash.match(/slide=(\d+)/);
                 const isInstant = window.location.hash.includes('instant=1');
                 const startIdx = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
-                if (isInstant) document.documentElement.classList.add('instant-render');
-                this.showSlide(startIdx);
+
                 if (isInstant) {
+                    document.documentElement.classList.add('instant-render');
+                    this.isReady = true;
+                    this.showSlide(startIdx, true);
                     requestAnimationFrame(() => requestAnimationFrame(() => {
                         document.documentElement.classList.remove('instant-render');
                     }));
+                } else {
+                    // Keep all slides hidden behind preloader until fonts & images are decoded
+                    this.slides.forEach((s) => { s.classList.remove('active', 'visible'); });
+                    this.unlockAfterPreload(startIdx);
                 }
+            }
+
+            async unlockAfterPreload(startIdx) {
+                const preloader = document.getElementById('deckPreloader');
+                const barFill = document.getElementById('preloaderBarFill');
+                const statusEl = document.getElementById('preloaderStatus');
+
+                const setProgress = (pct, label) => {
+                    const clamped = Math.min(100, Math.max(0, Math.round(pct)));
+                    if (barFill) barFill.style.width = `${clamped}%`;
+                    if (statusEl) statusEl.textContent = `${label} · ${clamped}%`;
+                };
+
+                const imgs = Array.from(document.querySelectorAll('img'));
+                const totalSteps = imgs.length + 2; // images + window.load + fonts.ready
+                let doneSteps = 0;
+                const tick = (label) => {
+                    doneSteps += 1;
+                    setProgress((doneSteps / totalSteps) * 100, label);
+                };
+
+                const loadPromise = new Promise((resolve) => {
+                    if (document.readyState === 'complete') { tick('DOM & ESTILOS'); resolve(); }
+                    else window.addEventListener('load', () => { tick('DOM & ESTILOS'); resolve(); }, { once: true });
+                });
+
+                const fontsPromise = (document.fonts && document.fonts.ready)
+                    ? document.fonts.ready.then(() => tick('TIPOGRAFIA')).catch(() => tick('TIPOGRAFIA'))
+                    : Promise.resolve().then(() => tick('TIPOGRAFIA'));
+
+                const imgPromises = imgs.map((img) => new Promise((resolve) => {
+                    const finish = () => {
+                        if (typeof img.decode === 'function') {
+                            img.decode().catch(() => {}).finally(() => { tick('DECODO DE RENDERS'); resolve(); });
+                        } else {
+                            tick('DECODO DE RENDERS');
+                            resolve();
+                        }
+                    };
+                    if (img.complete) finish();
+                    else {
+                        img.addEventListener('load', finish, { once: true });
+                        img.addEventListener('error', finish, { once: true });
+                    }
+                }));
+
+                const timeoutPromise = new Promise((resolve) => setTimeout(resolve, 8000));
+                await Promise.race([
+                    Promise.all([loadPromise, fontsPromise, ...imgPromises]),
+                    timeoutPromise
+                ]);
+
+                // 2-frame compositor warmup before revealing Slide 1
+                await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+                setProgress(100, 'PRONTO');
+
+                this.isReady = true;
+                this.showSlide(startIdx, true);
+                if (preloader) preloader.classList.add('is-hidden');
             }
 
             buildDots() {
@@ -3716,6 +3851,7 @@
 
             setupKeyboardNav() {
                 document.addEventListener('keydown', (e) => {
+                    if (!this.isReady) return;
                     if (e.target && e.target.getAttribute('contenteditable') === 'true') return;
                     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
                         e.preventDefault();
@@ -3738,7 +3874,7 @@
 
             setupWheelNav() {
                 window.addEventListener('wheel', (e) => {
-                    if (this.wheelLock || Math.abs(e.deltaY) < 28) return;
+                    if (!this.isReady || this.wheelLock || Math.abs(e.deltaY) < 28) return;
                     this.wheelLock = true;
                     if (e.deltaY > 0) this.next();
                     else this.prev();
@@ -3750,6 +3886,7 @@
                 let startX = 0;
                 window.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
                 window.addEventListener('touchend', (e) => {
+                    if (!this.isReady) return;
                     const diff = startX - e.changedTouches[0].clientX;
                     if (Math.abs(diff) > 50) {
                         if (diff > 0) this.next();
@@ -3761,7 +3898,8 @@
             next() { this.showSlide(this.currentSlide + 1); }
             prev() { this.showSlide(this.currentSlide - 1); }
 
-            showSlide(index) {
+            showSlide(index, force = false) {
+                if (!this.isReady && !force) return;
                 this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
                 this.slides.forEach((slide, i) => {
                     const active = i === this.currentSlide;
@@ -3774,6 +3912,9 @@
                 const curStr = String(this.currentSlide + 1).padStart(2, '0');
                 const totStr = String(this.slides.length).padStart(2, '0');
                 this.slideCounter.textContent = `${curStr} / ${totStr}`;
+                if (typeof window.__onSlideChange === 'function') {
+                    window.__onSlideChange(this.currentSlide);
+                }
             }
         }
 
@@ -3937,9 +4078,26 @@
 
                 ctx.restore();
 
-                if (!reduced) requestAnimationFrame(draw);
+                if (!reduced && isSimActive) {
+                    rafId = requestAnimationFrame(draw);
+                } else {
+                    rafId = null;
+                }
             }
-            requestAnimationFrame(draw);
+
+            let isSimActive = false;
+            let rafId = null;
+
+            // Render 1 static frame upfront so Slide 5 is ready, then run at 60fps only when active
+            requestAnimationFrame((now) => { lastTime = now; draw(now); });
+
+            window.__onSlideChange = (idx) => {
+                isSimActive = (idx === 4);
+                if (isSimActive && !reduced && rafId === null) {
+                    lastTime = performance.now();
+                    rafId = requestAnimationFrame(draw);
+                }
+            };
         }
 
         /* ===========================================
