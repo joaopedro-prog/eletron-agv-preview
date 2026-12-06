@@ -3002,42 +3002,19 @@
                  =================================================== -->
             <section class="slide active visible" aria-label="01 Abertura Eletron AGV">
                 <div class="sol-cine-bg">
-                    <img src="assets/dji_cover_bg.jpg" style="object-position: center 58%;" alt="Eletron AGV seguindo linha em cenário fabril">
+                    <img src="assets/dji_cover_bg.jpg" style="object-position: center 58%;" alt="Eletron AGV seguindo linha em cenário fabril cinemático">
                 </div>
-                <div class="sol-cine-scrim" style="background: linear-gradient(180deg, rgba(4, 6, 15, 0.78) 0%, rgba(4, 6, 15, 0.25) 38%, transparent 58%, rgba(4, 6, 14, 0.72) 100%);"></div>
+                <div class="sol-cine-scrim" style="background: linear-gradient(180deg, rgba(4, 6, 15, 0.80) 0%, rgba(4, 6, 15, 0.28) 38%, transparent 58%, rgba(4, 6, 14, 0.72) 100%);"></div>
 
-                <header class="dji-nav reveal d1">
-                    <div class="eletron-logo">
-                        <!-- Custom Eletron Vector Logomark -->
-                        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                            <rect x="2" y="2" width="36" height="36" rx="10" stroke="#7b61ff" stroke-width="2" fill="rgba(79,107,255,0.14)"/>
-                            <path d="M12 13H28M12 20H24M12 27H28" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-                            <circle cx="29" cy="20" r="2.6" fill="#4f6bff"/>
-                        </svg>
-                        <span class="eletron-logo-text">ELETRON</span>
-                    </div>
-                    <div class="dji-nav-links">
-                        <span>Automação Industrial</span>
-                        <span>Intralogística</span>
-                        <span>Plataforma ROS 2</span>
-                    </div>
-                </header>
-
-                <div class="dji-hero-center">
-                    <div class="dji-eyebrow reveal d2">VEÍCULO GUIADO AUTONOMAMENTE · AUTOMAÇÃO &amp; LOGÍSTICA INDUSTRIAL</div>
-                    <h1 class="dji-title">
-                        <span class="blur-word d2" style="font-weight:700;color:#fff;">ELETRON</span>
-                        <span class="blur-word d3">AGV</span>
+                <div class="dji-hero-center" style="margin-top: 0; padding-top: 86px;">
+                    <h1 class="dji-title" style="font-size: 118px; text-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);">
+                        <span class="blur-word d1" style="font-weight:700;color:#fff;">ELETRON</span>
+                        <span class="blur-word d2">AGV</span>
                     </h1>
-                    <p class="dji-slogan reveal d4">Movimentação autônoma com precisão industrial e supervisão em tempo real.</p>
-                    <div class="dji-pills reveal d5">
-                        <span class="ghost-pill primary">Chassi Metálico Industrial</span>
-                        <span class="ghost-pill">Navegação Óptica PID + Curva S</span>
-                        <span class="ghost-pill">Web HMI &amp; Telemetria 20 Hz</span>
-                    </div>
+                    <p class="dji-slogan reveal d3" style="margin-bottom: 0; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);">Movimentação autônoma com precisão industrial e supervisão em tempo real.</p>
                 </div>
 
-                <div class="dji-bottom-bar reveal d6">
+                <div class="dji-bottom-bar reveal d5">
                     <div class="dji-index">
                         <span>Visão Geral do Produto</span>
                         <span class="active-item">Eletron AGV · Série Industrial</span>
@@ -4938,8 +4915,8 @@
         class InlineEditor {
             constructor() {
                 this.isActive = false;
-                this.storageKey = 'eletron-agv-deck-edits-v2';
-                try { localStorage.removeItem('eletron-agv-deck-edits-v1'); } catch (_) {}
+                this.storageKey = 'eletron-agv-deck-edits-v3';
+                try { localStorage.removeItem('eletron-agv-deck-edits-v1'); localStorage.removeItem('eletron-agv-deck-edits-v2'); } catch (_) {}
                 this.editableSelector = 'h1, h2, h3, h4, p, li, .te-spec-val, .te-kv strong, .dji-slogan, .hero-team-names';
                 this.toggleBtn = document.getElementById('editToggle');
                 this.toast = document.getElementById('saveToast');
