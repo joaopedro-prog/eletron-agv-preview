@@ -1464,18 +1464,56 @@
             background: var(--te-surface);
             border: 1px solid var(--te-line);
             border-radius: 22px;
-            padding: 28px 36px;
+            padding: 40px 40px;
             height: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .te-hero-metrics {
+            display: grid;
+            grid-template-columns: 1.35fr 0.8fr 0.85fr;
+            gap: 16px;
+            padding-bottom: 28px;
+            border-bottom: 1.5px solid var(--te-ink);
+        }
+
+        .te-metric-box {
+            background: var(--te-bg);
+            border: 1px solid var(--te-line);
+            border-radius: 14px;
+            padding: 22px 22px;
+        }
+
+        .te-metric-box.accent {
+            background: #eef2ff;
+            border-color: rgba(79, 107, 255, 0.28);
+        }
+
+        .te-metric-box small {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--te-muted);
+            margin-bottom: 8px;
+        }
+
+        .te-metric-box .te-spec-val {
+            display: block;
+            text-align: left;
+            font-size: 28px;
+            line-height: 1.1;
         }
 
         .te-spec-row {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            padding: 15px 0;
+            padding: 26px 0;
             border-bottom: 1px solid var(--te-line);
             gap: 20px;
         }
@@ -3113,25 +3151,28 @@
                             </div>
                             <div class="te-photo-box">
                                 <img src="assets/fusion_iso_detail.png" alt="Vista isométrica completa do Eletron AGV no Fusion 360">
-                                <span class="te-caption">TRAÇÃO DIRETA, SENSORES &amp; ELETRÔNICA</span>
+                                <span class="te-caption">TRAÇÃO 3:1, SENSORES &amp; ELETRÔNICA</span>
                                 <span class="te-dim-badge">ALT. 271 mm · BITOLA 468 mm</span>
                             </div>
                         </div>
 
                         <div class="te-spec-panel reveal-card d4">
+                            <div class="te-hero-metrics">
+                                <div class="te-metric-box">
+                                    <small>Dimensões (C×L×A)</small>
+                                    <span class="te-spec-val">707×515×271 mm</span>
+                                </div>
+                                <div class="te-metric-box">
+                                    <small>Peso Próprio</small>
+                                    <span class="te-spec-val">~18 kg</span>
+                                </div>
+                                <div class="te-metric-box accent">
+                                    <small>Carga Útil (3:1)</small>
+                                    <span class="te-spec-val" style="color:var(--cobalt);">Até 60 kg</span>
+                                </div>
+                            </div>
+
                             <div>
-                                <div class="te-spec-row">
-                                    <span class="te-spec-key">Dimensões (C × L × A)</span>
-                                    <span class="te-spec-val">707 × 515 × 271 mm</span>
-                                </div>
-                                <div class="te-spec-row">
-                                    <span class="te-spec-key">Peso Próprio*</span>
-                                    <span class="te-spec-val">~18 kg (chassi + bateria)</span>
-                                </div>
-                                <div class="te-spec-row">
-                                    <span class="te-spec-key">Capacidade de Carga*</span>
-                                    <span class="te-spec-val">Até 35 kg (piso plano)</span>
-                                </div>
                                 <div class="te-spec-row">
                                     <span class="te-spec-key">Estrutura / Chassi</span>
                                     <span class="te-spec-val">Chapas metálicas + suportes 3D</span>
@@ -3141,15 +3182,14 @@
                                     <span class="te-spec-val">Diferencial · 2× Rodas 6" (152 mm)</span>
                                 </div>
                                 <div class="te-spec-row">
-                                    <span class="te-spec-key">Estabilização</span>
-                                    <span class="te-spec-val">4× Rodízios passivos</span>
+                                    <span class="te-spec-key">Acoplamento Motriz</span>
+                                    <span class="te-spec-val">2× REV NEO v1.1 (redução 3:1)</span>
                                 </div>
                                 <div class="te-spec-row">
-                                    <span class="te-spec-key">Acoplamento Motriz</span>
-                                    <span class="te-spec-val">2× REV NEO v1.1 direto</span>
+                                    <span class="te-spec-key">Alimentação</span>
+                                    <span class="te-spec-val">Bateria 12 V / 18 Ah (216 Wh)</span>
                                 </div>
                             </div>
-                            <p class="te-note">*Estimativas baseadas no conjunto CAD completo e bateria 12V/18Ah (editáveis com a tecla E).</p>
                         </div>
                     </div>
                 </div>
