@@ -5003,7 +5003,8 @@
         class InlineEditor {
             constructor() {
                 this.isActive = false;
-                this.storageKey = 'eletron-agv-deck-edits-v1';
+                this.storageKey = 'eletron-agv-deck-edits-v2';
+                try { localStorage.removeItem('eletron-agv-deck-edits-v1'); } catch (_) {}
                 this.editableSelector = 'h1, h2, h3, h4, p, li, .te-spec-val, .te-kv strong, .dji-slogan, .hero-team-names';
                 this.toggleBtn = document.getElementById('editToggle');
                 this.toast = document.getElementById('saveToast');
