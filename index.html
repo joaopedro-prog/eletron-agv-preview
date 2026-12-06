@@ -2102,6 +2102,191 @@
 
         html.instant-render .cx-crate { animation: none !important; opacity: 1; transform: none; }
 
+        /* ===========================================
+           SLIDE 10: BENTO DESEMPENHO, OPERAÇÃO & SENSORIAMENTO (TE LIGHT)
+           =========================================== */
+        .op-grid {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 24px;
+            flex: 1;
+            min-height: 0;
+            margin: 26px 0 6px;
+        }
+
+        .op-kpi-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .op-kpi-card {
+            background: var(--te-surface);
+            border: 1px solid var(--te-line);
+            border-radius: 22px;
+            padding: 26px 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .op-kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .op-kpi-val {
+            font-family: var(--font-display);
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            color: var(--te-ink);
+        }
+
+        .op-kpi-val small {
+            font-size: 28px;
+            font-weight: 600;
+            margin-left: 6px;
+            letter-spacing: 0;
+        }
+
+        .op-kpi-sub {
+            font-size: 16px;
+            color: var(--te-secondary);
+        }
+
+        .op-bar-track {
+            height: 7px;
+            border-radius: 999px;
+            background: var(--te-bg);
+            overflow: hidden;
+        }
+
+        .op-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cobalt), #14e390);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1.2s var(--ease-expo) 0.35s;
+        }
+
+        .slide.visible .op-bar-fill {
+            transform: scaleX(1);
+        }
+
+        .op-bento-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            min-height: 0;
+        }
+
+        .op-panel {
+            background: var(--te-surface);
+            border: 1px solid var(--te-line);
+            border-radius: 24px;
+            padding: 28px 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .op-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            border-bottom: 1.5px solid var(--te-ink);
+        }
+
+        .op-panel-head h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--te-ink);
+        }
+
+        .op-panel-head span {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--cobalt);
+            font-weight: 600;
+        }
+
+        .op-tiles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            flex: 1;
+        }
+
+        .op-tile {
+            background: var(--te-bg);
+            border: 1px solid var(--te-line);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .op-tile small {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--te-muted);
+        }
+
+        .op-tile strong {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--te-ink);
+            line-height: 1.2;
+        }
+
+        .op-modes {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 6px;
+        }
+
+        .op-mode-pill {
+            flex: 1;
+            text-align: center;
+            padding: 10px 12px;
+            border-radius: 999px;
+            background: var(--te-bg);
+            border: 1px solid var(--te-line);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--te-ink);
+            text-transform: uppercase;
+        }
+
+        .op-mode-pill.accent {
+            background: #eef2ff;
+            border-color: rgba(79, 107, 255, 0.3);
+            color: var(--cobalt);
+        }
+
+        .op-mode-pill.green {
+            background: #e8faf3;
+            border-color: rgba(20, 227, 144, 0.4);
+            color: #0b7a4e;
+        }
+
         .te-three-cols {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -3956,103 +4141,98 @@
                         </h2>
                     </div>
 
-                    <div class="te-three-cols">
-                        <article class="te-col-card reveal-card d2">
-                            <div>
-                                <div class="te-col-head">
-                                    <h3>Desempenho</h3>
+                    <div class="op-grid">
+                        <!-- TOP: 3 HERO KPIs -->
+                        <div class="op-kpi-row">
+                            <article class="op-kpi-card reveal-card d2">
+                                <div class="op-kpi-top">
+                                    <span class="mx-kicker">Velocidade nominal</span>
+                                    <span class="cx-chip"><span class="mx-dot" style="background:var(--cobalt);"></span>Turbo 0,55 m/s</span>
+                                </div>
+                                <div class="op-kpi-val">0,35<small style="color:var(--cobalt);">m/s</small></div>
+                                <div class="op-bar-track"><div class="op-bar-fill" style="width:74%;"></div></div>
+                            </article>
+
+                            <article class="op-kpi-card reveal-card d3">
+                                <div class="op-kpi-top">
+                                    <span class="mx-kicker">Precisão de guiagem</span>
+                                    <span class="cx-chip"><span class="mx-dot" style="background:#14e390;"></span>OpenCV ROI · PID</span>
+                                </div>
+                                <div class="op-kpi-val">±10<small style="color:#0b9a62;">mm</small></div>
+                                <div class="op-bar-track"><div class="op-bar-fill" style="width:92%;"></div></div>
+                            </article>
+
+                            <article class="op-kpi-card reveal-card d4">
+                                <div class="op-kpi-top">
+                                    <span class="mx-kicker">Telemetria ao vivo</span>
+                                    <span class="cx-chip"><span class="mx-dot" style="background:var(--violet);"></span>5 variáveis</span>
+                                </div>
+                                <div class="op-kpi-val">20<small style="color:var(--violet);">Hz</small></div>
+                                <span class="op-kpi-sub">Tensão, corrente, torque, RPM e temperatura.</span>
+                            </article>
+                        </div>
+
+                        <!-- BOTTOM: 2 BENTO PANELS -->
+                        <div class="op-bento-row">
+                            <article class="op-panel reveal-card d4">
+                                <div class="op-panel-head">
+                                    <h3>Operação &amp; Controle</h3>
                                     <span>01</span>
                                 </div>
-                                <div class="te-kv-list">
-                                    <div class="te-kv">
-                                        <small>Velocidade Nominal / Turbo</small>
-                                        <strong>0,35 m/s · até 0,55 m/s (Turbo)</strong>
-                                        <div class="te-meter-track"><div class="te-meter-fill" style="width:78%;"></div></div>
-                                    </div>
-                                    <div class="te-kv">
-                                        <small>Autonomia Operacional*</small>
-                                        <strong>4 a 6 h contínuas (12 V / 18 Ah)</strong>
-                                        <div class="te-meter-track"><div class="te-meter-fill" style="width:85%;"></div></div>
-                                    </div>
-                                    <div class="te-kv">
-                                        <small>Tempo de Recarga*</small>
-                                        <strong>4 a 5 h (carregador AGM 4 A)</strong>
-                                        <div class="te-meter-track"><div class="te-meter-fill" style="width:65%;"></div></div>
-                                    </div>
-                                    <div class="te-kv">
-                                        <small>Precisão de Guiagem*</small>
-                                        <strong>±10 mm em trajeto nominal</strong>
-                                        <div class="te-meter-track"><div class="te-meter-fill" style="width:92%;"></div></div>
-                                    </div>
-                                    <div class="te-kv">
-                                        <small>Perfis de Movimento</small>
-                                        <strong>4 perfis (Curva S / Trapézio)</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="te-col-card reveal-card d3">
-                            <div>
-                                <div class="te-col-head">
-                                    <h3>Operação</h3>
-                                    <span>02</span>
-                                </div>
-                                <div class="te-kv-list">
-                                    <div class="te-kv">
+                                <div class="op-tiles">
+                                    <div class="op-tile">
                                         <small>Navegação</small>
                                         <strong>Guiagem óptica (OpenCV ROI)</strong>
                                     </div>
-                                    <div class="te-kv">
-                                        <small>Percursos</small>
-                                        <strong>Retas, curvas e circuitos fechados</strong>
+                                    <div class="op-tile">
+                                        <small>Perfis de Movimento</small>
+                                        <strong>4 perfis (Curva S / Trapézio)</strong>
                                     </div>
-                                    <div class="te-kv">
-                                        <small>Ambiente</small>
-                                        <strong>Pisos industriais planos e internos</strong>
+                                    <div class="op-tile">
+                                        <small>Percursos &amp; Piso</small>
+                                        <strong>Circuitos planos internos</strong>
                                     </div>
-                                    <div class="te-kv">
+                                    <div class="op-tile">
                                         <small>Acionamento</small>
-                                        <strong>Web HMI, Gamepad USB e REST</strong>
-                                    </div>
-                                    <div class="te-kv">
-                                        <small>Modos</small>
-                                        <strong>Autônomo, Manual e Standby</strong>
+                                        <strong>Web HMI, Gamepad e REST</strong>
                                     </div>
                                 </div>
-                            </div>
-                        </article>
+                                <div class="op-modes">
+                                    <span class="op-mode-pill accent">● Autônomo</span>
+                                    <span class="op-mode-pill">● Manual</span>
+                                    <span class="op-mode-pill green">● Standby</span>
+                                </div>
+                            </article>
 
-                        <article class="te-col-card reveal-card d4">
-                            <div>
-                                <div class="te-col-head">
-                                    <h3>Sensoriamento</h3>
-                                    <span>03</span>
+                            <article class="op-panel reveal-card d5">
+                                <div class="op-panel-head">
+                                    <h3>Sensoriamento &amp; Segurança</h3>
+                                    <span>02</span>
                                 </div>
-                                <div class="te-kv-list">
-                                    <div class="te-kv">
+                                <div class="op-tiles">
+                                    <div class="op-tile">
                                         <small>Visão Computacional</small>
-                                        <strong>Câmera 320×240 @ 15 FPS ao piso</strong>
+                                        <strong>Câmera 320×240 @ 15 FPS</strong>
                                     </div>
-                                    <div class="te-kv">
+                                    <div class="op-tile">
                                         <small>Obstáculos Frontais</small>
-                                        <strong>2× Ultrassônicos (parada ≥ 25 cm)</strong>
+                                        <strong>2× Ultrassônicos (≥ 25 cm)</strong>
                                     </div>
-                                    <div class="te-kv">
+                                    <div class="op-tile">
                                         <small>Orientação &amp; Dinâmica</small>
                                         <strong>IMU MPU6050 + Encoders Hall</strong>
                                     </div>
-                                    <div class="te-kv">
-                                        <small>Telemetria @ 20 Hz</small>
-                                        <strong>Tensão, corrente, torque, RPM e temp.</strong>
-                                    </div>
-                                    <div class="te-kv">
+                                    <div class="op-tile">
                                         <small>Sinalização Visual</small>
-                                        <strong>Fita LED 12 V de status e alerta</strong>
+                                        <strong>Fita LED 12 V status e alerta</strong>
                                     </div>
                                 </div>
-                            </div>
-                        </article>
+                                <div class="op-modes">
+                                    <span class="op-mode-pill green">● Parada segura ≥ 25 cm</span>
+                                    <span class="op-mode-pill">● Leitura contínua ao piso</span>
+                                </div>
+                            </article>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -5399,8 +5579,8 @@
         class InlineEditor {
             constructor() {
                 this.isActive = false;
-                this.storageKey = 'eletron-agv-deck-edits-v3';
-                try { localStorage.removeItem('eletron-agv-deck-edits-v1'); localStorage.removeItem('eletron-agv-deck-edits-v2'); } catch (_) {}
+                this.storageKey = 'eletron-agv-deck-edits-v4';
+                try { localStorage.removeItem('eletron-agv-deck-edits-v1'); localStorage.removeItem('eletron-agv-deck-edits-v2'); localStorage.removeItem('eletron-agv-deck-edits-v3'); } catch (_) {}
                 this.editableSelector = 'h1, h2, h3, h4, p, li, .te-spec-val, .te-kv strong, .dji-slogan, .hero-team-names';
                 this.toggleBtn = document.getElementById('editToggle');
                 this.toast = document.getElementById('saveToast');
