@@ -780,44 +780,36 @@
         }
 
         /* ===========================================
-           SLIDE 4: A SOLUÇÃO — CONHEÇA O ELETRON (DJI CINEMATIC)
-           Full-bleed atmospheric horizon backlighting the isometric Fusion render
+           SLIDE 4: A SOLUÇÃO — CONHEÇA O ELETRON (DJI COMMERCIAL HERO)
+           Full-bleed integrated studio scene with robot grounded on floor
            =========================================== */
-        .sol-cine-sky {
+        .sol-cine-bg {
             position: absolute;
             inset: 0;
-            background:
-                radial-gradient(ellipse 78% 48% at 50% 56%, rgba(110, 148, 255, 0.48) 0%, rgba(79, 107, 255, 0.20) 36%, rgba(11, 16, 38, 0.88) 70%, #04050c 100%),
-                radial-gradient(ellipse 46% 24% at 50% 60%, rgba(210, 224, 255, 0.24) 0%, transparent 72%),
-                linear-gradient(180deg, #04060e 0%, #0b1128 34%, #22356b 56%, #6885cc 61%, #0e152c 64%, #050710 100%);
             z-index: 0;
+            overflow: hidden;
+            background: #050711;
         }
 
-        .sol-cine-floor {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 422px;
-            background:
-                radial-gradient(ellipse 52% 42% at 50% 18%, rgba(145, 176, 255, 0.30) 0%, rgba(79, 107, 255, 0.10) 48%, transparent 76%),
-                linear-gradient(180deg, #182242 0%, #0b1022 28%, #04060e 100%);
-            border-top: 1px solid rgba(190, 210, 255, 0.32);
-            z-index: 1;
+        .sol-cine-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 54%;
+            transform: scale(1.04);
+            transition: transform 1.6s var(--ease-expo);
         }
 
-        .sol-cine-floor::before {
-            content: '';
+        .slide.visible .sol-cine-bg img {
+            transform: scale(1);
+        }
+
+        .sol-cine-scrim {
             position: absolute;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(140, 165, 255, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(140, 165, 255, 0.06) 1px, transparent 1px);
-            background-size: 72px 72px;
-            transform: perspective(680px) rotateX(68deg);
-            transform-origin: 50% 0%;
-            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 80%);
-            -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 80%);
+            z-index: 1;
+            background:
+                linear-gradient(180deg, rgba(4, 6, 15, 0.72) 0%, rgba(4, 6, 15, 0.12) 34%, transparent 56%, rgba(4, 6, 14, 0.68) 100%);
             pointer-events: none;
         }
 
@@ -825,83 +817,42 @@
             position: relative;
             z-index: 3;
             text-align: center;
-            margin-top: 14px;
+            padding-top: 76px;
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+
+        .sol-cine-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--lavender);
+            margin-bottom: 14px;
+            opacity: 0.9;
         }
 
         .sol-cine-header .slide-h2 {
-            font-size: 68px;
-            line-height: 1.04;
-            margin-bottom: 12px;
+            font-size: 86px;
+            line-height: 1.02;
+            letter-spacing: -0.03em;
+            margin-bottom: 14px;
+            text-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
         }
 
         .sol-cine-header .lead-p {
-            max-width: 980px;
-            font-size: 21px;
-            line-height: 1.42;
-            color: rgba(240, 244, 255, 0.86);
-            margin-bottom: 16px;
-        }
-
-        .sol-cine-meta {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            padding: 7px 18px;
-            border-radius: 999px;
-            background: rgba(8, 12, 26, 0.58);
-            border: 1px solid rgba(140, 160, 255, 0.28);
-            backdrop-filter: blur(12px);
-            font-family: var(--font-mono);
-            font-size: 13px;
-            letter-spacing: 0.14em;
-            color: var(--lavender);
-            text-transform: uppercase;
-        }
-
-        .sol-cine-meta .ready-tag {
-            color: #7af2be;
-            font-weight: 600;
-        }
-
-        .sol-cine-robot {
-            position: absolute;
-            left: 0;
-            right: 0;
-            margin: 0 auto;
-            bottom: 238px;
-            width: 720px;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            pointer-events: none;
-        }
-
-        .sol-cine-robot img {
-            width: 100%;
-            height: auto;
-            filter:
-                drop-shadow(0 -8px 30px rgba(135, 172, 255, 0.45))
-                drop-shadow(0 28px 34px rgba(0, 0, 0, 0.92));
-        }
-
-        .sol-cine-shadow {
-            width: 620px;
-            height: 36px;
-            margin-top: -26px;
-            border-radius: 50%;
-            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 55%, transparent 78%);
-            filter: blur(9px);
+            max-width: 820px;
+            font-size: 22px;
+            line-height: 1.4;
+            color: rgba(235, 240, 255, 0.84);
         }
 
         .sol-cine-dock {
             position: absolute;
             left: 96px;
             right: 96px;
-            bottom: 84px;
+            bottom: 76px;
             z-index: 3;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -909,10 +860,10 @@
         }
 
         .sol-mini {
-            background: rgba(9, 13, 28, 0.72);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(140, 160, 255, 0.22);
+            background: rgba(9, 13, 28, 0.58);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(140, 160, 255, 0.20);
             border-radius: 16px;
             padding: 18px 22px;
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
@@ -3260,59 +3211,45 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 04: A SOLUÇÃO — CONHEÇA O ELETRON AGV
+                 SLIDE 04: A SOLUÇÃO — CONHEÇA O ELETRON AGV (DJI HERO)
                  =================================================== -->
             <section class="slide" aria-label="04 A Solução Conheça o Eletron AGV">
-                <div class="sol-cine-sky"></div>
-                <div class="sol-cine-floor"></div>
+                <div class="sol-cine-bg">
+                    <img src="assets/dji_hero_bg.jpg" alt="Eletron AGV em cenário comercial de estúdio">
+                </div>
+                <div class="sol-cine-scrim"></div>
 
-                <div class="sol-cine-robot reveal d3">
-                    <img src="assets/fusion_iso_detail.png" alt="Render isométrico completo do Eletron AGV no Fusion 360">
-                    <div class="sol-cine-shadow"></div>
+                <div class="sol-cine-header">
+                    <span class="sol-cine-eyebrow reveal d1">03 · A SOLUÇÃO</span>
+                    <h2 class="slide-h2">
+                        <span class="blur-word d1">Eletron</span>
+                        <span class="blur-word d2 serif-it">AGV.</span>
+                    </h2>
+                    <p class="lead-p reveal d3">
+                        Transporte autônomo compacto de tração diferencial com implantação imediata.
+                    </p>
                 </div>
 
-                <div class="slide-pad" style="position: relative; z-index: 3;">
-                    <header class="top-bar reveal d1">
-                        <span class="section-pill"><span class="pill-dot"></span>03 · A SOLUÇÃO</span>
-                        <span class="brand-mini">04 / 17</span>
-                    </header>
-
-                    <div class="sol-cine-header">
-                        <h2 class="slide-h2">
-                            <span class="blur-word d1">Conheça o</span>
-                            <span class="blur-word d2 serif-it">Eletron AGV.</span>
-                        </h2>
-                        <p class="lead-p reveal d3">
-                            Veículo autônomo compacto de tração diferencial para transporte interno de cargas leves com implantação imediata.
-                        </p>
-                        <div class="sol-cine-meta reveal d4">
-                            <span>CHASSI METÁLICO · REV NEO · ELETRÔNICA INTEGRADA</span>
-                            <span>·</span>
-                            <span class="ready-tag">● PRONTO PARA OPERAR</span>
-                        </div>
+                <div class="sol-cine-dock">
+                    <div class="sol-mini reveal-card d3">
+                        <div class="sol-mini-kicker">01 · VISÃO EMBARCADA</div>
+                        <h4>Percurso Guiado</h4>
+                        <p>Acompanha faixas guias no piso por visão computacional embarcada.</p>
                     </div>
-
-                    <div class="sol-cine-dock">
-                        <div class="sol-mini reveal-card d3">
-                            <div class="sol-mini-kicker">01 · VISÃO EMBARCADA</div>
-                            <h4>Percurso Guiado</h4>
-                            <p>Acompanha faixas guias no piso por visão computacional embarcada.</p>
-                        </div>
-                        <div class="sol-mini reveal-card d4">
-                            <div class="sol-mini-kicker">02 · PROTEÇÃO ATIVA</div>
-                            <h4>Interação Segura</h4>
-                            <p>Detecta obstáculos frontais e pausa suavemente até a via liberar.</p>
-                        </div>
-                        <div class="sol-mini reveal-card d5">
-                            <div class="sol-mini-kicker">03 · PRODUTIVIDADE</div>
-                            <h4>Operação Contínua</h4>
-                            <p>Abastece postos de trabalho com mínimo esforço de adaptação.</p>
-                        </div>
-                        <div class="sol-mini reveal-card d6">
-                            <div class="sol-mini-kicker">04 · RETORNO RÁPIDO</div>
-                            <h4>Proposta de Valor</h4>
-                            <p>Automação modular sem obra civil — pronta para escalar.</p>
-                        </div>
+                    <div class="sol-mini reveal-card d4">
+                        <div class="sol-mini-kicker">02 · PROTEÇÃO ATIVA</div>
+                        <h4>Interação Segura</h4>
+                        <p>Detecta obstáculos frontais e pausa suavemente até a via liberar.</p>
+                    </div>
+                    <div class="sol-mini reveal-card d5">
+                        <div class="sol-mini-kicker">03 · PRODUTIVIDADE</div>
+                        <h4>Operação Contínua</h4>
+                        <p>Abastece postos de trabalho com mínimo esforço de adaptação.</p>
+                    </div>
+                    <div class="sol-mini reveal-card d6">
+                        <div class="sol-mini-kicker">04 · RETORNO RÁPIDO</div>
+                        <h4>Proposta de Valor</h4>
+                        <p>Automação modular sem obra civil — pronta para escalar.</p>
                     </div>
                 </div>
             </section>
