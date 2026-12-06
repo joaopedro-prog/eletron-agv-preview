@@ -1538,195 +1538,529 @@
             text-align: right;
         }
 
-        /* Slide 08 Option A: Blueprint Split */
-        .te-a-layout {
+        /* ===========================================
+           SLIDE 08 v3 — BLUEPRINT MECÂNICO (TE LIGHT)
+           =========================================== */
+        .mx-grid {
             display: grid;
-            grid-template-columns: 1.12fr 0.88fr;
-            gap: 36px;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 28px;
             flex: 1;
             min-height: 0;
-            margin: 24px 0 8px;
+            margin-top: 30px;
         }
 
-        .te-a-stage {
+        .mx-blueprint {
             position: relative;
-            background: radial-gradient(ellipse at 50% 48%, #ffffff 0%, #eaedf3 75%, #dfe4ed 100%);
+            background: #ffffff;
             border: 1px solid var(--te-line);
-            border-radius: 22px;
-            padding: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-radius: 26px;
             overflow: hidden;
-        }
-
-        .te-a-stage > img {
-            width: 88%;
-            height: 82%;
-            object-fit: contain;
-            filter: drop-shadow(0 18px 24px rgba(15, 20, 35, 0.22));
-        }
-
-        .te-a-inset {
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            width: 240px;
-            height: 155px;
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid var(--te-line);
-            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 12px 28px rgba(17, 19, 27, 0.12);
         }
 
-        .te-a-inset img {
+        .mx-blueprint::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(79, 107, 255, 0.075) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79, 107, 255, 0.075) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 85%);
+            pointer-events: none;
+        }
+
+        .mx-scan {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 160px;
+            background: linear-gradient(to bottom, transparent, rgba(79, 107, 255, 0.07) 70%, rgba(79, 107, 255, 0.22) 100%);
+            border-bottom: 1px solid rgba(79, 107, 255, 0.35);
+            transform: translateY(-180px);
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        .slide.visible .mx-scan {
+            animation: mxScan 6s cubic-bezier(0.45, 0, 0.55, 1) 1.8s infinite;
+        }
+
+        @keyframes mxScan {
+            0%   { transform: translateY(-180px); }
+            55%  { transform: translateY(820px); }
+            100% { transform: translateY(820px); }
+        }
+
+        .mx-tag {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--te-muted);
+            z-index: 2;
+        }
+
+        .mx-tag.tl { top: 26px; left: 30px; color: var(--te-ink); font-weight: 600; }
+        .mx-tag.tr { top: 26px; right: 30px; }
+        .mx-tag.bl { bottom: 26px; left: 30px; }
+        .mx-tag.br { bottom: 26px; right: 30px; color: var(--cobalt); font-weight: 600; }
+
+        .mx-figure {
+            position: relative;
+            width: 680px;
+            height: 490px;
+            margin: 56px 0 0 56px;
+            z-index: 1;
+        }
+
+        .mx-figure > img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            filter: drop-shadow(0 24px 30px rgba(15, 20, 35, 0.22));
+        }
+
+        .mx-figure > svg,
+        .mx-iso > svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        /* Dimension lines draw themselves in */
+        .mx-draw {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            transition: stroke-dashoffset 1.2s var(--ease-expo);
+        }
+
+        .slide.visible .mx-draw { stroke-dashoffset: 0; }
+
+        .mx-fade {
+            opacity: 0;
+            transition: opacity 0.7s var(--ease-expo);
+        }
+
+        .slide.visible .mx-fade { opacity: 1; }
+
+        .mx-t1 { transition-delay: 0.55s; }
+        .mx-t2 { transition-delay: 0.85s; }
+        .mx-t3 { transition-delay: 1.15s; }
+        .mx-t4 { transition-delay: 1.45s; }
+        .mx-t5 { transition-delay: 1.75s; }
+
+        .mx-wheel-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .slide.visible .mx-wheel-ring {
+            animation: mxPulse 2.4s ease-in-out 2s infinite;
+        }
+
+        @keyframes mxPulse {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50%      { opacity: 1;    transform: scale(1.04); }
+        }
+
+        .mx-side {
+            display: grid;
+            grid-template-rows: 1fr 1fr auto;
+            gap: 22px;
+            min-height: 0;
+        }
+
+        .mx-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid var(--te-line);
+            border-radius: 26px;
+            overflow: hidden;
+            display: grid;
+            align-items: center;
+            min-height: 0;
+        }
+
+        .mx-card.iso { grid-template-columns: 1.25fr 1fr; padding: 22px 34px 22px 52px; gap: 10px; }
+        .mx-card.drive { grid-template-columns: 350px 1fr; padding: 22px 34px 22px 26px; gap: 24px; }
+
+        .mx-iso {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .mx-iso > img {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: contain;
+            filter: drop-shadow(0 16px 22px rgba(15, 20, 35, 0.2));
         }
 
-        .te-a-table {
-            background: var(--te-surface);
-            border: 1px solid var(--te-line);
-            border-radius: 22px;
-            padding: 32px 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        .mx-kicker {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--te-muted);
+            margin-bottom: 6px;
         }
 
-        .te-a-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            padding: 17px 0;
-            border-bottom: 1px solid var(--te-line);
-            gap: 18px;
-        }
-
-        .te-a-row:last-child {
-            border-bottom: none;
-        }
-
-        /* Slide 09: Animated Payload & Liquid Battery (TE Light) */
-        .te-cap-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            flex: 1;
-            min-height: 0;
-            margin: 26px 0 8px;
-        }
-
-        .te-cap-card {
-            background: var(--te-surface);
-            border: 1px solid var(--te-line);
-            border-radius: 24px;
-            padding: 34px 38px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .te-cap-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 18px;
-            border-bottom: 1.5px solid var(--te-ink);
-        }
-
-        .te-cap-head h3 {
+        .mx-big {
             font-family: var(--font-display);
-            font-size: 30px;
+            font-size: 54px;
             font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.03em;
             color: var(--te-ink);
         }
 
-        .te-cap-viz {
+        .mx-big small {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--te-secondary);
+            margin-left: 4px;
+            letter-spacing: 0;
+        }
+
+        .mx-big.accent { color: var(--cobalt); }
+
+        .mx-stack { display: flex; flex-direction: column; gap: 22px; }
+
+        .mx-divider { height: 1px; background: var(--te-line); }
+
+        .mx-gears { width: 350px; height: 268px; }
+
+        .mx-gear {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .slide.visible .mx-gear.pinion { animation: mxSpin 1.6s linear infinite; }
+        .slide.visible .mx-gear.crown  { animation: mxSpinRev 4.8s linear infinite; }
+
+        @keyframes mxSpin    { to { transform: rotate(360deg); } }
+        @keyframes mxSpinRev { to { transform: rotate(-360deg); } }
+
+        .mx-ratio {
+            font-family: var(--font-display);
+            font-size: 84px;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            color: var(--te-ink);
+        }
+
+        .mx-ratio span { color: var(--cobalt); }
+
+        .mx-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: 18px;
+            color: var(--te-secondary);
+        }
+
+        .mx-legend b { color: var(--te-ink); font-weight: 600; }
+
+        .mx-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .mx-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #ffffff;
+            border: 1px solid var(--te-line);
+            border-radius: 22px;
+        }
+
+        .mx-strip > div { padding: 22px 30px; }
+        .mx-strip > div + div { border-left: 1px solid var(--te-line); }
+
+        .mx-strip .te-spec-val {
+            display: block;
+            text-align: left;
+            font-size: 22px;
+        }
+
+        /* ===========================================
+           SLIDE 09 v3 — CARGA 35 KG & ENERGIA (TE LIGHT)
+           =========================================== */
+        .cx-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
             flex: 1;
+            min-height: 0;
+            margin-top: 30px;
+        }
+
+        .cx-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid var(--te-line);
+            border-radius: 28px;
+            padding: 34px 40px 32px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .cx-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .cx-kicker {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--te-muted);
+        }
+
+        .cx-chip {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--te-line);
+            background: var(--te-bg);
+            color: var(--te-ink);
+            white-space: nowrap;
+        }
+
+        .cx-chip .mx-dot { width: 8px; height: 8px; margin-right: 8px; }
+
+        .cx-hero {
+            font-family: var(--font-display);
+            font-size: 136px;
+            font-weight: 700;
+            line-height: 0.92;
+            letter-spacing: -0.045em;
+            color: var(--te-ink);
+            margin-top: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cx-hero small {
+            font-size: 52px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-left: 10px;
+        }
+
+        .cx-sub {
+            font-size: 20px;
+            color: var(--te-secondary);
+            margin-top: 8px;
+        }
+
+        .cx-viz {
+            flex: 1;
+            min-height: 0;
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 18px 0;
-            background: var(--te-bg);
-            border: 1px solid var(--te-line);
-            border-radius: 18px;
-            padding: 20px;
-            position: relative;
-            overflow: hidden;
+            margin: 6px 0 14px;
         }
 
-        .te-cap-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
+        .cx-viz > svg { width: 100%; height: 100%; overflow: visible; }
+
+        /* Payload drop choreography */
+        .cx-crate {
+            opacity: 0;
+            transform: translateY(-170px);
         }
 
-        .te-cap-stat {
-            background: var(--te-bg);
-            border: 1px solid var(--te-line);
-            border-radius: 12px;
-            padding: 14px 16px;
+        .slide.visible .cx-crate {
+            animation: cxDrop 1.25s cubic-bezier(0.33, 0, 0.2, 1) 0.6s forwards;
         }
 
-        .te-cap-stat small {
-            display: block;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 0.1em;
-            color: var(--te-muted);
-            text-transform: uppercase;
-            margin-bottom: 4px;
+        @keyframes cxDrop {
+            0%   { opacity: 0; transform: translateY(-170px); }
+            20%  { opacity: 1; }
+            62%  { transform: translateY(0); }
+            76%  { transform: translateY(-14px); }
+            90%  { transform: translateY(0); }
+            95%  { transform: translateY(-3px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        .te-cap-stat strong {
+        .slide.visible .cx-agv {
+            animation: cxSquash 0.6s ease-out 1.33s;
+        }
+
+        @keyframes cxSquash {
+            0%   { transform: translateY(0); }
+            30%  { transform: translateY(5px); }
+            100% { transform: translateY(0); }
+        }
+
+        .cx-contact {
+            transform-box: fill-box;
+            transform-origin: center;
+            opacity: 0;
+        }
+
+        .slide.visible .cx-contact {
+            animation: cxRipple 2.2s ease-out 1.4s infinite;
+        }
+
+        @keyframes cxRipple {
+            0%   { opacity: 0.7; transform: scale(0.4); }
+            100% { opacity: 0;   transform: scale(1.6); }
+        }
+
+        .cx-arrow { opacity: 0; }
+
+        .slide.visible .cx-arrow {
+            animation: cxArrow 1.8s ease-in-out 1.9s infinite;
+        }
+
+        .slide.visible .cx-arrow.a2 { animation-delay: 2.1s; }
+        .slide.visible .cx-arrow.a3 { animation-delay: 2.3s; }
+
+        @keyframes cxArrow {
+            0%   { opacity: 0; transform: translateY(-10px); }
+            40%  { opacity: 1; }
+            100% { opacity: 0; transform: translateY(10px); }
+        }
+
+        /* Mass composition bar */
+        .cx-bar-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .cx-bar-row strong {
             font-family: var(--font-display);
-            font-size: 22px;
+            font-size: 26px;
             font-weight: 700;
             color: var(--te-ink);
         }
 
-        @keyframes waveSlide {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-200px); }
-        }
-        @keyframes waveSlideSlow {
-            0%   { transform: translateX(-200px); }
-            100% { transform: translateX(0); }
-        }
-        .bat-wave-front {
-            animation: waveSlide 3.4s linear infinite;
-        }
-        .bat-wave-back {
-            animation: waveSlideSlow 5.2s linear infinite;
+        .cx-bar {
+            display: flex;
+            height: 18px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: var(--te-bg);
+            gap: 3px;
         }
 
-        @keyframes loadFloat1 {
-            0%, 100% { transform: translateY(0px); }
-            50%      { transform: translateY(-6px); }
-        }
-        @keyframes loadFloat2 {
-            0%, 100% { transform: translateY(0px); }
-            50%      { transform: translateY(-10px); }
-        }
-        @keyframes loadMeterSweep {
-            0%   { transform: scaleX(0.18); }
-            50%  { transform: scaleX(1); }
-            100% { transform: scaleX(0.18); }
-        }
-        .cargo-box-1 { animation: loadFloat1 3.2s ease-in-out infinite; }
-        .cargo-box-2 { animation: loadFloat2 3.2s ease-in-out infinite 0.35s; }
-        .cargo-meter-bar {
+        .cx-bar > span {
+            display: block;
+            height: 100%;
+            transform: scaleX(0);
             transform-origin: left;
-            animation: loadMeterSweep 4.4s var(--ease-expo) infinite;
+            transition: transform 1.3s var(--ease-expo);
         }
+
+        .cx-bar > span:first-child { width: 34%; background: var(--te-ink); border-radius: 999px 0 0 999px; transition-delay: 1.5s; }
+        .cx-bar > span:last-child  { width: 66%; background: linear-gradient(90deg, #4f6bff, #7b61ff); border-radius: 0 999px 999px 0; transition-delay: 1.8s; }
+
+        .slide.visible .cx-bar > span { transform: scaleX(1); }
+
+        .cx-legend {
+            display: flex;
+            gap: 28px;
+            margin-top: 12px;
+            font-size: 17px;
+            color: var(--te-secondary);
+        }
+
+        .cx-legend b { color: var(--te-ink); font-weight: 600; }
+
+        /* Liquid battery */
+        .cx-level {
+            transform: translateY(300px);
+            transition: transform 2.4s var(--ease-expo) 0.5s;
+        }
+
+        .slide.visible .cx-level { transform: translateY(98px); }
+
+        .slide.visible .cx-wave-back  { animation: cxWave 5.6s linear infinite; }
+        .slide.visible .cx-wave-front { animation: cxWaveRev 3.4s linear infinite; }
+
+        @keyframes cxWave    { from { transform: translateX(0); }      to { transform: translateX(-200px); } }
+        @keyframes cxWaveRev { from { transform: translateX(-200px); } to { transform: translateX(0); } }
+
+        .cx-bubble { opacity: 0; }
+
+        .slide.visible .cx-bubble { animation: cxBubble 3.6s ease-in infinite; }
+        .slide.visible .cx-bubble.b2 { animation-delay: 1.1s; animation-duration: 4.2s; }
+        .slide.visible .cx-bubble.b3 { animation-delay: 2.0s; animation-duration: 3.2s; }
+        .slide.visible .cx-bubble.b4 { animation-delay: 2.7s; animation-duration: 4.6s; }
+        .slide.visible .cx-bubble.b5 { animation-delay: 0.6s; animation-duration: 3.9s; }
+
+        @keyframes cxBubble {
+            0%   { opacity: 0;   transform: translateY(0); }
+            15%  { opacity: 0.9; }
+            85%  { opacity: 0.5; }
+            100% { opacity: 0;   transform: translateY(-150px); }
+        }
+
+        .cx-bolt {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .slide.visible .cx-bolt { animation: cxBolt 2.6s ease-in-out 2.4s infinite; }
+
+        @keyframes cxBolt {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50%      { opacity: 1;    transform: scale(1.08); }
+        }
+
+        .cx-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1.5px solid var(--te-ink);
+        }
+
+        .cx-stats > div { padding: 18px 0 0; }
+        .cx-stats > div + div { padding-left: 24px; border-left: 1px solid var(--te-line); }
+
+        .cx-stats .te-spec-val {
+            display: block;
+            text-align: left;
+            font-size: 30px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        html.instant-render .cx-crate { animation: none !important; opacity: 1; transform: none; }
 
         .te-three-cols {
             display: grid;
@@ -3315,9 +3649,9 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 08: ESPECIFICAÇÕES TÉCNICAS — FÍSICAS (OPÇÃO A: BLUEPRINT SPLIT)
+                 SLIDE 08: CARACTERÍSTICAS FÍSICAS & MECÂNICAS (v3 · BLUEPRINT TE)
                  =================================================== -->
-            <section class="slide slide-te" aria-label="08 Especificações Técnicas Físicas">
+            <section class="slide slide-te" aria-label="08 Características Físicas e Mecânicas">
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — CHASSI</span>
@@ -3331,47 +3665,134 @@
                         </h2>
                     </div>
 
-                    <div class="te-a-layout">
-                        <div class="te-a-stage reveal-card d3">
-                            <span class="te-caption">VISTA SUPERIOR · FUSION 360</span>
-                            <img src="assets/fusion_top_cutaway.png" alt="Vista superior completa do Eletron AGV no Fusion 360">
-                            <div style="position:absolute; bottom:20px; left:22px; display:flex; gap:10px;">
-                                <span class="te-dim-badge" style="position:static;">707 × 515 × 271 mm</span>
-                                <span class="te-dim-badge" style="position:static; background:#fff; color:var(--te-ink); border:1px solid var(--te-line);">BITOLA 468 mm</span>
-                            </div>
-                            <div class="te-a-inset">
-                                <img src="assets/fusion_iso_detail.png" alt="Vista isométrica completa do Eletron AGV no Fusion 360">
+                    <div class="mx-grid">
+                        <!-- LEFT: BLUEPRINT WITH LIVE DIMENSION LINES -->
+                        <div class="mx-blueprint reveal-card d2">
+                            <div class="mx-scan"></div>
+                            <span class="mx-tag tl">Vista superior · CAD</span>
+                            <span class="mx-tag tr">AGV_Chassi_V2</span>
+                            <span class="mx-tag bl">Cotas em mm</span>
+                            <span class="mx-tag br">● Rodas motrizes</span>
+
+                            <div class="mx-figure">
+                                <img src="assets/fusion_top_cutaway.png" alt="Vista superior do Eletron AGV no Fusion 360">
+                                <svg viewBox="0 0 600 432" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                    <!-- Wheel highlights -->
+                                    <rect class="mx-wheel-ring mx-fade mx-t4" x="214" y="30" width="172" height="64" rx="18" stroke="#4f6bff" stroke-width="2.5" stroke-dasharray="6 5"/>
+                                    <rect class="mx-wheel-ring mx-fade mx-t4" x="214" y="338" width="172" height="64" rx="18" stroke="#4f6bff" stroke-width="2.5" stroke-dasharray="6 5"/>
+
+                                    <!-- LENGTH 707 (top) -->
+                                    <g stroke="#11131b" stroke-width="1.5">
+                                        <line class="mx-draw mx-t1" pathLength="1" x1="0" y1="-8" x2="0" y2="-58"/>
+                                        <line class="mx-draw mx-t1" pathLength="1" x1="600" y1="-8" x2="600" y2="-58"/>
+                                        <line class="mx-draw mx-t1" pathLength="1" x1="0" y1="-42" x2="600" y2="-42"/>
+                                        <line class="mx-fade mx-t2" x1="-7" y1="-35" x2="7" y2="-49" stroke-width="2.5"/>
+                                        <line class="mx-fade mx-t2" x1="593" y1="-35" x2="607" y2="-49" stroke-width="2.5"/>
+                                    </g>
+                                    <g class="mx-fade mx-t2">
+                                        <rect x="246" y="-62" width="108" height="40" rx="20" fill="#11131b"/>
+                                        <text x="300" y="-35" text-anchor="middle" fill="#fff" font-family="Outfit" font-size="21" font-weight="700">707 mm</text>
+                                    </g>
+
+                                    <!-- WIDTH 515 (left) -->
+                                    <g stroke="#11131b" stroke-width="1.5">
+                                        <line class="mx-draw mx-t2" pathLength="1" x1="-8" y1="0" x2="-58" y2="0"/>
+                                        <line class="mx-draw mx-t2" pathLength="1" x1="-8" y1="432" x2="-58" y2="432"/>
+                                        <line class="mx-draw mx-t2" pathLength="1" x1="-42" y1="0" x2="-42" y2="432"/>
+                                        <line class="mx-fade mx-t3" x1="-49" y1="7" x2="-35" y2="-7" stroke-width="2.5"/>
+                                        <line class="mx-fade mx-t3" x1="-49" y1="439" x2="-35" y2="425" stroke-width="2.5"/>
+                                    </g>
+                                    <g class="mx-fade mx-t3" transform="rotate(-90 -42 216)">
+                                        <rect x="-96" y="196" width="108" height="40" rx="20" fill="#11131b"/>
+                                        <text x="-42" y="223" text-anchor="middle" fill="#fff" font-family="Outfit" font-size="21" font-weight="700">515 mm</text>
+                                    </g>
+
+                                    <!-- TRACK WIDTH 468 (between wheel centres) -->
+                                    <g stroke="#4f6bff" stroke-width="2.5">
+                                        <line class="mx-draw mx-t3" pathLength="1" x1="300" y1="62" x2="300" y2="370"/>
+                                        <line class="mx-fade mx-t4" x1="286" y1="62" x2="314" y2="62"/>
+                                        <line class="mx-fade mx-t4" x1="286" y1="370" x2="314" y2="370"/>
+                                    </g>
+                                    <g class="mx-fade mx-t4">
+                                        <rect x="222" y="196" width="156" height="40" rx="20" fill="#4f6bff"/>
+                                        <text x="300" y="223" text-anchor="middle" fill="#fff" font-family="Outfit" font-size="19" font-weight="700">BITOLA 468 mm</text>
+                                    </g>
+                                </svg>
                             </div>
                         </div>
 
-                        <div class="te-a-table reveal-card d4">
-                            <div class="te-a-row">
-                                <span class="te-spec-key">Dimensões (C × L × A)</span>
-                                <span class="te-spec-val">707 × 515 × 271 mm</span>
+                        <!-- RIGHT: HEIGHT/WEIGHT · DRIVETRAIN · BUILD -->
+                        <div class="mx-side">
+                            <div class="mx-card iso reveal-card d3">
+                                <div class="mx-iso">
+                                    <img src="assets/fusion_iso_detail.png" alt="Vista isométrica do Eletron AGV">
+                                    <svg viewBox="0 0 829 546" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                        <g stroke="#11131b" stroke-width="3">
+                                            <line class="mx-draw mx-t3" pathLength="1" x1="30" y1="108" x2="-20" y2="108"/>
+                                            <line class="mx-draw mx-t3" pathLength="1" x1="30" y1="304" x2="-20" y2="304"/>
+                                            <line class="mx-draw mx-t3" pathLength="1" x1="-6" y1="108" x2="-6" y2="304"/>
+                                        </g>
+                                        <g class="mx-fade mx-t4" transform="rotate(-90 -6 206)">
+                                            <rect x="-106" y="174" width="200" height="64" rx="32" fill="#11131b"/>
+                                            <text x="-6" y="219" text-anchor="middle" fill="#fff" font-family="Outfit" font-size="36" font-weight="700">271 mm</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <div class="mx-stack">
+                                    <div>
+                                        <span class="mx-kicker">Altura total</span>
+                                        <div class="mx-big">271<small>mm</small></div>
+                                    </div>
+                                    <div class="mx-divider"></div>
+                                    <div>
+                                        <span class="mx-kicker">Peso próprio</span>
+                                        <div class="mx-big accent">~18<small>kg</small></div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="te-a-row">
-                                <span class="te-spec-key">Bitola (Entre Rodas)</span>
-                                <span class="te-spec-val" style="color:var(--cobalt);">468 mm</span>
+
+                            <div class="mx-card drive reveal-card d4">
+                                <svg class="mx-gears" viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                    <!-- Crown gear (wheel side, 36 teeth) -->
+                                    <g class="mx-gear crown">
+                                        <circle cx="190" cy="115" r="84" stroke="#11131b" stroke-width="12" stroke-dasharray="7.331 7.331"/>
+                                        <circle cx="190" cy="115" r="79" fill="#11131b"/>
+                                        <circle cx="190" cy="115" r="60" fill="#eef0f4"/>
+                                        <g stroke="#11131b" stroke-width="10" stroke-linecap="round">
+                                            <line x1="190" y1="115" x2="190" y2="57"/>
+                                            <line x1="190" y1="115" x2="240.2" y2="144"/>
+                                            <line x1="190" y1="115" x2="139.8" y2="144"/>
+                                        </g>
+                                        <circle cx="190" cy="115" r="18" fill="#4f6bff"/>
+                                        <circle cx="190" cy="115" r="6" fill="#fff"/>
+                                    </g>
+                                    <!-- Pinion (REV NEO v1.1, 12 teeth) -->
+                                    <g class="mx-gear pinion">
+                                        <circle cx="78" cy="115" r="28" stroke="#ff6a2b" stroke-width="12" stroke-dasharray="7.331 7.331"/>
+                                        <circle cx="78" cy="115" r="23" fill="#ff6a2b"/>
+                                        <line x1="78" y1="115" x2="78" y2="98" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+                                        <circle cx="78" cy="115" r="6" fill="#11131b"/>
+                                    </g>
+                                </svg>
+                                <div>
+                                    <span class="mx-kicker">Redução motriz</span>
+                                    <div class="mx-ratio">3<span>:</span>1</div>
+                                    <div class="mx-legend">
+                                        <div><span class="mx-dot" style="background:#ff6a2b;"></span><b>2× REV NEO v1.1</b></div>
+                                        <div><span class="mx-dot" style="background:#11131b;"></span>Tração diferencial · rodas 6″</div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="te-a-row">
-                                <span class="te-spec-key">Peso Próprio</span>
-                                <span class="te-spec-val">~18 kg (chassi + bateria)</span>
-                            </div>
-                            <div class="te-a-row">
-                                <span class="te-spec-key">Estrutura / Chassi</span>
-                                <span class="te-spec-val">Chapas metálicas + suportes 3D</span>
-                            </div>
-                            <div class="te-a-row">
-                                <span class="te-spec-key">Tração &amp; Rodagem</span>
-                                <span class="te-spec-val">Diferencial · 2× Rodas 6" (152 mm)</span>
-                            </div>
-                            <div class="te-a-row">
-                                <span class="te-spec-key">Acoplamento Motriz</span>
-                                <span class="te-spec-val">2× REV NEO v1.1 (redução 3:1)</span>
-                            </div>
-                            <div class="te-a-row">
-                                <span class="te-spec-key">Controle Embarcado</span>
-                                <span class="te-spec-val">Raspberry Pi 4B + ESP32</span>
+
+                            <div class="mx-strip reveal-card d5">
+                                <div>
+                                    <span class="mx-kicker">Estrutura</span>
+                                    <span class="te-spec-val">Chapas metálicas + suportes 3D</span>
+                                </div>
+                                <div>
+                                    <span class="mx-kicker">Controle embarcado</span>
+                                    <span class="te-spec-val">Raspberry Pi 4B + ESP32</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -3379,7 +3800,7 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 09: CAPACIDADE DE CARGA & BATERIA (TE LIGHT ANIMADO)
+                 SLIDE 09: CAPACIDADE DE CARGA 35 KG & ENERGIA (v3 · TE ANIMADO)
                  =================================================== -->
             <section class="slide slide-te" aria-label="09 Capacidade de Carga e Bateria">
                 <div class="slide-pad">
@@ -3390,134 +3811,148 @@
 
                     <div style="margin-top: 12px;">
                         <h2 class="slide-h2">
-                            <span class="blur-word d1">Capacidade de carga</span>
+                            <span class="blur-word d1">Carga útil</span>
                             <span class="blur-word d2">e</span>
-                            <span class="blur-word d3 serif-it">autonomia energética.</span>
+                            <span class="blur-word d3 serif-it">autonomia.</span>
                         </h2>
                     </div>
 
-                    <div class="te-cap-grid">
-                        <!-- LEFT: ANIMATED PAYLOAD CAPACITY -->
-                        <article class="te-cap-card reveal-card d2">
-                            <div class="te-cap-head">
-                                <h3>Capacidade de Carga</h3>
-                                <span class="te-dim-badge" style="position:static; background:#eef2ff; color:var(--cobalt); border:1px solid rgba(79,107,255,0.28);">ATÉ 60 KG</span>
+                    <div class="cx-grid">
+                        <!-- LEFT: PAYLOAD 35 KG -->
+                        <article class="cx-card reveal-card d2">
+                            <div class="cx-head">
+                                <span class="cx-kicker">Capacidade de carga</span>
+                                <span class="cx-chip"><span class="mx-dot" style="background:#4f6bff;"></span>Piso plano industrial</span>
                             </div>
+                            <div class="cx-hero"><span data-count="35">35</span><small style="color:var(--cobalt);">kg</small></div>
+                            <p class="cx-sub">Carga útil máxima sobre o deck do AGV.</p>
 
-                            <div class="te-cap-viz">
-                                <svg viewBox="0 0 560 280" width="560" height="280" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <!-- Floor line -->
-                                    <line x1="60" y1="224" x2="500" y2="224" stroke="rgba(17,19,27,0.18)" stroke-width="2" stroke-dasharray="6 4"/>
-                                    <!-- AGV Side Silhouette -->
-                                    <rect x="130" y="164" width="300" height="46" rx="12" fill="#11131b"/>
-                                    <rect x="150" y="174" width="260" height="10" rx="5" fill="#2c3347"/>
-                                    <!-- Drive wheel + caster -->
-                                    <circle cx="280" cy="206" r="24" fill="#2c3347" stroke="#11131b" stroke-width="4"/>
-                                    <circle cx="280" cy="206" r="9" fill="#4f6bff"/>
-                                    <circle cx="164" cy="214" r="10" fill="#7d8598"/>
-                                    <circle cx="396" cy="214" r="10" fill="#7d8598"/>
-
-                                    <!-- Animated KLT Payload Crates -->
-                                    <g class="cargo-box-1">
-                                        <rect x="168" y="106" width="108" height="52" rx="8" fill="#4f6bff" stroke="#11131b" stroke-width="2"/>
-                                        <line x1="184" y1="122" x2="260" y2="122" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round"/>
-                                        <text x="222" y="144" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="600">30 KG</text>
-                                    </g>
-                                    <g class="cargo-box-2">
-                                        <rect x="284" y="106" width="108" height="52" rx="8" fill="#7b61ff" stroke="#11131b" stroke-width="2"/>
-                                        <line x1="300" y1="122" x2="376" y2="122" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round"/>
-                                        <text x="338" y="144" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="13" font-weight="600">+30 KG</text>
+                            <div class="cx-viz">
+                                <svg viewBox="90 84 620 266" xmlns="http://www.w3.org/2000/svg" fill="none">
+                                    <!-- Floor -->
+                                    <line x1="100" y1="316" x2="700" y2="316" stroke="rgba(17,19,27,0.22)" stroke-width="2"/>
+                                    <g stroke="rgba(17,19,27,0.1)" stroke-width="2">
+                                        <line x1="120" y1="326" x2="108" y2="338"/><line x1="180" y1="326" x2="168" y2="338"/><line x1="240" y1="326" x2="228" y2="338"/><line x1="300" y1="326" x2="288" y2="338"/><line x1="360" y1="326" x2="348" y2="338"/><line x1="420" y1="326" x2="408" y2="338"/><line x1="480" y1="326" x2="468" y2="338"/><line x1="540" y1="326" x2="528" y2="338"/><line x1="600" y1="326" x2="588" y2="338"/><line x1="660" y1="326" x2="648" y2="338"/>
                                     </g>
 
-                                    <!-- Dynamic Load Meter -->
-                                    <text x="80" y="42" fill="#4e5669" font-family="JetBrains Mono" font-size="12" letter-spacing="1.5">RESERVA DE TRAÇÃO · REDUÇÃO 3:1</text>
-                                    <text x="480" y="42" text-anchor="end" fill="#4f6bff" font-family="JetBrains Mono" font-size="13" font-weight="600">0 → 60 KG</text>
-                                    <rect x="80" y="54" width="400" height="10" rx="5" fill="rgba(17,19,27,0.1)"/>
-                                    <rect x="80" y="54" width="330" height="10" rx="5" fill="url(#loadGrad)" class="cargo-meter-bar"/>
+                                    <!-- Contact ripples -->
+                                    <ellipse class="cx-contact" cx="380" cy="316" rx="60" ry="8" stroke="#4f6bff" stroke-width="2"/>
+                                    <ellipse class="cx-contact" cx="214" cy="316" rx="30" ry="5" stroke="#4f6bff" stroke-width="2"/>
+                                    <ellipse class="cx-contact" cx="546" cy="316" rx="30" ry="5" stroke="#4f6bff" stroke-width="2"/>
+
+                                    <!-- AGV side silhouette -->
+                                    <g class="cx-agv">
+                                        <rect x="170" y="222" width="420" height="70" rx="28" fill="#11131b"/>
+                                        <rect x="196" y="236" width="368" height="6" rx="3" fill="#2c3347"/>
+                                        <rect x="580" y="246" width="7" height="22" rx="3" fill="#14e390"/>
+                                        <circle cx="214" cy="304" r="12" fill="#7d8598"/>
+                                        <circle cx="546" cy="304" r="12" fill="#7d8598"/>
+                                        <circle cx="380" cy="286" r="30" fill="#2c3347" stroke="#11131b" stroke-width="6"/>
+                                        <circle cx="380" cy="286" r="10" fill="#4f6bff"/>
+                                        <text x="266" y="275" text-anchor="middle" fill="#7d8598" font-family="JetBrains Mono" font-size="13" letter-spacing="2">ELETRON AGV</text>
+                                        <text x="494" y="275" text-anchor="middle" fill="#7d8598" font-family="JetBrains Mono" font-size="13" letter-spacing="2">18 KG</text>
+                                    </g>
+
+                                    <!-- Load arrows -->
+                                    <g stroke="#4f6bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <g class="cx-arrow"><line x1="140" y1="120" x2="140" y2="170"/><polyline points="130,160 140,172 150,160"/></g>
+                                        <g class="cx-arrow a2"><line x1="620" y1="120" x2="620" y2="170"/><polyline points="610,160 620,172 630,160"/></g>
+                                    </g>
+
+                                    <!-- 35 kg crate (drops in) -->
+                                    <g class="cx-crate">
+                                        <rect x="236" y="110" width="288" height="112" rx="12" fill="url(#cxCrateGrad)"/>
+                                        <rect x="236" y="110" width="288" height="18" rx="9" fill="rgba(255,255,255,0.18)"/>
+                                        <rect x="340" y="138" width="80" height="12" rx="6" fill="rgba(17,19,27,0.28)"/>
+                                        <line x1="260" y1="164" x2="260" y2="210" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
+                                        <line x1="500" y1="164" x2="500" y2="210" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
+                                        <text x="380" y="198" text-anchor="middle" fill="#ffffff" font-family="Outfit" font-size="38" font-weight="800">35 KG</text>
+                                    </g>
                                     <defs>
-                                        <linearGradient id="loadGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <linearGradient id="cxCrateGrad" x1="0" y1="0" x2="1" y2="1">
                                             <stop offset="0%" stop-color="#4f6bff"/>
-                                            <stop offset="100%" stop-color="#14b87a"/>
+                                            <stop offset="100%" stop-color="#7b61ff"/>
                                         </linearGradient>
                                     </defs>
                                 </svg>
                             </div>
 
-                            <div class="te-cap-stats">
-                                <div class="te-cap-stat">
-                                    <small>Carga Útil</small>
-                                    <strong style="color:var(--cobalt);">Até 60 kg</strong>
+                            <div>
+                                <div class="cx-bar-row">
+                                    <span class="cx-kicker">Massa total em operação</span>
+                                    <strong>≈ 53 kg</strong>
                                 </div>
-                                <div class="te-cap-stat">
-                                    <small>Redução Motriz</small>
-                                    <strong>3:1 · 2× NEO</strong>
-                                </div>
-                                <div class="te-cap-stat">
-                                    <small>Margem (Piso Plano)</small>
-                                    <strong>Fator ~2×</strong>
+                                <div class="cx-bar"><span></span><span></span></div>
+                                <div class="cx-legend">
+                                    <span><span class="mx-dot" style="background:#11131b;"></span>AGV <b>18 kg</b></span>
+                                    <span><span class="mx-dot" style="background:#4f6bff;"></span>Carga <b>35 kg</b></span>
                                 </div>
                             </div>
                         </article>
 
-                        <!-- RIGHT: ANIMATED LIQUID BATTERY -->
-                        <article class="te-cap-card reveal-card d3">
-                            <div class="te-cap-head">
-                                <h3>Capacidade da Bateria</h3>
-                                <span class="te-dim-badge" style="position:static; background:#e8faf3; color:#0b7a4e; border:1px solid rgba(20,227,144,0.4);">12 V · 18 AH</span>
+                        <!-- RIGHT: LIQUID BATTERY 216 WH -->
+                        <article class="cx-card reveal-card d3">
+                            <div class="cx-head">
+                                <span class="cx-kicker">Capacidade da bateria</span>
+                                <span class="cx-chip"><span class="mx-dot" style="background:#14e390;"></span>12 V · 18 Ah</span>
                             </div>
+                            <div class="cx-hero"><span data-count="216">216</span><small style="color:#0b9a62;">Wh</small></div>
+                            <p class="cx-sub">Energia embarcada para um turno completo.</p>
 
-                            <div class="te-cap-viz">
-                                <svg viewBox="0 0 560 280" width="560" height="280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <div class="cx-viz">
+                                <svg viewBox="70 30 640 290" xmlns="http://www.w3.org/2000/svg" fill="none">
                                     <defs>
-                                        <clipPath id="batteryLiquidClip">
-                                            <rect x="172" y="64" width="216" height="176" rx="14"/>
+                                        <clipPath id="cxBatClip">
+                                            <rect x="124" y="64" width="472" height="212" rx="22"/>
                                         </clipPath>
-                                        <linearGradient id="liqGradFront" x1="0" y1="0" x2="0" y2="1">
+                                        <linearGradient id="cxLiqFront" x1="0" y1="0" x2="0" y2="1">
                                             <stop offset="0%" stop-color="#14e390"/>
-                                            <stop offset="100%" stop-color="#4f6bff"/>
+                                            <stop offset="100%" stop-color="#0bb5a0"/>
                                         </linearGradient>
-                                        <linearGradient id="liqGradBack" x1="0" y1="0" x2="0" y2="1">
+                                        <linearGradient id="cxLiqBack" x1="0" y1="0" x2="0" y2="1">
                                             <stop offset="0%" stop-color="rgba(79,107,255,0.55)"/>
-                                            <stop offset="100%" stop-color="rgba(123,97,255,0.75)"/>
+                                            <stop offset="100%" stop-color="rgba(79,107,255,0.8)"/>
                                         </linearGradient>
                                     </defs>
 
-                                    <!-- Battery Terminals -->
-                                    <rect x="204" y="34" width="42" height="20" rx="5" fill="#11131b"/>
-                                    <rect x="314" y="34" width="42" height="20" rx="5" fill="#ff4d5a"/>
-                                    <text x="225" y="48" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="12" font-weight="700">−</text>
-                                    <text x="335" y="48" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="12" font-weight="700">+</text>
+                                    <!-- Terminal cap -->
+                                    <rect x="616" y="126.0" width="34" height="88" rx="12" fill="#11131b"/>
+                                    <!-- Shell -->
+                                    <rect x="110" y="50" width="500" height="240" rx="36" fill="#ffffff" stroke="#11131b" stroke-width="6"/>
 
-                                    <!-- Battery Outer Shell -->
-                                    <rect x="164" y="54" width="232" height="196" rx="20" fill="#ffffff" stroke="#11131b" stroke-width="4"/>
-
-                                    <!-- Animated Liquid Waves inside Battery -->
-                                    <g clip-path="url(#batteryLiquidClip)">
-                                        <rect x="164" y="54" width="232" height="196" fill="#f3f5fa"/>
-                                        <!-- Back Wave -->
-                                        <path class="bat-wave-back" fill="url(#liqGradBack)" d="M160 112 Q 210 96, 260 112 T 360 112 T 460 112 T 560 112 T 660 112 L 660 260 L 160 260 Z"/>
-                                        <!-- Front Wave -->
-                                        <path class="bat-wave-front" fill="url(#liqGradFront)" d="M160 116 Q 210 132, 260 116 T 360 116 T 460 116 T 560 116 T 660 116 L 660 260 L 160 260 Z"/>
+                                    <g clip-path="url(#cxBatClip)">
+                                        <rect x="124" y="64" width="472" height="212" fill="#eef0f4"/>
+                                        <g class="cx-level">
+                                            <g class="cx-wave-back"><path fill="url(#cxLiqBack)" d="M-400 0 q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 L 1400 320 L -400 320 Z"/></g>
+                                            <g class="cx-wave-front"><path fill="url(#cxLiqFront)" transform="translate(0 8)" d="M-400 0 q50 9 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 L 1400 320 L -400 320 Z"/></g>
+                                            <circle class="cx-bubble" cx="190" cy="190" r="6" fill="rgba(255,255,255,0.7)"/>
+                                            <circle class="cx-bubble b2" cx="300" cy="200" r="4" fill="rgba(255,255,255,0.7)"/>
+                                            <circle class="cx-bubble b3" cx="430" cy="196" r="7" fill="rgba(255,255,255,0.6)"/>
+                                            <circle class="cx-bubble b4" cx="520" cy="204" r="5" fill="rgba(255,255,255,0.7)"/>
+                                            <circle class="cx-bubble b5" cx="250" cy="206" r="3.5" fill="rgba(255,255,255,0.8)"/>
+                                        </g>
+                                        <line x1="202.7" y1="64" x2="202.7" y2="276" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><line x1="281.3" y1="64" x2="281.3" y2="276" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><line x1="360.0" y1="64" x2="360.0" y2="276" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><line x1="438.7" y1="64" x2="438.7" y2="276" stroke="rgba(255,255,255,0.28)" stroke-width="2"/><line x1="517.3" y1="64" x2="517.3" y2="276" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
                                     </g>
 
-                                    <!-- Center Energy Label -->
-                                    <text x="280" y="170" text-anchor="middle" fill="#ffffff" font-family="Outfit" font-size="40" font-weight="800" style="text-shadow:0 2px 10px rgba(17,19,27,0.35);">216 Wh</text>
-                                    <text x="280" y="196" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-family="JetBrains Mono" font-size="13" letter-spacing="1.5">BANCO 12 V / 18 AH</text>
+                                    <!-- Centre label -->
+                                    <g class="cx-bolt">
+                                        <path d="M366 112 L336 178 H362 L350 226 L392 154 H364 L380 112 Z" fill="#ffffff" stroke="#11131b" stroke-width="4" stroke-linejoin="round"/>
+                                    </g>
                                 </svg>
                             </div>
 
-                            <div class="te-cap-stats">
-                                <div class="te-cap-stat">
-                                    <small>Energia Total</small>
-                                    <strong style="color:#0b7a4e;">216 Wh</strong>
+                            <div class="cx-stats">
+                                <div>
+                                    <span class="mx-kicker">Autonomia</span>
+                                    <span class="te-spec-val">4 a 6 h</span>
                                 </div>
-                                <div class="te-cap-stat">
-                                    <small>Autonomia*</small>
-                                    <strong>4 a 6 h</strong>
+                                <div>
+                                    <span class="mx-kicker">Recarga</span>
+                                    <span class="te-spec-val">4 a 5 h</span>
                                 </div>
-                                <div class="te-cap-stat">
-                                    <small>Recarga*</small>
-                                    <strong>4 a 5 h (4 A)</strong>
+                                <div>
+                                    <span class="mx-kicker">Carregador</span>
+                                    <span class="te-spec-val">AGM 4 A</span>
                                 </div>
                             </div>
                         </article>
@@ -4355,6 +4790,30 @@
         }
 
         /* ===========================================
+           COUNT-UP NUMBERS (Slides 08–09 hero metrics)
+           =========================================== */
+        function runCountUps(idx) {
+            const slide = document.querySelectorAll('.slide')[idx];
+            if (!slide) return;
+            const instant = document.documentElement.classList.contains('instant-render');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            slide.querySelectorAll('[data-count]').forEach((el) => {
+                const target = parseFloat(el.dataset.count);
+                if (instant || reducedMotion) { el.textContent = target; return; }
+                const t0 = performance.now();
+                const delay = 450, dur = 1500;
+                el.textContent = '0';
+                const step = (now) => {
+                    const p = Math.min(1, Math.max(0, (now - t0 - delay) / dur));
+                    const e = 1 - Math.pow(1 - p, 4);
+                    el.textContent = Math.round(target * e);
+                    if (p < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            });
+        }
+
+        /* ===========================================
            SLIDE 05: LIVE 60FPS LINE-FOLLOWING CANVAS ANIMATION
            Shows Eletron AGV tracking an industrial S-curve guide line
            =========================================== */
@@ -4528,6 +4987,7 @@
             requestAnimationFrame((now) => { lastTime = now; draw(now); });
 
             window.__onSlideChange = (idx) => {
+                runCountUps(idx);
                 isSimActive = (idx === 4);
                 if (isSimActive && !reduced && rafId === null) {
                     lastTime = performance.now();
