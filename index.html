@@ -1,0 +1,4048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELETRON — Robô Móvel Autônomo para Intralogística Industrial</title>
+
+    <!-- Google Fonts: Outfit (Geometric Display), Instrument Serif (Editorial Accent), Plus Jakarta Sans (Body), JetBrains Mono (Technical) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================================
+           THEME TOKENS (MIDNIGHT INDIGO + COBALT + TE LIGHT)
+           Edit these variables to customize the palette
+           =========================================== */
+        :root {
+            --stage-bg: #03040a;
+            --slide-bg: #05060d;
+            --bg-mid: #090c18;
+            --card-bg: rgba(14, 18, 36, 0.74);
+            --card-bg-solid: #0d1122;
+            --card-border: rgba(140, 160, 255, 0.15);
+            --card-border-strong: rgba(140, 160, 255, 0.32);
+
+            --text-primary: #f6f8ff;
+            --text-secondary: #98a3c4;
+            --text-muted: #5d6787;
+
+            --cobalt: #4f6bff;
+            --violet: #7b61ff;
+            --lavender: #b4c2ff;
+            --cobalt-glow: rgba(79, 107, 255, 0.34);
+            --violet-glow: rgba(123, 97, 255, 0.24);
+
+            --emerald: #14e390;
+            --amber: #f5a623;
+            --crimson: #ff4d5a;
+
+            /* Teenage Engineering Light Industrial Contrast (Slides 8 & 9) */
+            --te-bg: #eef0f4;
+            --te-surface: #ffffff;
+            --te-surface-2: #e4e7ee;
+            --te-ink: #11131b;
+            --te-secondary: #4e5669;
+            --te-muted: #7d8598;
+            --te-line: rgba(17, 19, 27, 0.12);
+
+            --font-display: 'Outfit', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --dur-reveal: 0.85s;
+        }
+
+        /* ===========================================
+           RESET
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===========================================
+           FIXED 16:9 STAGE: MANDATORY BASE STYLES
+           Include this ENTIRE file in every presentation.
+           Slides are authored at 1920×1080 and scaled as a whole.
+           =========================================== */
+
+        /* 1. Lock the browser viewport */
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 2. Full-window deck viewport */
+        .deck-viewport {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+
+        /* 3. Fixed 16:9 design canvas.
+           JavaScript sets transform: translate(...) scale(...). */
+        .deck-stage {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+
+        /* 4. Slides stack inside the fixed stage.
+           Content must be laid out at 1920×1080, not reflowed per device. */
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+        }
+
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+
+        /* 5. Keep media inside authored slide bounds */
+        img,
+        video,
+        canvas,
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* 6. Presentation chrome stays outside the slide design system */
+        .deck-controls {
+            position: fixed;
+            left: 50%;
+            bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        /* 7. Print one fixed-size slide per page */
+        @media print {
+            html,
+            body {
+                width: 1920px;
+                height: auto;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-viewport {
+                position: static;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .deck-stage {
+                position: static;
+                width: auto;
+                height: auto;
+                transform: none !important;
+                background: none;
+            }
+
+            .slide {
+                position: relative;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                width: 1920px;
+                height: 1080px;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .slide:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .deck-controls {
+                display: none !important;
+            }
+        }
+
+        /* 8. Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+        }
+
+        /* ===========================================
+           DRIBBBLE-INSPIRED MOTION CHOREOGRAPHY
+           Silky exponential ease-out + blur-in cascade + 3D tilt-up
+           =========================================== */
+        .slide {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            transition: opacity 0.55s var(--ease-expo), visibility 0.55s linear;
+        }
+
+        .reveal {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(24px);
+            transition: opacity var(--dur-reveal) var(--ease-expo),
+                        filter var(--dur-reveal) var(--ease-expo),
+                        transform var(--dur-reveal) var(--ease-expo);
+        }
+
+        .reveal-card {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(28px) scale(0.96);
+            transition: opacity 0.85s var(--ease-expo),
+                        filter 0.85s var(--ease-expo),
+                        transform 0.85s var(--ease-expo);
+        }
+
+        .reveal-tilt {
+            opacity: 0;
+            filter: blur(8px);
+            transform: perspective(1500px) rotateX(10deg) translateY(42px) scale(0.95);
+            transition: opacity 1.05s var(--ease-expo),
+                        filter 1.05s var(--ease-expo),
+                        transform 1.05s var(--ease-expo);
+        }
+
+        .blur-word {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(12px);
+            transform: translateY(20px);
+            transition: opacity 0.85s var(--ease-expo),
+                        filter 0.85s var(--ease-expo),
+                        transform 0.85s var(--ease-expo);
+        }
+
+        .slide.visible .reveal,
+        .slide.visible .reveal-card,
+        .slide.visible .reveal-tilt,
+        .slide.visible .blur-word {
+            opacity: 1;
+            filter: blur(0);
+            transform: none;
+        }
+
+        .d1 { transition-delay: 0.08s; }
+        .d2 { transition-delay: 0.16s; }
+        .d3 { transition-delay: 0.24s; }
+        .d4 { transition-delay: 0.32s; }
+        .d5 { transition-delay: 0.42s; }
+        .d6 { transition-delay: 0.52s; }
+        .d7 { transition-delay: 0.62s; }
+        .d8 { transition-delay: 0.72s; }
+
+        /* Instant mode for deep-link initial render / QA */
+        html.instant-render *,
+        html.instant-render *::before,
+        html.instant-render *::after {
+            transition-duration: 0.001ms !important;
+            transition-delay: 0ms !important;
+        }
+
+        /* ===========================================
+           SHARED ATMOSPHERE, GRIDS & TYPOGRAPHY
+           =========================================== */
+        .ambient-arc {
+            position: absolute;
+            left: 50%;
+            width: 1750px;
+            height: 760px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(79, 107, 255, 0.34) 0%, rgba(123, 97, 255, 0.14) 42%, transparent 72%);
+            filter: blur(42px);
+            pointer-events: none;
+        }
+
+        .bg-grid-subtle {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(140, 160, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(140, 160, 255, 0.045) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: radial-gradient(ellipse at 50% 45%, #000 20%, transparent 80%);
+            pointer-events: none;
+        }
+
+        .floor-grid-3d {
+            position: absolute;
+            left: -20%;
+            right: -20%;
+            bottom: -140px;
+            height: 520px;
+            background-image:
+                linear-gradient(rgba(120, 148, 255, 0.22) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(120, 148, 255, 0.22) 1px, transparent 1px);
+            background-size: 84px 84px;
+            transform: perspective(650px) rotateX(68deg);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 38%, rgba(0, 0, 0, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        .slide-pad {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            padding: 68px 96px 84px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(79, 107, 255, 0.10);
+            border: 1px solid rgba(140, 160, 255, 0.24);
+            font-family: var(--font-mono);
+            font-size: 15px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--lavender);
+        }
+
+        .pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cobalt);
+            box-shadow: 0 0 12px var(--cobalt);
+        }
+
+        .brand-mini {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 0.18em;
+            color: var(--text-secondary);
+        }
+
+        .slide-h2 {
+            font-family: var(--font-display);
+            font-size: 66px;
+            font-weight: 600;
+            line-height: 1.07;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .serif-it {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--lavender);
+            letter-spacing: 0;
+        }
+
+        .gradient-text {
+            background: linear-gradient(110deg, #ffffff 15%, #b4c2ff 60%, #7b61ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .lead-p {
+            font-size: 24px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            max-width: 980px;
+        }
+
+        .bento-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 34px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .bento-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(165, 180, 252, 0.45), transparent);
+        }
+
+        .slide-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid rgba(140, 160, 255, 0.12);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* ===========================================
+           SLIDE 1: DJI ATMOSPHERIC HERO (ABERTURA)
+           Luminous cobalt-slate horizon backlighting the matte-black Fusion render
+           =========================================== */
+        .hero-studio-sky {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 85% 52% at 50% 62%, rgba(118, 152, 255, 0.56) 0%, rgba(79, 107, 255, 0.24) 38%, rgba(12, 18, 42, 0.85) 72%, #05060d 100%),
+                linear-gradient(180deg, #04060e 0%, #0b1128 38%, #283c75 64%, #7c96d6 72%, #11182f 75%, #060812 100%);
+            z-index: 0;
+        }
+
+        .hero-studio-floor {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 315px;
+            background:
+                radial-gradient(ellipse 56% 45% at 50% 28%, rgba(155, 182, 255, 0.34) 0%, rgba(79, 107, 255, 0.10) 52%, transparent 78%),
+                linear-gradient(180deg, #1b2546 0%, #0d1226 35%, #050711 100%);
+            border-top: 1px solid rgba(190, 210, 255, 0.35);
+            z-index: 1;
+        }
+
+        .hero-robot-wrap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            bottom: 92px;
+            width: 800px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .hero-robot-wrap img {
+            width: 100%;
+            height: auto;
+            filter:
+                drop-shadow(0 -6px 26px rgba(145, 178, 255, 0.42))
+                drop-shadow(0 28px 34px rgba(0, 0, 0, 0.88));
+        }
+
+        .hero-floor-shadow {
+            width: 680px;
+            height: 38px;
+            margin-top: -22px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 78%);
+            filter: blur(8px);
+        }
+
+        .dji-nav {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 46px 96px 0;
+        }
+
+        .eletron-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .eletron-logo-text {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            color: #ffffff;
+        }
+
+        .dji-nav-links {
+            display: flex;
+            gap: 38px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: 0.14em;
+            color: rgba(246, 248, 255, 0.72);
+            text-transform: uppercase;
+        }
+
+        .dji-hero-center {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            margin-top: 38px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dji-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 17px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--lavender);
+            margin-bottom: 18px;
+        }
+
+        .dji-title {
+            font-family: var(--font-display);
+            font-size: 108px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            color: #ffffff;
+            margin-bottom: 18px;
+        }
+
+        .dji-title span {
+            font-weight: 300;
+            color: var(--lavender);
+        }
+
+        .dji-slogan {
+            font-family: var(--font-body);
+            font-size: 30px;
+            font-weight: 500;
+            color: rgba(246, 248, 255, 0.92);
+            margin-bottom: 26px;
+        }
+
+        .dji-pills {
+            display: flex;
+            gap: 16px;
+        }
+
+        .ghost-pill {
+            padding: 12px 26px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            background: rgba(10, 14, 30, 0.42);
+            backdrop-filter: blur(10px);
+            font-family: var(--font-body);
+            font-size: 17px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .ghost-pill.primary {
+            background: linear-gradient(135deg, var(--cobalt), var(--violet));
+            border-color: rgba(180, 194, 255, 0.5);
+            box-shadow: 0 0 28px rgba(79, 107, 255, 0.45);
+        }
+
+        .dji-bottom-bar {
+            position: absolute;
+            left: 96px;
+            right: 96px;
+            bottom: 58px;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .dji-index {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: rgba(246, 248, 255, 0.48);
+        }
+
+        .dji-index .active-item {
+            color: #ffffff;
+            font-weight: 600;
+            padding-left: 14px;
+            border-left: 2px solid var(--cobalt);
+        }
+
+        .hero-team-box {
+            text-align: right;
+            background: rgba(8, 11, 24, 0.62);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(140, 160, 255, 0.22);
+            border-radius: 16px;
+            padding: 18px 26px;
+        }
+
+        .hero-team-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            color: var(--lavender);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .hero-team-names {
+            font-size: 15px;
+            line-height: 1.45;
+            color: rgba(246, 248, 255, 0.88);
+        }
+
+        /* ===========================================
+           SLIDE 2 & 3: O PROBLEMA
+           =========================================== */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+            margin-top: 42px;
+        }
+
+        .problem-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 350px;
+        }
+
+        .card-num {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--cobalt);
+            letter-spacing: 0.12em;
+            margin-bottom: 24px;
+        }
+
+        .problem-card h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .problem-card p {
+            font-size: 19px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+        }
+
+        .stat-callout {
+            margin-top: 32px;
+            padding: 26px 36px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, rgba(79, 107, 255, 0.16), rgba(123, 97, 255, 0.08));
+            border: 1px solid rgba(140, 160, 255, 0.26);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .stat-callout p {
+            font-size: 23px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .compare-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
+            margin-top: 38px;
+            flex: 1;
+            align-items: stretch;
+        }
+
+        .compare-panel {
+            padding: 42px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .compare-panel.legacy {
+            background: rgba(18, 20, 32, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .compare-panel.modern {
+            background: linear-gradient(155deg, rgba(30, 42, 92, 0.62), rgba(14, 18, 38, 0.85));
+            border: 1px solid rgba(120, 148, 255, 0.38);
+            box-shadow: 0 24px 64px rgba(79, 107, 255, 0.16);
+        }
+
+        .compare-tag {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .compare-panel h3 {
+            font-family: var(--font-display);
+            font-size: 38px;
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+
+        .check-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            font-size: 21px;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+
+        .compare-panel.modern .check-list li {
+            color: #e4e9ff;
+        }
+
+        .bullet-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            margin-top: 2px;
+        }
+
+        .bullet-icon.neg {
+            background: rgba(255, 77, 90, 0.14);
+            color: var(--crimson);
+            border: 1px solid rgba(255, 77, 90, 0.35);
+        }
+
+        .bullet-icon.pos {
+            background: rgba(20, 227, 144, 0.14);
+            color: var(--emerald);
+            border: 1px solid rgba(20, 227, 144, 0.38);
+        }
+
+        /* ===========================================
+           SLIDE 4: A SOLUÇÃO — CONHEÇA O ELETRON (DJI CINEMATIC)
+           Full-bleed atmospheric horizon backlighting the isometric Fusion render
+           =========================================== */
+        .sol-cine-sky {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 78% 48% at 50% 56%, rgba(110, 148, 255, 0.48) 0%, rgba(79, 107, 255, 0.20) 36%, rgba(11, 16, 38, 0.88) 70%, #04050c 100%),
+                radial-gradient(ellipse 46% 24% at 50% 60%, rgba(210, 224, 255, 0.24) 0%, transparent 72%),
+                linear-gradient(180deg, #04060e 0%, #0b1128 34%, #22356b 56%, #6885cc 61%, #0e152c 64%, #050710 100%);
+            z-index: 0;
+        }
+
+        .sol-cine-floor {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 422px;
+            background:
+                radial-gradient(ellipse 52% 42% at 50% 18%, rgba(145, 176, 255, 0.30) 0%, rgba(79, 107, 255, 0.10) 48%, transparent 76%),
+                linear-gradient(180deg, #182242 0%, #0b1022 28%, #04060e 100%);
+            border-top: 1px solid rgba(190, 210, 255, 0.32);
+            z-index: 1;
+        }
+
+        .sol-cine-floor::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(140, 165, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(140, 165, 255, 0.06) 1px, transparent 1px);
+            background-size: 72px 72px;
+            transform: perspective(680px) rotateX(68deg);
+            transform-origin: 50% 0%;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 80%);
+            -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 80%);
+            pointer-events: none;
+        }
+
+        .sol-cine-header {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sol-cine-header .slide-h2 {
+            font-size: 68px;
+            line-height: 1.04;
+            margin-bottom: 12px;
+        }
+
+        .sol-cine-header .lead-p {
+            max-width: 980px;
+            font-size: 21px;
+            line-height: 1.42;
+            color: rgba(240, 244, 255, 0.86);
+            margin-bottom: 16px;
+        }
+
+        .sol-cine-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            background: rgba(8, 12, 26, 0.58);
+            border: 1px solid rgba(140, 160, 255, 0.28);
+            backdrop-filter: blur(12px);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            color: var(--lavender);
+            text-transform: uppercase;
+        }
+
+        .sol-cine-meta .ready-tag {
+            color: #7af2be;
+            font-weight: 600;
+        }
+
+        .sol-cine-robot {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            bottom: 238px;
+            width: 720px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .sol-cine-robot img {
+            width: 100%;
+            height: auto;
+            filter:
+                drop-shadow(0 -8px 30px rgba(135, 172, 255, 0.45))
+                drop-shadow(0 28px 34px rgba(0, 0, 0, 0.92));
+        }
+
+        .sol-cine-shadow {
+            width: 620px;
+            height: 36px;
+            margin-top: -26px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 55%, transparent 78%);
+            filter: blur(9px);
+        }
+
+        .sol-cine-dock {
+            position: absolute;
+            left: 96px;
+            right: 96px;
+            bottom: 84px;
+            z-index: 3;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .sol-mini {
+            background: rgba(9, 13, 28, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(140, 160, 255, 0.22);
+            border-radius: 16px;
+            padding: 18px 22px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+        }
+
+        .sol-mini-kicker {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            color: var(--lavender);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            opacity: 0.85;
+        }
+
+        .sol-mini h4 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .sol-mini p {
+            font-size: 15px;
+            line-height: 1.42;
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           SLIDE 5: LINE FOLLOWING LIVE MOTION (AAXION REF)
+           =========================================== */
+        .aaxion-shell {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 0.86fr 1.14fr;
+            gap: 44px;
+            align-items: stretch;
+            margin: 26px 0;
+        }
+
+        .aaxion-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .aaxion-title {
+            font-family: var(--font-display);
+            font-size: 62px;
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+
+        .aaxion-copy {
+            font-size: 21px;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .aaxion-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .aaxion-step {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            font-size: 18px;
+            color: #e4e9ff;
+        }
+
+        .aaxion-step b {
+            font-family: var(--font-mono);
+            color: var(--cobalt);
+            font-size: 15px;
+        }
+
+        .fleet-mini-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 22px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(22, 28, 56, 0.85), rgba(11, 14, 28, 0.92));
+            border: 1px solid rgba(120, 148, 255, 0.30);
+        }
+
+        .fleet-mini-card img {
+            width: 118px;
+            height: 82px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #eef0f4;
+        }
+
+        .fleet-mini-card h4 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .fleet-mini-card p {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--emerald);
+        }
+
+        .aaxion-media-box {
+            position: relative;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid var(--card-border-strong);
+            background: #070a14;
+            box-shadow: 0 28px 75px rgba(0, 0, 0, 0.65);
+        }
+
+        #lineSimCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .live-tag-top {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(8, 12, 24, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(140, 160, 255, 0.28);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .live-pulse {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--emerald);
+            box-shadow: 0 0 12px var(--emerald);
+            animation: blinkPulse 1.6s infinite;
+        }
+
+        @keyframes blinkPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .live-status-widget {
+            position: absolute;
+            right: 26px;
+            bottom: 26px;
+            width: 320px;
+            padding: 22px;
+            border-radius: 22px;
+            background: rgba(12, 16, 32, 0.78);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(165, 180, 252, 0.28);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        .lsw-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            color: var(--lavender);
+            text-transform: uppercase;
+        }
+
+        .lsw-row {
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #0b0f1e;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .lsw-row.accent-row {
+            background: linear-gradient(125deg, #4f6bff, #7b61ff);
+            color: #ffffff;
+        }
+
+        .lsw-val {
+            font-family: var(--font-display);
+            font-size: 27px;
+            font-weight: 700;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .lsw-lbl {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.78;
+        }
+
+        /* ===========================================
+           SLIDE 6 & 7: APLICAÇÕES (ASYMMETRIC BENTO + MICRO-ANIMATIONS) & FLUXO
+           =========================================== */
+        .apps-header-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 36px;
+            margin-top: 10px;
+        }
+
+        .sector-strip {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            padding-bottom: 6px;
+        }
+
+        .sector-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.16em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .sector-tags {
+            display: flex;
+            gap: 10px;
+        }
+
+        .sector-tag {
+            padding: 7px 15px;
+            border-radius: 999px;
+            background: rgba(79, 107, 255, 0.10);
+            border: 1px solid rgba(140, 160, 255, 0.26);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--lavender);
+            white-space: nowrap;
+        }
+
+        .apps-bento {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: 1fr 1fr;
+            gap: 22px;
+            height: 676px;
+            margin: 24px 0 18px;
+        }
+
+        .app-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 28px 26px;
+            background: rgba(12, 16, 32, 0.78);
+            border: 1px solid rgba(140, 160, 255, 0.15);
+            border-radius: 22px;
+            transition: border-color 0.3s ease, transform 0.35s var(--ease-expo);
+        }
+
+        .app-card:hover {
+            border-color: rgba(140, 160, 255, 0.42);
+            transform: translateY(-4px);
+        }
+
+        .app-card.span-3 { grid-column: span 3; }
+        .app-card.span-2 { grid-column: span 2; }
+
+        .app-viz {
+            height: 146px;
+            border-radius: 14px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(79, 107, 255, 0.10) 0%, #060914 75%);
+            border: 1px solid rgba(140, 160, 255, 0.11);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .app-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+            margin-bottom: 6px;
+        }
+
+        .app-card h3 {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: #ffffff;
+        }
+
+        .app-idx {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--cobalt);
+            letter-spacing: 0.1em;
+        }
+
+        .app-card p {
+            font-size: 17px;
+            line-height: 1.48;
+            color: var(--text-secondary);
+        }
+
+        /* Subtle living micro-animations inside Slide 06 cards */
+        @keyframes agvShuttleX {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(250px); }
+        }
+        @keyframes agvPingPong {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(280px); }
+        }
+        @keyframes sCurveGlide {
+            0% { transform: translate(0px, 0px); opacity: 0.35; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translate(236px, -36px); opacity: 0.35; }
+        }
+        @keyframes barFeed {
+            0%, 100% { opacity: 0.25; transform: scaleY(0.65); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+        @keyframes rackScan {
+            0%, 100% { fill: rgba(79, 107, 255, 0.16); stroke: rgba(140, 160, 255, 0.25); }
+            50% { fill: rgba(20, 227, 144, 0.32); stroke: #14e390; }
+        }
+        @keyframes nodeGlow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .anim-shuttle { animation: agvShuttleX 4.8s var(--ease-expo) infinite; }
+        .anim-pingpong { animation: agvPingPong 4.2s ease-in-out infinite; }
+        .anim-scurve { animation: sCurveGlide 3.8s ease-in-out infinite; }
+        .anim-feed-1 { transform-origin: center bottom; animation: barFeed 2.4s ease-in-out infinite 0s; }
+        .anim-feed-2 { transform-origin: center bottom; animation: barFeed 2.4s ease-in-out infinite 0.35s; }
+        .anim-feed-3 { transform-origin: center bottom; animation: barFeed 2.4s ease-in-out infinite 0.7s; }
+        .anim-feed-4 { transform-origin: center bottom; animation: barFeed 2.4s ease-in-out infinite 1.05s; }
+        .anim-rack-1 { animation: rackScan 3.6s ease-in-out infinite 0s; }
+        .anim-rack-2 { animation: rackScan 3.6s ease-in-out infinite 0.9s; }
+        .anim-rack-3 { animation: rackScan 3.6s ease-in-out infinite 1.8s; }
+        .anim-rack-4 { animation: rackScan 3.6s ease-in-out infinite 2.7s; }
+        .anim-pulse-1 { animation: nodeGlow 3.2s ease-in-out infinite 0s; }
+        .anim-pulse-2 { animation: nodeGlow 3.2s ease-in-out infinite 1.1s; }
+        .anim-pulse-3 { animation: nodeGlow 3.2s ease-in-out infinite 2.2s; }
+
+        .flow-track {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 22px;
+            margin-top: 52px;
+            position: relative;
+        }
+
+        .flow-connector {
+            position: absolute;
+            top: 44px;
+            left: 80px;
+            right: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(79, 107, 255, 0.25), var(--cobalt), var(--violet), rgba(20, 227, 144, 0.65));
+            z-index: 0;
+        }
+
+        .flow-step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .flow-node {
+            width: 88px;
+            height: 88px;
+            border-radius: 24px;
+            background: #0d1226;
+            border: 2px solid var(--cobalt);
+            box-shadow: 0 0 32px rgba(79, 107, 255, 0.28);
+            display: grid;
+            place-items: center;
+            font-family: var(--font-mono);
+            font-size: 26px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .flow-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 28px 24px;
+            min-height: 310px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .flow-card h3 {
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .flow-card p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .flow-meta {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--lavender);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* ===========================================
+           SLIDES 8 & 9: TEENAGE ENGINEERING LIGHT SPECS
+           =========================================== */
+        .slide-te {
+            background: var(--te-bg);
+            color: var(--te-ink);
+        }
+
+        .slide-te .section-pill {
+            background: rgba(17, 19, 27, 0.06);
+            border-color: rgba(17, 19, 27, 0.16);
+            color: var(--te-ink);
+        }
+
+        .slide-te .brand-mini {
+            color: var(--te-secondary);
+        }
+
+        .slide-te .slide-h2 {
+            color: var(--te-ink);
+        }
+
+        .slide-te .serif-it {
+            color: var(--cobalt);
+        }
+
+        .slide-te .slide-foot {
+            border-top-color: var(--te-line);
+            color: var(--te-muted);
+        }
+
+        .te-layout {
+            display: grid;
+            grid-template-columns: 1.06fr 0.94fr;
+            gap: 44px;
+            align-items: stretch;
+            height: 700px;
+            min-height: 0;
+            margin: 18px 0 14px;
+        }
+
+        .te-photos {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .te-photo-box {
+            background: radial-gradient(ellipse at 50% 50%, #ffffff 0%, #eaedf3 75%, #dfe4ed 100%);
+            border: 1px solid var(--te-line);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 34px;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .te-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            filter: drop-shadow(0 14px 20px rgba(15, 20, 35, 0.20));
+        }
+
+        .te-caption {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--te-line);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            color: var(--te-ink);
+        }
+
+        .te-dim-badge {
+            position: absolute;
+            right: 18px;
+            bottom: 16px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: var(--te-ink);
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: 0.06em;
+        }
+
+        .te-spec-panel {
+            background: var(--te-surface);
+            border: 1px solid var(--te-line);
+            border-radius: 22px;
+            padding: 28px 36px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .te-spec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--te-line);
+            gap: 20px;
+        }
+
+        .te-spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .te-spec-key {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--te-muted);
+        }
+
+        .te-spec-val {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--te-ink);
+            text-align: right;
+        }
+
+        .te-three-cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 30px 0 18px;
+            flex: 1;
+        }
+
+        .te-col-card {
+            background: var(--te-surface);
+            border: 1px solid var(--te-line);
+            border-radius: 22px;
+            padding: 34px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .te-col-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--te-ink);
+            margin-bottom: 18px;
+        }
+
+        .te-col-head h3 {
+            font-family: var(--font-display);
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .te-col-head span {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--cobalt);
+            font-weight: 600;
+        }
+
+        .te-kv-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .te-kv {
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--te-line);
+        }
+
+        .te-kv:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .te-kv small {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--te-muted);
+            margin-bottom: 4px;
+        }
+
+        .te-kv strong {
+            font-family: var(--font-body);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--te-ink);
+            line-height: 1.35;
+        }
+
+        .te-note {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--te-muted);
+        }
+
+        /* ===========================================
+           SLIDE 10 & 11: ARQUITETURA & ENGENHARIA
+           =========================================== */
+        .diagram-frame {
+            flex: 1;
+            margin: 26px 0 18px;
+            background: rgba(10, 14, 28, 0.82);
+            border: 1px solid var(--card-border-strong);
+            border-radius: 26px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .eng-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-top: 30px;
+            flex: 1;
+        }
+
+        .eng-card {
+            padding: 36px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .eng-tag {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: 0.14em;
+            color: var(--lavender);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .eng-card h3 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .eng-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .eng-list li {
+            font-size: 19px;
+            line-height: 1.45;
+            color: var(--text-secondary);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .eng-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cobalt);
+        }
+
+        /* ===========================================
+           SLIDE 12: STUDIO MONITOR 3D MOCKUP (DASHBOARD)
+           Matches nocturnal studio monitor reference
+           =========================================== */
+        .studio-desk-slide {
+            background:
+                radial-gradient(ellipse 70% 55% at 44% 46%, rgba(65, 92, 225, 0.28) 0%, rgba(18, 24, 58, 0.32) 45%, #05060f 85%);
+        }
+
+        .desk-surface {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 280px;
+            background: linear-gradient(180deg, rgba(22, 29, 62, 0.65) 0%, rgba(10, 13, 28, 0.94) 55%, #050711 100%);
+            border-top: 1px solid rgba(150, 170, 255, 0.16);
+            z-index: 1;
+        }
+
+        .desk-reflection {
+            position: absolute;
+            left: 160px;
+            bottom: 140px;
+            width: 820px;
+            height: 110px;
+            background: radial-gradient(ellipse at center, rgba(79, 107, 255, 0.32) 0%, transparent 72%);
+            filter: blur(26px);
+            z-index: 2;
+        }
+
+        .monitor-layout {
+            display: grid;
+            grid-template-columns: 1.24fr 0.76fr;
+            gap: 56px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .monitor-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 1800px;
+        }
+
+        .monitor-bezel {
+            width: 980px;
+            height: 590px;
+            padding: 14px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #2b3248, #101422 50%, #1d2336);
+            border: 1px solid rgba(200, 214, 255, 0.26);
+            box-shadow:
+                -26px 34px 70px rgba(0, 0, 0, 0.78),
+                0 0 80px rgba(79, 107, 255, 0.24);
+            transform: rotateY(11deg) rotateX(2.5deg);
+            position: relative;
+        }
+
+        .monitor-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #0b0f14;
+            position: relative;
+        }
+
+        .monitor-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left top;
+        }
+
+        .monitor-glare {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0%, transparent 34%, transparent 75%, rgba(79, 107, 255, 0.08) 100%);
+            pointer-events: none;
+        }
+
+        .monitor-neck {
+            width: 146px;
+            height: 74px;
+            background: linear-gradient(180deg, #1b2133, #4a536b 65%, #7c87a3);
+            clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);
+            margin-top: -6px;
+            transform: rotateY(11deg);
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.65);
+        }
+
+        .monitor-foot {
+            width: 280px;
+            height: 14px;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #3e465c, #8893b0 50%, #3a4257);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+            transform: rotateY(11deg);
+        }
+
+        .hmi-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .hmi-item {
+            background: rgba(12, 16, 34, 0.80);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 22px 26px;
+        }
+
+        .hmi-item h4 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .hmi-item p {
+            font-size: 17px;
+            line-height: 1.48;
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           SLIDE 13: DIFERENCIAIS COMPETITIVOS
+           =========================================== */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 26px;
+            margin-top: 38px;
+            flex: 1;
+        }
+
+        .diff-card {
+            padding: 36px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .diff-kicker {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            letter-spacing: 0.14em;
+            color: var(--cobalt);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .diff-card h3 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            line-height: 1.15;
+        }
+
+        .diff-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .diff-card li {
+            font-size: 18px;
+            line-height: 1.48;
+            color: var(--text-secondary);
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .diff-card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--lavender);
+            font-family: var(--font-mono);
+            font-size: 14px;
+        }
+
+        .diff-value {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(140, 160, 255, 0.14);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--emerald);
+        }
+
+        /* ===========================================
+           SLIDE 14: DJI ENTERPRISE PITCH-BLACK SAFETY
+           Rim-backlit matte black Fusion front silhouette + emerald LED glow
+           =========================================== */
+        .safety-studio-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 52% 34% at 50% 58%, rgba(20, 227, 144, 0.34) 0%, rgba(79, 107, 255, 0.16) 44%, rgba(3, 5, 10, 0.96) 76%, #020306 100%);
+            z-index: 0;
+        }
+
+        .safety-studio-floor {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 360px;
+            background:
+                radial-gradient(ellipse 48% 40% at 50% 18%, rgba(90, 145, 255, 0.24) 0%, rgba(20, 227, 144, 0.10) 42%, transparent 72%),
+                linear-gradient(180deg, rgba(14, 22, 38, 0.85) 0%, #04060b 55%, #020306 100%);
+            border-top: 1px solid rgba(122, 242, 190, 0.22);
+            z-index: 1;
+        }
+
+        .safety-robot-wrap {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            bottom: 150px;
+            width: 740px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .safety-robot-wrap img {
+            width: 100%;
+            height: auto;
+            filter:
+                drop-shadow(0 -6px 24px rgba(122, 242, 190, 0.44))
+                drop-shadow(0 0 12px rgba(140, 180, 255, 0.28))
+                drop-shadow(0 24px 30px rgba(0, 0, 0, 0.92));
+        }
+
+        .safety-led-bar {
+            position: absolute;
+            bottom: 96px;
+            width: 44px;
+            height: 6px;
+            border-radius: 999px;
+            background: #2affab;
+            box-shadow: 0 0 18px 4px rgba(20, 227, 144, 0.85);
+            opacity: 0.92;
+        }
+
+        .safety-led-bar.left { left: 222px; }
+        .safety-led-bar.right { right: 222px; }
+
+        .safety-top-center {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -8px;
+        }
+
+        .safety-prio-bar {
+            display: inline-flex;
+            gap: 14px;
+            margin-top: 26px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            background: rgba(8, 12, 24, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(12px);
+        }
+
+        .prio-chip {
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .prio-chip.e255 { background: rgba(255, 77, 90, 0.2); color: #ff8e97; border: 1px solid rgba(255, 77, 90, 0.5); }
+        .prio-chip.j100 { background: rgba(245, 166, 35, 0.18); color: #ffd07a; border: 1px solid rgba(245, 166, 35, 0.45); }
+        .prio-chip.a30  { background: rgba(20, 227, 144, 0.16); color: #7af2be; border: 1px solid rgba(20, 227, 144, 0.45); }
+
+        .safety-bottom-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .safety-glass {
+            background: rgba(8, 11, 20, 0.76);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 24px 26px;
+        }
+
+        .safety-glass h4 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+
+        .safety-glass p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           SLIDE 15: MATURIDADE & TRANSPARÊNCIA (SEGURANÇA)
+           =========================================== */
+        .maturity-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 34px;
+            flex: 1;
+        }
+
+        .mat-col {
+            padding: 36px 34px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            width: fit-content;
+            margin-bottom: 20px;
+        }
+
+        .mat-badge.done { background: rgba(20, 227, 144, 0.14); color: var(--emerald); border: 1px solid rgba(20, 227, 144, 0.36); }
+        .mat-badge.plan { background: rgba(79, 107, 255, 0.16); color: var(--lavender); border: 1px solid rgba(79, 107, 255, 0.42); }
+        .mat-badge.cert { background: rgba(245, 166, 35, 0.15); color: #ffd07a; border: 1px solid rgba(245, 166, 35, 0.4); }
+
+        .mat-col h3 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .mat-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .mat-list li {
+            font-size: 19px;
+            line-height: 1.48;
+            color: var(--text-secondary);
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .mat-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .mat-col.col-done .mat-list li::before { background: var(--emerald); }
+        .mat-col.col-plan .mat-list li::before { background: var(--cobalt); }
+        .mat-col.col-cert .mat-list li::before { background: var(--amber); }
+
+        .mat-foot {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(140, 160, 255, 0.14);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ===========================================
+           SLIDE 16: ENCERRAMENTO — NOSSA PROPOSTA
+           =========================================== */
+        .closing-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 64px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .closing-quote {
+            font-family: var(--font-display);
+            font-size: 62px;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            margin-bottom: 28px;
+        }
+
+        .closing-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        .benefit-pill {
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: rgba(79, 107, 255, 0.12);
+            border: 1px solid rgba(140, 160, 255, 0.28);
+            font-size: 17px;
+            color: #e6ebff;
+        }
+
+        .commercial-card {
+            padding: 38px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .comm-block small {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--lavender);
+            margin-bottom: 6px;
+        }
+
+        .comm-block p {
+            font-size: 19px;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+
+        .comm-divider {
+            height: 1px;
+            background: rgba(140, 160, 255, 0.16);
+        }
+
+        /* ===========================================
+           DECK CHROME (OUTSIDE 1920x1080 STAGE)
+           =========================================== */
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 1001;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cobalt), var(--violet), var(--lavender));
+            transition: width 0.45s var(--ease-expo);
+        }
+
+        .deck-controls {
+            bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(8, 11, 24, 0.72);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(140, 160, 255, 0.22);
+            color: #f6f8ff;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            opacity: 0.78;
+            transition: opacity 0.25s ease;
+        }
+
+        .deck-controls:hover {
+            opacity: 1;
+        }
+
+        .nav-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(140, 160, 255, 0.24);
+            background: rgba(255, 255, 255, 0.06);
+            color: #f6f8ff;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--cobalt);
+            border-color: var(--cobalt);
+        }
+
+        .dots-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot-btn {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.26);
+            cursor: pointer;
+            transition: width 0.28s var(--ease-expo), background 0.25s ease;
+        }
+
+        .dot-btn.active {
+            width: 22px;
+            background: var(--cobalt);
+        }
+
+        /* Compact controls pill outside stage on narrow phones */
+        @media (max-width: 640px) {
+            .dots-wrap {
+                display: none;
+            }
+            .deck-controls {
+                gap: 10px;
+                padding: 6px 12px;
+                white-space: nowrap;
+            }
+        }
+
+        /* ===========================================
+           INLINE EDITING (JS HOVER GRACE PERIOD + E KEY)
+           Do NOT use CSS ~ sibling selector for this!
+           =========================================== */
+        .edit-hotzone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 80px;
+            height: 80px;
+            z-index: 10000;
+            cursor: pointer;
+        }
+
+        .edit-toggle {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, background 0.2s ease;
+            z-index: 10001;
+            padding: 9px 15px;
+            border-radius: 999px;
+            border: 1px solid rgba(140, 160, 255, 0.32);
+            background: rgba(8, 11, 24, 0.90);
+            color: #f6f8ff;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-toggle.show,
+        .edit-toggle.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .edit-toggle.active {
+            background: var(--cobalt);
+            border-color: var(--lavender);
+            color: #fff;
+        }
+
+        .edit-mode [contenteditable="true"] {
+            outline: 2px dashed rgba(123, 97, 255, 0.85);
+            outline-offset: 4px;
+            border-radius: 6px;
+            cursor: text;
+        }
+
+        .save-toast {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 10002;
+            padding: 10px 18px;
+            border-radius: 10px;
+            background: rgba(8, 11, 24, 0.94);
+            border: 1px solid var(--cobalt);
+            color: #f6f8ff;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .save-toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animated SVG signal dash for Architecture diagram */
+        @keyframes dataFlow {
+            from { stroke-dashoffset: 32; }
+            to   { stroke-dashoffset: 0; }
+        }
+        .bus-flow {
+            stroke-dasharray: 8 8;
+            animation: dataFlow 1.2s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Progress Bar -->
+    <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Inline Edit Controls (Outside Stage) -->
+    <div class="edit-hotzone" title="Passe o mouse ou pressione E para editar textos"></div>
+    <button class="edit-toggle" id="editToggle" title="Modo de edição (E)">✏️ Editar (E)</button>
+    <div class="save-toast" id="saveToast">HTML atualizado salvo!</div>
+
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+
+            <!-- ===================================================
+                 SLIDE 01: ABERTURA — DJI ATMOSPHERIC HERO (FUSION RENDER)
+                 =================================================== -->
+            <section class="slide active visible" aria-label="01 Abertura Eletron AGV">
+                <div class="hero-studio-sky"></div>
+                <div class="hero-studio-floor"></div>
+                <div class="hero-robot-wrap reveal d3">
+                    <img src="assets/fusion_hero_dji.png" alt="Render oficial Fusion 360 do Eletron AGV completo">
+                    <div class="hero-floor-shadow"></div>
+                </div>
+
+                <header class="dji-nav reveal d1">
+                    <div class="eletron-logo">
+                        <!-- Custom Eletron Vector Logomark -->
+                        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                            <rect x="2" y="2" width="36" height="36" rx="10" stroke="#7b61ff" stroke-width="2" fill="rgba(79,107,255,0.14)"/>
+                            <path d="M12 13H28M12 20H24M12 27H28" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+                            <circle cx="29" cy="20" r="2.6" fill="#4f6bff"/>
+                        </svg>
+                        <span class="eletron-logo-text">ELETRON</span>
+                    </div>
+                    <div class="dji-nav-links">
+                        <span>Automação Industrial</span>
+                        <span>Intralogística</span>
+                        <span>Plataforma ROS 2</span>
+                    </div>
+                </header>
+
+                <div class="dji-hero-center">
+                    <div class="dji-eyebrow reveal d2">VEÍCULO GUIADO AUTONOMAMENTE · AUTOMAÇÃO &amp; LOGÍSTICA INDUSTRIAL</div>
+                    <h1 class="dji-title">
+                        <span class="blur-word d2" style="font-weight:700;color:#fff;">ELETRON</span>
+                        <span class="blur-word d3">AGV</span>
+                    </h1>
+                    <p class="dji-slogan reveal d4">Movimentação autônoma com precisão industrial e supervisão em tempo real.</p>
+                    <div class="dji-pills reveal d5">
+                        <span class="ghost-pill primary">Chassi Metálico Industrial</span>
+                        <span class="ghost-pill">Navegação Óptica PID + Curva S</span>
+                        <span class="ghost-pill">Web HMI &amp; Telemetria 20 Hz</span>
+                    </div>
+                </div>
+
+                <div class="dji-bottom-bar reveal d6">
+                    <div class="dji-index">
+                        <span>Visão Geral do Produto</span>
+                        <span class="active-item">Eletron AGV · Série Industrial</span>
+                        <span>Especificações &amp; Engenharia</span>
+                    </div>
+                    <div class="hero-team-box">
+                        <div class="hero-team-label">EQUIPE RESPONSÁVEL · ELETRON</div>
+                        <div class="hero-team-names">
+                            João Pedro de Campos da Silva · Bruno de Souza de Oliveira<br>
+                            Gustavo Pereira Cesário de Carvalho · Caike
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 02: O PROBLEMA — O DESAFIO DA LOGÍSTICA INDUSTRIAL
+                 =================================================== -->
+            <section class="slide" aria-label="02 O Problema da Logística Industrial">
+                <div class="ambient-arc" style="top: -360px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>02 · O PROBLEMA</span>
+                        <span class="brand-mini">ELETRON · 02 / 16</span>
+                    </header>
+
+                    <div>
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">A movimentação interna</span>
+                            <span class="blur-word d2">ainda consome</span>
+                            <span class="blur-word d3 serif-it">tempo produtivo.</span>
+                        </h2>
+                        <p class="lead-p reveal d3" style="margin-top: 20px;">
+                            Em grande parte das plantas industriais, o transporte de insumos entre estoque e linha de produção
+                            permanece manual — gerando gargalos silenciosos, retrabalho e variação de ritmo.
+                        </p>
+
+                        <div class="problem-grid">
+                            <article class="bento-card problem-card reveal-card d3">
+                                <div class="card-num">GARGALO 01</div>
+                                <div>
+                                    <h3>Dependência Manual</h3>
+                                    <p>Operadores e equipamentos convencionais ficam alocados em trajetos repetitivos que não agregam valor direto ao produto.</p>
+                                </div>
+                            </article>
+
+                            <article class="bento-card problem-card reveal-card d4">
+                                <div class="card-num">GARGALO 02</div>
+                                <div>
+                                    <h3>Deslocamentos Improdutivos</h3>
+                                    <p>Horas diárias perdidas em idas e vindas entre almoxarifado, células de montagem e expedição.</p>
+                                </div>
+                            </article>
+
+                            <article class="bento-card problem-card reveal-card d5">
+                                <div class="card-num">GARGALO 03</div>
+                                <div>
+                                    <h3>Falta de Padronização</h3>
+                                    <p>Fluxos irregulares criam picos de espera em algumas estações e acúmulo de material em outras.</p>
+                                </div>
+                            </article>
+
+                            <article class="bento-card problem-card reveal-card d6">
+                                <div class="card-num">GARGALO 04</div>
+                                <div>
+                                    <h3>Baixa Rastreabilidade</h3>
+                                    <p>Sem telemetria centralizada, gestores têm pouca visibilidade sobre o ritmo real da logística interna.</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="stat-callout reveal d7">
+                            <p>A movimentação interna de materiais ainda representa uma das maiores oportunidades de ganho imediato em produtividade industrial.</p>
+                            <span class="section-pill" style="flex-shrink:0;">OPORTUNIDADE DE AUTOMAÇÃO</span>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>DEMANDA POR EFICIÊNCIA OPERACIONAL</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 03: O PROBLEMA → TRANSFORMAÇÃO OPERACIONAL
+                 =================================================== -->
+            <section class="slide" aria-label="03 Operação Manual versus Automatizada">
+                <div class="ambient-arc" style="bottom: -440px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>02 · IMPACTO NA OPERAÇÃO</span>
+                        <span class="brand-mini">ELETRON · 03 / 16</span>
+                    </header>
+
+                    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Do transporte</span>
+                            <span class="blur-word d2">reativo ao fluxo</span>
+                            <span class="blur-word d3 serif-it">padronizado.</span>
+                        </h2>
+
+                        <div class="compare-cols">
+                            <div class="compare-panel legacy reveal-card d3">
+                                <div>
+                                    <div class="compare-tag" style="color: var(--crimson);">CENÁRIO CONVENCIONAL</div>
+                                    <h3>Movimentação Manual</h3>
+                                    <ul class="check-list">
+                                        <li><span class="bullet-icon neg">✕</span>Ritmo variável conforme disponibilidade de operadores e turnos.</li>
+                                        <li><span class="bullet-icon neg">✕</span>Paradas inesperadas na linha por atraso no abastecimento de peças.</li>
+                                        <li><span class="bullet-icon neg">✕</span>Risco ergonômico e fadiga em carregamentos repetitivos.</li>
+                                        <li><span class="bullet-icon neg">✕</span>Difícil replicar tempos de ciclo e medir gargalos logísticos.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="compare-panel modern reveal-card d4">
+                                <div>
+                                    <div class="compare-tag" style="color: var(--emerald);">CENÁRIO COM ELETRON AGV</div>
+                                    <h3>Intralogística Automatizada</h3>
+                                    <ul class="check-list">
+                                        <li><span class="bullet-icon pos">✓</span>Rotas cadenciadas, previsíveis e repetíveis a cada ciclo.</li>
+                                        <li><span class="bullet-icon pos">✓</span>Equipe humana liberada para tarefas técnicas de maior valor agregado.</li>
+                                        <li><span class="bullet-icon pos">✓</span>Aceleração controlada (Curva S) que protege cargas durante o trajeto.</li>
+                                        <li><span class="bullet-icon pos">✓</span>Monitoramento centralizado em tempo real via navegador web.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>PADRONIZAÇÃO · PREVISIBILIDADE · PRODUTIVIDADE</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 04: A SOLUÇÃO — CONHEÇA O ELETRON AGV
+                 =================================================== -->
+            <section class="slide" aria-label="04 A Solução Conheça o Eletron AGV">
+                <div class="sol-cine-sky"></div>
+                <div class="sol-cine-floor"></div>
+
+                <div class="sol-cine-robot reveal d3">
+                    <img src="assets/fusion_iso_detail.png" alt="Render isométrico completo do Eletron AGV no Fusion 360">
+                    <div class="sol-cine-shadow"></div>
+                </div>
+
+                <div class="slide-pad" style="position: relative; z-index: 3;">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>03 · A SOLUÇÃO</span>
+                        <span class="brand-mini">ELETRON · 04 / 16</span>
+                    </header>
+
+                    <div class="sol-cine-header">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Conheça o</span>
+                            <span class="blur-word d2 serif-it">Eletron AGV.</span>
+                        </h2>
+                        <p class="lead-p reveal d3">
+                            Veículo autônomo compacto de tração diferencial projetado para assumir o transporte interno
+                            de peças, insumos e cargas leves com implantação rápida e operação intuitiva.
+                        </p>
+                        <div class="sol-cine-meta reveal d4">
+                            <span>CHASSI METÁLICO · REV NEO · ELETRÔNICA INTEGRADA</span>
+                            <span>·</span>
+                            <span class="ready-tag">● PRONTO PARA OPERAR</span>
+                        </div>
+                    </div>
+
+                    <div class="sol-cine-dock">
+                        <div class="sol-mini reveal-card d3">
+                            <div class="sol-mini-kicker">01 · VISÃO EMBARCADA</div>
+                            <h4>Percurso Guiado</h4>
+                            <p>Reconhece e acompanha continuamente faixas guias no piso por visão computacional embarcada.</p>
+                        </div>
+                        <div class="sol-mini reveal-card d4">
+                            <div class="sol-mini-kicker">02 · PROTEÇÃO ATIVA</div>
+                            <h4>Interação Segura</h4>
+                            <p>Detecta obstáculos frontais, desacelera suavemente e pausa a rota até a via ficar livre.</p>
+                        </div>
+                        <div class="sol-mini reveal-card d5">
+                            <div class="sol-mini-kicker">03 · PRODUTIVIDADE</div>
+                            <h4>Operação Contínua</h4>
+                            <p>Executa abastecimento entre postos, coleta e transferência com mínimo esforço de adaptação.</p>
+                        </div>
+                        <div class="sol-mini reveal-card d6">
+                            <div class="sol-mini-kicker">04 · RETORNO RÁPIDO</div>
+                            <h4>Proposta de Valor</h4>
+                            <p>Automação acessível, modular e sem obra civil pesada — pronta para escalar com a fábrica.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 05: NAVEGAÇÃO EM AÇÃO (REFERÊNCIA VÍDEO AAXION)
+                 Live 60fps HTML5 Canvas + Glassmorphic Live Status Widget
+                 =================================================== -->
+            <section class="slide" aria-label="05 Navegação Guiada em Tempo Real">
+                <div class="ambient-arc" style="top: -380px; left: 25%;"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>03 · FUNCIONAMENTO NA PRÁTICA</span>
+                        <span class="brand-mini">ELETRON · 05 / 16</span>
+                    </header>
+
+                    <div class="aaxion-shell">
+                        <div class="aaxion-left">
+                            <div>
+                                <h2 class="aaxion-title">
+                                    <span class="blur-word d1">Movimentação</span><br>
+                                    <span class="blur-word d2">guiada por</span>
+                                    <span class="blur-word d3 serif-it">visão.</span>
+                                </h2>
+                                <p class="aaxion-copy reveal d3">
+                                    O Eletron lê o percurso no piso em tempo real, ajusta automaticamente o raio de curva
+                                    e mantém velocidade estável conforme o perfil de carga selecionado.
+                                </p>
+                                <div class="aaxion-steps">
+                                    <div class="aaxion-step reveal-card d4"><b>01</b> Câmera inferior captura a faixa guia na zona frontal (ROI).</div>
+                                    <div class="aaxion-step reveal-card d5"><b>02</b> Controle PID corrige o alinhamento suavemente em curvas.</div>
+                                    <div class="aaxion-step reveal-card d6"><b>03</b> Sensores frontais monitoram a pista e pausam diante de obstáculos.</div>
+                                </div>
+                            </div>
+
+                            <div class="fleet-mini-card reveal-card d7">
+                                <img src="assets/fusion_top_cutaway.png" alt="Vista superior completa Eletron AGV" style="object-fit:contain;padding:4px;">
+                                <div>
+                                    <h4>Eletron AGV · Série S1</h4>
+                                    <p>● MODO AUTÔNOMO · CURVA S ATIVA</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="aaxion-media-box reveal-tilt d3">
+                            <canvas id="lineSimCanvas" width="980" height="720"></canvas>
+                            <div class="live-tag-top">
+                                <span class="live-pulse"></span>
+                                <span>SIMULAÇÃO DE SEGUIMENTO DE LINHA · 60 FPS</span>
+                            </div>
+
+                            <div class="live-status-widget">
+                                <div class="lsw-head">
+                                    <span>Live Status</span>
+                                    <span style="color:var(--emerald);">● NOMINAL</span>
+                                </div>
+                                <div class="lsw-row">
+                                    <span class="lsw-val" id="simSpeedVal">0.35</span>
+                                    <span class="lsw-lbl">m/s · Velocidade</span>
+                                </div>
+                                <div class="lsw-row accent-row">
+                                    <span class="lsw-val" id="simErrVal">±3 mm</span>
+                                    <span class="lsw-lbl">Erro Lateral PID</span>
+                                </div>
+                                <div class="lsw-row">
+                                    <span class="lsw-val" id="simCycleVal">99.2%</span>
+                                    <span class="lsw-lbl">Aderência de Rota</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>SEGUIMENTO ÓPTICO · CONTROLE PID · DETECÇÃO FRONTAL</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 06: APLICAÇÕES INDUSTRIAIS (BENTO LIMPO + MICRO-ANIMAÇÕES)
+                 =================================================== -->
+            <section class="slide" aria-label="06 Aplicações Industriais">
+                <div class="ambient-arc" style="bottom: -440px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>04 · APLICAÇÕES</span>
+                        <span class="brand-mini">ELETRON · 06 / 16</span>
+                    </header>
+
+                    <div class="apps-header-row">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Onde o Eletron</span>
+                            <span class="blur-word d2 serif-it">gera resultado</span>
+                            <span class="blur-word d3">na planta.</span>
+                        </h2>
+
+                        <div class="sector-strip reveal d3">
+                            <span class="sector-label">SETORES DE ALTA ADERÊNCIA · PISOS PLANOS</span>
+                            <div class="sector-tags">
+                                <span class="sector-tag">Automotivo</span>
+                                <span class="sector-tag">Metalúrgico</span>
+                                <span class="sector-tag">Manufatura</span>
+                                <span class="sector-tag">Logística Interna</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="apps-bento">
+                        <!-- CARD 01 (WIDE): ABASTECIMENTO DE LINHAS -->
+                        <article class="bento-card app-card span-3 reveal-card d2">
+                            <div class="app-viz">
+                                <svg viewBox="0 0 560 120" width="560" height="120" fill="none">
+                                    <!-- Assembly line track -->
+                                    <line x1="65" y1="78" x2="495" y2="78" stroke="rgba(140,160,255,0.22)" stroke-width="2"/>
+                                    <line x1="65" y1="78" x2="495" y2="78" stroke="#4f6bff" stroke-width="2" class="bus-flow"/>
+                                    <!-- Stations ST-1, ST-2, ST-3 -->
+                                    <g class="anim-pulse-1">
+                                        <rect x="70" y="20" width="96" height="34" rx="8" fill="rgba(79,107,255,0.14)" stroke="rgba(140,160,255,0.4)"/>
+                                        <text x="118" y="42" text-anchor="middle" fill="#b4c2ff" font-family="JetBrains Mono" font-size="12">BANCADA 01</text>
+                                    </g>
+                                    <g class="anim-pulse-2">
+                                        <rect x="232" y="20" width="96" height="34" rx="8" fill="rgba(123,97,255,0.14)" stroke="rgba(140,160,255,0.4)"/>
+                                        <text x="280" y="42" text-anchor="middle" fill="#b4c2ff" font-family="JetBrains Mono" font-size="12">BANCADA 02</text>
+                                    </g>
+                                    <g class="anim-pulse-3">
+                                        <rect x="394" y="20" width="96" height="34" rx="8" fill="rgba(20,227,144,0.14)" stroke="rgba(20,227,144,0.45)"/>
+                                        <text x="442" y="42" text-anchor="middle" fill="#7af2be" font-family="JetBrains Mono" font-size="12">BANCADA 03</text>
+                                    </g>
+                                    <!-- Animated AGV shuttle delivering kits -->
+                                    <g class="anim-shuttle">
+                                        <rect x="108" y="64" width="68" height="28" rx="8" fill="#141c38" stroke="#4f6bff" stroke-width="2"/>
+                                        <rect x="122" y="70" width="28" height="16" rx="4" fill="#4f6bff" opacity="0.85"/>
+                                        <circle cx="166" cy="78" r="3.5" fill="#14e390"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="app-meta-row">
+                                    <h3>Abastecimento de Linhas</h3>
+                                    <span class="app-idx">01</span>
+                                </div>
+                                <p>Entrega contínua de kits e insumos diretamente nas bancadas de montagem, eliminando paradas por falta de material.</p>
+                            </div>
+                        </article>
+
+                        <!-- CARD 02 (WIDE): ENTRE ESTAÇÕES DE TRABALHO -->
+                        <article class="bento-card app-card span-3 reveal-card d3">
+                            <div class="app-viz">
+                                <svg viewBox="0 0 560 120" width="560" height="120" fill="none">
+                                    <!-- Point-to-point rail -->
+                                    <line x1="120" y1="62" x2="440" y2="62" stroke="rgba(140,160,255,0.22)" stroke-width="2" stroke-dasharray="6 6"/>
+                                    <!-- Cell A -->
+                                    <rect x="44" y="34" width="112" height="56" rx="12" fill="rgba(20,26,52,0.9)" stroke="#4f6bff" stroke-width="1.5"/>
+                                    <text x="100" y="58" text-anchor="middle" fill="#ffffff" font-family="Outfit" font-size="14" font-weight="600">Usinagem</text>
+                                    <text x="100" y="76" text-anchor="middle" fill="#8ea4ff" font-family="JetBrains Mono" font-size="11">CÉLULA A</text>
+                                    <!-- Cell B -->
+                                    <rect x="404" y="34" width="112" height="56" rx="12" fill="rgba(16,38,34,0.9)" stroke="#14e390" stroke-width="1.5"/>
+                                    <text x="460" y="58" text-anchor="middle" fill="#ffffff" font-family="Outfit" font-size="14" font-weight="600">Qualidade</text>
+                                    <text x="460" y="76" text-anchor="middle" fill="#7af2be" font-family="JetBrains Mono" font-size="11">CÉLULA B</text>
+                                    <!-- Shuttle pulsing between stations -->
+                                    <g class="anim-pingpong">
+                                        <circle cx="140" cy="62" r="14" fill="rgba(79,107,255,0.22)"/>
+                                        <circle cx="140" cy="62" r="7" fill="#7b61ff" stroke="#ffffff" stroke-width="2"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="app-meta-row">
+                                    <h3>Entre Estações de Trabalho</h3>
+                                    <span class="app-idx">02</span>
+                                </div>
+                                <p>Transferência ponto a ponto entre células de usinagem, inspeção de qualidade e embalagem final com ciclos previsíveis.</p>
+                            </div>
+                        </article>
+
+                        <!-- CARD 03: PEÇAS E COMPONENTES -->
+                        <article class="bento-card app-card span-2 reveal-card d4">
+                            <div class="app-viz">
+                                <svg viewBox="0 0 360 120" width="360" height="120" fill="none">
+                                    <!-- Smooth S-Curve trajectory -->
+                                    <path d="M40 90 C 120 90, 145 34, 220 34 L 320 34" stroke="rgba(140,160,255,0.22)" stroke-width="2.5"/>
+                                    <path d="M40 90 C 120 90, 145 34, 220 34 L 320 34" stroke="#7b61ff" stroke-width="2.5" class="bus-flow"/>
+                                    <text x="42" y="28" fill="#8ea4ff" font-family="JetBrains Mono" font-size="11">CURVA S · ZERO IMPACTO</text>
+                                    <!-- Gliding KLT crate -->
+                                    <g class="anim-scurve">
+                                        <rect x="44" y="64" width="34" height="24" rx="6" fill="#4f6bff" stroke="#b4c2ff" stroke-width="1.5"/>
+                                        <line x1="52" y1="76" x2="70" y2="76" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="app-meta-row">
+                                    <h3>Peças e Componentes</h3>
+                                    <span class="app-idx">03</span>
+                                </div>
+                                <p>Transporte estável de caixas KLT e subconjuntos com rampas suaves que evitam deslocamento de carga.</p>
+                            </div>
+                        </article>
+
+                        <!-- CARD 04: MATÉRIA-PRIMA -->
+                        <article class="bento-card app-card span-2 reveal-card d5">
+                            <div class="app-viz">
+                                <svg viewBox="0 0 360 120" width="360" height="120" fill="none">
+                                    <!-- Cadenced supply bars -->
+                                    <rect x="64" y="42" width="32" height="52" rx="6" fill="#4f6bff" class="anim-feed-1"/>
+                                    <rect x="116" y="30" width="32" height="64" rx="6" fill="#6366ff" class="anim-feed-2"/>
+                                    <rect x="168" y="46" width="32" height="48" rx="6" fill="#7b61ff" class="anim-feed-3"/>
+                                    <rect x="220" y="24" width="32" height="70" rx="6" fill="#14e390" class="anim-feed-4"/>
+                                    <line x1="48" y1="98" x2="312" y2="98" stroke="rgba(140,160,255,0.28)" stroke-width="2"/>
+                                    <text x="272" y="64" fill="#b4c2ff" font-family="JetBrains Mono" font-size="11">FLUXO</text>
+                                    <text x="272" y="80" fill="#7af2be" font-family="JetBrains Mono" font-size="11">CADENCIADO</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="app-meta-row">
+                                    <h3>Matéria-Prima</h3>
+                                    <span class="app-idx">04</span>
+                                </div>
+                                <p>Conexão direta entre o recebimento e as máquinas de transformação com reposição contínua.</p>
+                            </div>
+                        </article>
+
+                        <!-- CARD 05: LOGÍSTICA INTERNA DE ESTOQUES -->
+                        <article class="bento-card app-card span-2 reveal-card d6">
+                            <div class="app-viz">
+                                <svg viewBox="0 0 360 120" width="360" height="120" fill="none">
+                                    <!-- Mini warehouse rack cells scanning -->
+                                    <rect x="54" y="26" width="52" height="30" rx="6" fill="rgba(79,107,255,0.16)" stroke="rgba(140,160,255,0.28)" class="anim-rack-1" stroke-width="1.5"/>
+                                    <rect x="116" y="26" width="52" height="30" rx="6" fill="rgba(79,107,255,0.12)" stroke="rgba(140,160,255,0.22)" stroke-width="1.5"/>
+                                    <rect x="178" y="26" width="52" height="30" rx="6" fill="rgba(79,107,255,0.16)" stroke="rgba(140,160,255,0.28)" class="anim-rack-2" stroke-width="1.5"/>
+                                    <rect x="240" y="26" width="52" height="30" rx="6" fill="rgba(79,107,255,0.12)" stroke="rgba(140,160,255,0.22)" stroke-width="1.5"/>
+
+                                    <rect x="54" y="66" width="52" height="30" rx="6" fill="rgba(79,107,255,0.12)" stroke="rgba(140,160,255,0.22)" stroke-width="1.5"/>
+                                    <rect x="116" y="66" width="52" height="30" rx="6" fill="rgba(79,107,255,0.16)" stroke="rgba(140,160,255,0.28)" class="anim-rack-3" stroke-width="1.5"/>
+                                    <rect x="178" y="66" width="52" height="30" rx="6" fill="rgba(79,107,255,0.12)" stroke="rgba(140,160,255,0.22)" stroke-width="1.5"/>
+                                    <rect x="240" y="66" width="52" height="30" rx="6" fill="rgba(79,107,255,0.16)" stroke="rgba(140,160,255,0.28)" class="anim-rack-4" stroke-width="1.5"/>
+
+                                    <text x="80" y="45" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono" font-size="11">A1</text>
+                                    <text x="204" y="45" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono" font-size="11">A3</text>
+                                    <text x="142" y="85" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono" font-size="11">B2</text>
+                                    <text x="266" y="85" text-anchor="middle" fill="#c7d2fe" font-family="JetBrains Mono" font-size="11">B4</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="app-meta-row">
+                                    <h3>Logística de Estoques</h3>
+                                    <span class="app-idx">05</span>
+                                </div>
+                                <p>Reabastecimento de supermercados internos, apoio ao picking e retorno de embalagens vazias.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>AUTOMOTIVO · METALÚRGICO · MANUFATURA · ESTOQUES</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 07: FLUXO OPERACIONAL ILUSTRATIVO (5 PASSOS)
+                 =================================================== -->
+            <section class="slide" aria-label="07 Fluxo Operacional em 5 Etapas">
+                <div class="ambient-arc" style="top: -360px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>04 · CENÁRIO OPERACIONAL</span>
+                        <span class="brand-mini">ELETRON · 07 / 16</span>
+                    </header>
+
+                    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Um ciclo completo</span>
+                            <span class="blur-word d2">em</span>
+                            <span class="blur-word d3 serif-it">cinco etapas.</span>
+                        </h2>
+                        <p class="lead-p reveal d3" style="margin-top: 16px;">
+                            Da chamada na estação ao retorno para nova missão — operação padronizada e acompanhada ao vivo.
+                        </p>
+
+                        <div class="flow-track">
+                            <div class="flow-connector"></div>
+
+                            <div class="flow-step reveal-card d2">
+                                <div class="flow-node">01</div>
+                                <div class="flow-card">
+                                    <div>
+                                        <h3>Solicitação</h3>
+                                        <p>O operador aciona a missão via interface web ou integração de linha solicitando transporte.</p>
+                                    </div>
+                                    <span class="flow-meta">COMANDO START</span>
+                                </div>
+                            </div>
+
+                            <div class="flow-step reveal-card d3">
+                                <div class="flow-node">02</div>
+                                <div class="flow-card">
+                                    <div>
+                                        <h3>Coleta</h3>
+                                        <p>O Eletron desloca-se até o ponto de origem com aproximação suave no perfil Precisão.</p>
+                                    </div>
+                                    <span class="flow-meta">PONTO DE CARGA</span>
+                                </div>
+                            </div>
+
+                            <div class="flow-step reveal-card d4">
+                                <div class="flow-node">03</div>
+                                <div class="flow-card">
+                                    <div>
+                                        <h3>Movimentação</h3>
+                                        <p>Percorre a rota guiada com controle PID, Curva S e monitoramento contínuo de obstáculos.</p>
+                                    </div>
+                                    <span class="flow-meta">PERCURSO GUIADO</span>
+                                </div>
+                            </div>
+
+                            <div class="flow-step reveal-card d5">
+                                <div class="flow-node">04</div>
+                                <div class="flow-card">
+                                    <div>
+                                        <h3>Destino</h3>
+                                        <p>Chega à estação de entrega, executa parada controlada confirmada e sinaliza visualmente.</p>
+                                    </div>
+                                    <span class="flow-meta">DESCARGA SEGURA</span>
+                                </div>
+                            </div>
+
+                            <div class="flow-step reveal-card d6">
+                                <div class="flow-node" style="border-color: var(--emerald); color: var(--emerald);">05</div>
+                                <div class="flow-card" style="border-color: rgba(20, 227, 144, 0.34);">
+                                    <div>
+                                        <h3>Disponível</h3>
+                                        <p>Finaliza o ciclo em estado Standby seguro e fica imediatamente pronto para a próxima tarefa.</p>
+                                    </div>
+                                    <span class="flow-meta" style="color: var(--emerald);">STANDBY · PRONTO</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>FLUXO CONTÍNUO DE INTRALOGÍSTICA</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 08: ESPECIFICAÇÕES TÉCNICAS — FÍSICAS (TEENAGE ENGINEERING STYLE)
+                 Clean Light Industrial + Top & Angled CAD Renders
+                 =================================================== -->
+            <section class="slide slide-te" aria-label="08 Especificações Técnicas Físicas">
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES TÉCNICAS — CHASSI</span>
+                        <span class="brand-mini">ELETRON · 08 / 16</span>
+                    </header>
+
+                    <div style="margin-top: 12px;">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Características</span>
+                            <span class="blur-word d2 serif-it">físicas e mecânicas.</span>
+                        </h2>
+                    </div>
+
+                    <div class="te-layout">
+                        <div class="te-photos reveal-card d3">
+                            <div class="te-photo-box">
+                                <img src="assets/fusion_top_cutaway.png" alt="Vista superior completa do Eletron AGV no Fusion 360">
+                                <span class="te-caption">VISTA SUPERIOR · LAYOUT INTERNO COMPLETO (FUSION 360)</span>
+                                <span class="te-dim-badge">707 × 515 mm</span>
+                            </div>
+                            <div class="te-photo-box">
+                                <img src="assets/fusion_iso_detail.png" alt="Vista isométrica completa do Eletron AGV no Fusion 360">
+                                <span class="te-caption">DETALHE TRAÇÃO DIRETA, SENSORES &amp; ELETRÔNICA</span>
+                                <span class="te-dim-badge">ALTURA 271 mm · BITOLA 468 mm</span>
+                            </div>
+                        </div>
+
+                        <div class="te-spec-panel reveal-card d4">
+                            <div>
+                                <div class="te-spec-row">
+                                    <span class="te-spec-key">Dimensões (C × L × A)</span>
+                                    <span class="te-spec-val">707 × 515 × 271 mm</span>
+                                </div>
+                                <div class="te-spec-row">
+                                    <span class="te-spec-key">Peso Próprio Montado*</span>
+                                    <span class="te-spec-val">~18 kg (estrutura + bateria)</span>
+                                </div>
+                                <div class="te-spec-row">
+                                    <span class="te-spec-key">Capacidade de Carga*</span>
+                                    <span class="te-spec-val">Até 35 kg (piso plano)</span>
+                                </div>
+                                <div class="te-spec-row">
+                                    <span class="te-spec-key">Estrutura / Chassi</span>
+                                    <span class="te-spec-val">Chapas metálicas + suportes 3D</span>
+                                </div>
+                                <div class="te-spec-row">
+                                    <span class="te-spec-key">Tração &amp; Rodagem</span>
+                                    <span class="te-spec-val">Diferencial · 2× Rodas 6" (152 mm)</span>
+                                </div>
+                                <div class="te-spec-row">
+                                    <span class="te-spec-key">Estabilização</span>
+                                    <span class="te-spec-val">4× Rodízios passivos anti-tombamento</span>
+                                </div>
+                                <div class="te-spec-row">
+                                    <span class="te-spec-key">Acoplamento Motriz</span>
+                                    <span class="te-spec-val">2× REV NEO v1.1 acoplados direto</span>
+                                </div>
+                            </div>
+                            <p class="te-note">*Estimativas técnicas calculadas a partir do conjunto CAD completo, bateria 12V/18Ah e tração direta — editáveis ao vivo com a tecla E.</p>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>DADOS DIMENSIONAIS MEDIDOS NO MODELO CAD REAL</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 09: ESPECIFICAÇÕES — DESEMPENHO, OPERAÇÃO & SENSORIAMENTO (TE STYLE)
+                 =================================================== -->
+            <section class="slide slide-te" aria-label="09 Especificações Desempenho Operação e Sensores">
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES TÉCNICAS — OPERAÇÃO</span>
+                        <span class="brand-mini">ELETRON · 09 / 16</span>
+                    </header>
+
+                    <div style="margin-top: 12px;">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Desempenho, operação</span>
+                            <span class="blur-word d2">e</span>
+                            <span class="blur-word d3 serif-it">sensoriamento.</span>
+                        </h2>
+                    </div>
+
+                    <div class="te-three-cols">
+                        <article class="te-col-card reveal-card d2">
+                            <div>
+                                <div class="te-col-head">
+                                    <h3>Desempenho</h3>
+                                    <span>01</span>
+                                </div>
+                                <div class="te-kv-list">
+                                    <div class="te-kv">
+                                        <small>Velocidade Máxima / Nominal</small>
+                                        <strong>Até 0,55 m/s (Turbo) · 0,35 m/s (Padrão)</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Autonomia Operacional*</small>
+                                        <strong>4 a 6 horas contínuas (12 V / 18 Ah)</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Tempo de Recarga*</small>
+                                        <strong>4 a 5 horas (carregador AGM 12 V / 4 A)</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Precisão de Deslocamento*</small>
+                                        <strong>±10 mm em trajeto guiado nominal</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Operação Contínua</small>
+                                        <strong>4 perfis de aceleração (Curva S / Trapézio)</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="te-col-card reveal-card d3">
+                            <div>
+                                <div class="te-col-head">
+                                    <h3>Operação</h3>
+                                    <span>02</span>
+                                </div>
+                                <div class="te-kv-list">
+                                    <div class="te-kv">
+                                        <small>Tipo de Navegação</small>
+                                        <strong>Guiagem óptica por visão (OpenCV ROI)</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Percursos Suportados</small>
+                                        <strong>Retas, curvas e circuitos fechados (faixa branca, escura ou HSV)</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Ambientes Compatíveis</small>
+                                        <strong>Pisos industriais planos, internos e limpos</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Formas de Acionamento</small>
+                                        <strong>Console Web HMI, Joystick USB/Gamepad e comandos de rede</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Modos de Operação</small>
+                                        <strong>Autônomo, Teleoperação Manual e Standby Seguro</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="te-col-card reveal-card d4">
+                            <div>
+                                <div class="te-col-head">
+                                    <h3>Sensoriamento</h3>
+                                    <span>03</span>
+                                </div>
+                                <div class="te-kv-list">
+                                    <div class="te-kv">
+                                        <small>Visão Computacional</small>
+                                        <strong>Câmera dedicada 320×240 @ 15 FPS voltada ao piso</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Detecção de Obstáculos</small>
+                                        <strong>2× Sensores ultrassônicos frontais (parada configurável ≥ 25 cm)</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Orientação &amp; Dinâmica</small>
+                                        <strong>IMU 6-DOF (MPU6050 I2C 400 kHz) + Encoders Hall integrados</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Monitoramento Operacional</small>
+                                        <strong>Tensão bateria, corrente, torque, RPM e temperatura dos motores @ 20 Hz</strong>
+                                    </div>
+                                    <div class="te-kv">
+                                        <small>Sinalização Visual</small>
+                                        <strong>Fita LED 12 V controlada para indicação de status e alerta</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>*VALORES ESTIMADOS CONFORME BANCO DE BATERIA 216 WH E PERFIS DE MOVIMENTO</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 10: ARQUITETURA — DIAGRAMA DE BLOCOS INTERATIVO
+                 =================================================== -->
+            <section class="slide" aria-label="10 Arquitetura e Diagrama de Blocos">
+                <div class="ambient-arc" style="top: -340px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>06 · ARQUITETURA E ENGENHARIA</span>
+                        <span class="brand-mini">ELETRON · 10 / 16</span>
+                    </header>
+
+                    <div>
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Arquitetura de</span>
+                            <span class="blur-word d2 serif-it">blocos integrados.</span>
+                        </h2>
+                        <p class="lead-p reveal d3" style="margin-top: 10px;">
+                            Comunicação determinística entre computação embarcada, tração brushless, hub de sensores e supervisão web.
+                        </p>
+                    </div>
+
+                    <div class="diagram-frame reveal-tilt d4">
+                        <svg viewBox="0 0 1640 600" width="1640" height="600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#1b2654"/>
+                                    <stop offset="100%" stop-color="#0e1329"/>
+                                </linearGradient>
+                                <linearGradient id="gPwr" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#361f2d"/>
+                                    <stop offset="100%" stop-color="#170f19"/>
+                                </linearGradient>
+                                <linearGradient id="gSafe" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#13332a"/>
+                                    <stop offset="100%" stop-color="#0b1a17"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- CONNECTION LINES WITH ANIMATED PULSES -->
+                            <!-- RPi <-> SPARK MAX -->
+                            <path d="M820 215 L820 355" stroke="#4f6bff" stroke-width="3" opacity="0.35"/>
+                            <path d="M820 215 L820 355" stroke="#8ea4ff" stroke-width="3" class="bus-flow"/>
+                            <!-- RPi <-> Camera -->
+                            <path d="M475 135 L580 135" stroke="#7b61ff" stroke-width="3" opacity="0.35"/>
+                            <path d="M475 135 L580 135" stroke="#b4c2ff" stroke-width="3" class="bus-flow"/>
+                            <!-- RPi <-> Web HMI -->
+                            <path d="M1060 135 L1175 135" stroke="#14e390" stroke-width="3" opacity="0.35"/>
+                            <path d="M1060 135 L1175 135" stroke="#14e390" stroke-width="3" class="bus-flow"/>
+                            <!-- RPi <-> ESP32 -->
+                            <path d="M1060 185 L1120 185 L1120 435 L1175 435" stroke="#4f6bff" stroke-width="3" opacity="0.35"/>
+                            <path d="M1060 185 L1120 185 L1120 435 L1175 435" stroke="#8ea4ff" stroke-width="3" class="bus-flow"/>
+                            <!-- Power -> SPARK MAX & RPi -->
+                            <path d="M475 435 L580 435" stroke="#f5a623" stroke-width="3" opacity="0.4"/>
+                            <path d="M475 435 L580 435" stroke="#f5a623" stroke-width="3" class="bus-flow"/>
+                            <path d="M260 355 L260 280 L640 280 L640 215" stroke="#f5a623" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.65"/>
+                            <!-- E-Stop -> Power Cutoff -->
+                            <path d="M1395 520 L1395 568 L260 568 L260 520" stroke="#ff4d5a" stroke-width="3" stroke-dasharray="8 6"/>
+
+                            <!-- BLOCK 1: CAMERA (TOP LEFT) -->
+                            <rect x="45" y="55" width="430" height="160" rx="20" fill="url(#gBlue)" stroke="#7b61ff" stroke-width="1.6"/>
+                            <text x="72" y="95" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13" letter-spacing="2">PERCEPÇÃO ÓPTICA</text>
+                            <text x="72" y="132" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">Câmera Inferior V4L2 / CSI</text>
+                            <text x="72" y="164" fill="#98a3c4" font-family="Plus Jakarta Sans" font-size="15.5">320×240 @ 15 FPS · Segmentação ROI OpenCV</text>
+                            <text x="72" y="192" fill="#7b61ff" font-family="JetBrains Mono" font-size="13.5">/camera/image_raw → line_detector</text>
+
+                            <!-- BLOCK 2: COMPUTADOR CENTRAL RASPBERRY PI + ROS 2 (TOP CENTER) -->
+                            <rect x="580" y="35" width="480" height="180" rx="22" fill="url(#gBlue)" stroke="#4f6bff" stroke-width="2.4"/>
+                            <text x="610" y="76" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13" letter-spacing="2">COMPUTADOR CENTRAL · ARM64</text>
+                            <text x="610" y="114" fill="#ffffff" font-family="Outfit" font-size="28" font-weight="700">Raspberry Pi + ROS 2 Humble</text>
+                            <text x="610" y="148" fill="#d0d8f5" font-family="Plus Jakarta Sans" font-size="15.5">line_follower (PID + Curva S) · twist_mux (255/100/30)</text>
+                            <text x="610" y="178" fill="#98a3c4" font-family="Plus Jakarta Sans" font-size="15.5">sparkmax_driver · serial_bridge · rpi_sensors (12 V)</text>
+
+                            <!-- BLOCK 3: DASHBOARD WEB HMI & TELEOP (TOP RIGHT) -->
+                            <rect x="1175" y="55" width="420" height="160" rx="20" fill="url(#gSafe)" stroke="#14e390" stroke-width="1.6"/>
+                            <text x="1202" y="95" fill="#7af2be" font-family="JetBrains Mono" font-size="13" letter-spacing="2">OPERAÇÃO &amp; SUPERVISÃO</text>
+                            <text x="1202" y="132" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">Dashboard Web HMI (:8080)</text>
+                            <text x="1202" y="164" fill="#a8d8c5" font-family="Plus Jakarta Sans" font-size="15.5">Cockpit, MJPEG HUD, Osciloscópio &amp; AGVLog</text>
+                            <text x="1202" y="192" fill="#14e390" font-family="JetBrains Mono" font-size="13.5">Rede Dedicada Wi-Fi · REST + Gamepad API</text>
+
+                            <!-- BLOCK 4: SISTEMA DE POTÊNCIA 12V (BOTTOM LEFT) -->
+                            <rect x="45" y="355" width="430" height="165" rx="20" fill="url(#gPwr)" stroke="#f5a623" stroke-width="1.8"/>
+                            <text x="72" y="395" fill="#ffd07a" font-family="JetBrains Mono" font-size="13" letter-spacing="2">ENERGIA &amp; PROTEÇÃO</text>
+                            <text x="72" y="432" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">Bateria 12 V / 18 Ah + PDB</text>
+                            <text x="72" y="464" fill="#d4b89c" font-family="Plus Jakarta Sans" font-size="15.5">Chave Geral · Fusíveis 30–40 A · Contator K1</text>
+                            <text x="72" y="494" fill="#f5a623" font-family="JetBrains Mono" font-size="13.5">Step-Down DC/DC 5,1 V / 5 A isolado</text>
+
+                            <!-- BLOCK 5: TRAÇÃO BRUSHLESS (BOTTOM CENTER) -->
+                            <rect x="580" y="355" width="480" height="165" rx="20" fill="url(#gBlue)" stroke="#4f6bff" stroke-width="1.8"/>
+                            <text x="610" y="395" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13" letter-spacing="2">TRAÇÃO DIFERENCIAL</text>
+                            <text x="610" y="432" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">2× REV SPARK MAX + NEO v1.1</text>
+                            <text x="610" y="464" fill="#98a3c4" font-family="Plus Jakarta Sans" font-size="15.5">PID interno @ 1 kHz · Encoders Hall · Rodas PU 6"</text>
+                            <text x="610" y="494" fill="#8ea4ff" font-family="JetBrains Mono" font-size="13.5">Dual USB-C (CAN ID 1 &amp; 2) · Telemetria 20 Hz</text>
+
+                            <!-- BLOCK 6: HUB DE SENSORES & SEGURANÇA ESP32 (BOTTOM RIGHT) -->
+                            <rect x="1175" y="355" width="420" height="165" rx="20" fill="url(#gBlue)" stroke="#ff4d5a" stroke-width="1.8"/>
+                            <text x="1202" y="395" fill="#ff9ca3" font-family="JetBrains Mono" font-size="13" letter-spacing="2">MICROCONTROLADOR &amp; SEGURANÇA</text>
+                            <text x="1202" y="432" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">ESP32 Hub de Sensores</text>
+                            <text x="1202" y="464" fill="#98a3c4" font-family="Plus Jakarta Sans" font-size="15.5">2× Ultrassônicos HC-SR04 · IMU MPU6050 I2C</text>
+                            <text x="1202" y="494" fill="#ff8e97" font-family="JetBrains Mono" font-size="13.5">E-Stop Físico GPIO 33 · UART 115200 CRC16</text>
+
+                            <!-- LINK LABELS -->
+                            <rect x="742" y="266" width="156" height="30" rx="8" fill="#0c1229" stroke="#4f6bff"/>
+                            <text x="820" y="286" text-anchor="middle" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13">USB-C @ 50 Hz</text>
+
+                            <rect x="1052" y="266" width="136" height="30" rx="8" fill="#0c1229" stroke="#4f6bff"/>
+                            <text x="1120" y="286" text-anchor="middle" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13">UART CRC16</text>
+
+                            <rect x="645" y="551" width="350" height="32" rx="8" fill="#210d14" stroke="#ff4d5a"/>
+                            <text x="820" y="572" text-anchor="middle" fill="#ff9ca3" font-family="JetBrains Mono" font-size="13">MALHA FÍSICA E-STOP · CORTE DE POTÊNCIA</text>
+                        </svg>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>COMUNICAÇÃO MODULAR DESACOPLADA · HARDWARE + SOFTWARE</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 11: ENGENHARIA EMBARCADA (4 PILARES)
+                 =================================================== -->
+            <section class="slide" aria-label="11 Engenharia Embarcada e Software">
+                <div class="ambient-arc" style="bottom: -420px; left: 75%;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>06 · COMO FOI CONSTRUÍDO</span>
+                        <span class="brand-mini">ELETRON · 11 / 16</span>
+                    </header>
+
+                    <div style="flex:1; display:flex; flex-direction:column;">
+                        <h2 class="slide-h2" style="margin-top:10px;">
+                            <span class="blur-word d1">Engenharia projetada</span>
+                            <span class="blur-word d2">para</span>
+                            <span class="blur-word d3 serif-it">confiabilidade.</span>
+                        </h2>
+
+                        <div class="eng-grid">
+                            <article class="bento-card eng-card reveal-card d2">
+                                <div>
+                                    <div class="eng-tag">01 · ARQUITETURA DE HARDWARE</div>
+                                    <h3>Separação Lógica e Potência</h3>
+                                    <ul class="eng-list">
+                                        <li>Computador embarcado Raspberry Pi (ARM64 headless) dedicado ao controle e visão.</li>
+                                        <li>ESP32 atua como coprocessador determinístico para sensores, IMU e monitoramento de E-Stop.</li>
+                                        <li>Barramento 12 V protegido por fusíveis individuais + regulador DC-DC 5,1 V isolado para a lógica.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="bento-card eng-card reveal-card d3">
+                                <div>
+                                    <div class="eng-tag">02 · ARQUITETURA DE SOFTWARE (ROS 2)</div>
+                                    <h3>Serviços Modulares Desacoplados</h3>
+                                    <ul class="eng-list">
+                                        <li>Pacotes independentes para percepção, controle PID, abstração de hardware e supervisão.</li>
+                                        <li>Arbitragem de comandos via <strong>twist_mux</strong> garantindo prioridade absoluta de segurança.</li>
+                                        <li>Runtime embarcado enxuto em container Docker com inicialização automática no boot.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="bento-card eng-card reveal-card d4">
+                                <div>
+                                    <div class="eng-tag">03 · INTEGRAÇÃO &amp; CONECTIVIDADE</div>
+                                    <h3>Protocolos Robustos e Abertos</h3>
+                                    <ul class="eng-list">
+                                        <li>Link serial Raspberry ↔ ESP32 protegido por checksum <strong>CRC16-CCITT</strong> a 30 Hz.</li>
+                                        <li>Comunicação USB-C direta com os 2 controladores REV SPARK MAX com diagnóstico de falhas.</li>
+                                        <li>API REST / MJPEG pronta para supervisão remota e integração futura com sistemas MES/WMS.</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <article class="bento-card eng-card reveal-card d5">
+                                <div>
+                                    <div class="eng-tag">04 · ENGENHARIA MECÂNICA &amp; ELÉTRICA</div>
+                                    <h3>Robustez Estrutural</h3>
+                                    <ul class="eng-list">
+                                        <li>Chassi em Alumínio 6061-T6 combinando rigidez estrutural com baixa massa própria.</li>
+                                        <li>Tração diferencial centralizada com 4 rodízios passivos mantendo o peso sobre as rodas motrizes.</li>
+                                        <li>Dimensionamento de cabos e proteções térmicas para evitar quedas de tensão na partida.</li>
+                                    </ul>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>ROS 2 HUMBLE · SPARK MAX · ESP32 · ALUMÍNIO 6061-T6</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 12: COCKPIT WEB HMI — STUDIO MONITOR 3D MOCKUP
+                 Uses REAL dashboard screenshot inside nocturnal 3D monitor!
+                 =================================================== -->
+            <section class="slide studio-desk-slide" aria-label="12 Supervisão Remota e Dashboard Web HMI">
+                <div class="desk-surface"></div>
+                <div class="desk-reflection"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>06 · INTERFACE DE OPERAÇÃO &amp; SUPERVISÃO</span>
+                        <span class="brand-mini">ELETRON · 12 / 16</span>
+                    </header>
+
+                    <div class="monitor-layout">
+                        <div class="monitor-stage reveal-tilt d2">
+                            <div class="monitor-bezel">
+                                <div class="monitor-screen">
+                                    <img src="assets/dashboard_hmi_real.png" alt="Print real do Dashboard Web HMI do Eletron AGV">
+                                    <div class="monitor-glare"></div>
+                                </div>
+                            </div>
+                            <div class="monitor-neck"></div>
+                            <div class="monitor-foot"></div>
+                        </div>
+
+                        <div class="hmi-highlights">
+                            <div class="reveal d2" style="margin-bottom: 8px;">
+                                <h2 class="slide-h2" style="font-size: 54px;">
+                                    Controle total em <span class="serif-it">qualquer tela.</span>
+                                </h2>
+                            </div>
+                            <div class="hmi-item reveal-card d3">
+                                <h4>Comando &amp; Segurança Imediata</h4>
+                                <p>Barra fixa com START, STOP, Rearme e botão E-STOP (atalho Espaço) sempre visíveis.</p>
+                            </div>
+                            <div class="hmi-item reveal-card d4">
+                                <h4>Visão HUD &amp; Perfis ao Vivo</h4>
+                                <p>Transmissão da câmera com zona de detecção e troca instantânea de perfis Curva S.</p>
+                            </div>
+                            <div class="hmi-item reveal-card d5">
+                                <h4>Telemetria, Motores &amp; Osciloscópio</h4>
+                                <p>Diagnóstico individual dos 2 motores, gráficos em tempo real, IMU e logs do sistema.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot" style="position:relative;z-index:4;">
+                        <span>CAPTURA REAL DO CONSOLE WEB ELETRON HMI</span>
+                        <span>SEM INSTALAÇÃO NO CLIENTE · VIA NAVEGADOR</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 13: DIFERENCIAIS COMPETITIVOS (VALOR AO COMPRADOR)
+                 =================================================== -->
+            <section class="slide" aria-label="13 Diferenciais Competitivos">
+                <div class="ambient-arc" style="top: -360px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>07 · DIFERENCIAIS COMPETITIVOS</span>
+                        <span class="brand-mini">ELETRON · 13 / 16</span>
+                    </header>
+
+                    <div style="flex:1; display:flex; flex-direction:column;">
+                        <h2 class="slide-h2" style="margin-top:12px;">
+                            <span class="blur-word d1">Por que escolher o</span>
+                            <span class="blur-word d2 serif-it">Eletron AGV?</span>
+                        </h2>
+                        <p class="lead-p reveal d3" style="margin-top:14px;">
+                            Mais do que hardware: vantagens diretas em agilidade de implantação, independência tecnológica e custo de ciclo de vida.
+                        </p>
+
+                        <div class="diff-grid">
+                            <article class="bento-card diff-card reveal-card d3">
+                                <div>
+                                    <div class="diff-kicker">01 · FLEXIBILIDADE</div>
+                                    <h3>Adapta-se à sua Planta</h3>
+                                    <ul>
+                                        <li>Alteração rápida de rotas sem quebrar piso ou pausar a produção.</li>
+                                        <li>Chassi aberto e modular preparado para diferentes berços e suportes de carga.</li>
+                                        <li>Perfis de condução ajustáveis para cargas frágeis ou ciclos ágeis.</li>
+                                    </ul>
+                                </div>
+                                <div class="diff-value">✓ IMPLANTAÇÃO SEM OBRA CIVIL</div>
+                            </article>
+
+                            <article class="bento-card diff-card reveal-card d4">
+                                <div>
+                                    <div class="diff-kicker">02 · TECNOLOGIA</div>
+                                    <h3>Plataforma Moderna Aberta</h3>
+                                    <ul>
+                                        <li>Baseado em padrão global de robótica (ROS 2), evitando dependência proprietária.</li>
+                                        <li>Software expansível para novas lógicas de rota, paradas e sensores.</li>
+                                        <li>Pronto para conversar com sistemas externos (ERP, WMS, MES e IoT).</li>
+                                    </ul>
+                                </div>
+                                <div class="diff-value">✓ ZERO LOCK-IN DE FORNECEDOR</div>
+                            </article>
+
+                            <article class="bento-card diff-card reveal-card d5">
+                                <div>
+                                    <div class="diff-kicker">03 · OPERAÇÃO</div>
+                                    <h3>Curva de Aprendizado Mínima</h3>
+                                    <ul>
+                                        <li>Supervisão centralizada via navegador — dispensa softwares pagos por posto.</li>
+                                        <li>Feedback visual claro de estado para operadores de chão de fábrica.</li>
+                                        <li>Transição transparente entre operação autônoma e manobra manual.</li>
+                                    </ul>
+                                </div>
+                                <div class="diff-value">✓ OPERAÇÃO INTUITIVA EM MINUTOS</div>
+                            </article>
+
+                            <article class="bento-card diff-card reveal-card d6">
+                                <div>
+                                    <div class="diff-kicker">04 · MANUTENÇÃO &amp; EVOLUÇÃO</div>
+                                    <h3>Feito para Durar e Crescer</h3>
+                                    <ul>
+                                        <li>Separação limpa entre módulos mecânicos, eletrônicos e de software.</li>
+                                        <li>Diagnóstico remoto de motores, comunicação e sensores sem abrir o robô.</li>
+                                        <li>Atualizações ágeis de software que ampliam recursos sem trocar o equipamento.</li>
+                                    </ul>
+                                </div>
+                                <div class="diff-value">✓ MENOR TEMPO DE PARADA (MTTR)</div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>FLEXIBILIDADE · TECNOLOGIA · OPERAÇÃO · EVOLUÇÃO</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 14: SEGURANÇA — DJI ENTERPRISE PITCH-BLACK RIM (FUSION)
+                 =================================================== -->
+            <section class="slide" aria-label="14 Segurança e Confiabilidade">
+                <div class="safety-studio-bg"></div>
+                <div class="safety-studio-floor"></div>
+                <div class="safety-robot-wrap reveal d2">
+                    <img src="assets/fusion_front_safety.png" alt="Vista frontal do Eletron AGV com sensores ultrassônicos">
+                    <span class="safety-led-bar left"></span>
+                    <span class="safety-led-bar right"></span>
+                </div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08 · SEGURANÇA &amp; CONFIABILIDADE</span>
+                        <span class="brand-mini">ELETRON · 14 / 16</span>
+                    </header>
+
+                    <div class="safety-top-center">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Projetado para operar</span><br>
+                            <span class="blur-word d2">com</span>
+                            <span class="blur-word d3 serif-it" style="color:#7af2be;">responsabilidade.</span>
+                        </h2>
+                        <div class="safety-prio-bar reveal d4">
+                            <span class="prio-chip e255">1º EMERGÊNCIA (255)</span>
+                            <span style="color:var(--text-muted);align-self:center;">&gt;</span>
+                            <span class="prio-chip j100">2º MANUAL / JOYSTICK (100)</span>
+                            <span style="color:var(--text-muted);align-self:center;">&gt;</span>
+                            <span class="prio-chip a30">3º AUTONOMIA (30)</span>
+                        </div>
+                    </div>
+
+                    <div class="safety-bottom-grid">
+                        <div class="safety-glass reveal-card d3">
+                            <h4>Parada de Emergência</h4>
+                            <p>Botão físico E-Stop dedicado + atalho imediato no Dashboard com procedimento controlado de rearme em 5 passos.</p>
+                        </div>
+                        <div class="safety-glass reveal-card d4">
+                            <h4>Detecção &amp; Parada Segura</h4>
+                            <p>Sensores ultrassônicos frontais interrompem o avanço autônomo antes de colisões, mantendo prioridade de parada.</p>
+                        </div>
+                        <div class="safety-glass reveal-card d5">
+                            <h4>Proteção Elétrica &amp; Térmica</h4>
+                            <p>Fusíveis por canal de tração, chave geral DC, limite de corrente (40 A) e corte térmico automático nos motores.</p>
+                        </div>
+                        <div class="safety-glass reveal-card d6">
+                            <h4>Comportamento Fail-Safe</h4>
+                            <p>Watchdog de 200 ms, validação CRC16 e parada automática segura em perda de comunicação ou perda de linha (&gt; 4 s).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 15: SEGURANÇA — TRANSPARÊNCIA DE MATURIDADE
+                 Explicit separation: Implemented vs Planned vs Certification
+                 =================================================== -->
+            <section class="slide" aria-label="15 Maturidade e Requisitos Industriais">
+                <div class="ambient-arc" style="bottom: -440px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>08 · TRANSPARÊNCIA TÉCNICA &amp; IMPLANTAÇÃO</span>
+                        <span class="brand-mini">ELETRON · 15 / 16</span>
+                    </header>
+
+                    <div style="flex:1; display:flex; flex-direction:column;">
+                        <h2 class="slide-h2" style="margin-top:10px;">
+                            <span class="blur-word d1">Status real e caminho para</span>
+                            <span class="blur-word d2 serif-it">operação industrial.</span>
+                        </h2>
+
+                        <div class="maturity-grid">
+                            <article class="bento-card mat-col col-done reveal-card d2">
+                                <div>
+                                    <span class="mat-badge done">● JÁ IMPLEMENTADO</span>
+                                    <h3>Pronto no Equipamento</h3>
+                                    <ul class="mat-list">
+                                        <li>E-Stop físico (GPIO 33) + parada remota 255 + fluxo de rearme em 5 passos.</li>
+                                        <li>2× Ultrassônicos frontais com distância de parada configurável.</li>
+                                        <li>Monitoramento contínuo de bateria, temperatura, corrente e falhas dos drivers.</li>
+                                        <li>Watchdog de link, CRC16-CCITT e parada automática em perda de linha.</li>
+                                        <li>Limites operacionais definidos (piso plano interno, até 0,55 m/s).</li>
+                                    </ul>
+                                </div>
+                                <div class="mat-foot">VALIDADO EM PROTÓTIPO E SIMULAÇÃO</div>
+                            </article>
+
+                            <article class="bento-card mat-col col-plan reveal-card d3">
+                                <div>
+                                    <span class="mat-badge plan">◎ PLANEJADO / EXPANSÃO</span>
+                                    <h3>Roadmap de Evolução</h3>
+                                    <ul class="mat-list">
+                                        <li>Integração de scanner LiDAR 360° para zonas dinâmicas de desaceleração e parada.</li>
+                                        <li>Estação de recarga automática por contato para operação multi-turno.</li>
+                                        <li>Sinalização sonora/luminosa industrial (torre LED + buzzer) por zona.</li>
+                                        <li>Gestão de frota multi-AGV com controle de cruzamentos e despacho.</li>
+                                    </ul>
+                                </div>
+                                <div class="mat-foot">ARQUITETURA JÁ PREPARADA PARA RECEBER</div>
+                            </article>
+
+                            <article class="bento-card mat-col col-cert reveal-card d4">
+                                <div>
+                                    <span class="mat-badge cert">▲ VALIDAÇÃO &amp; CERTIFICAÇÃO</span>
+                                    <h3>Requisitos de Planta</h3>
+                                    <ul class="mat-list">
+                                        <li>Adequação e ensaios formais sob <strong>NR-12</strong> e <strong>ISO 3691-4</strong> (AGVs industriais).</li>
+                                        <li>Avaliação de risco específica do layout, corredores e convivência com pessoas.</li>
+                                        <li>Validação em carga nominal contínua (autonomia térmica e distância de frenagem).</li>
+                                        <li>Homologação elétrica e compatibilidade eletromagnética (EMC) para linha fabril.</li>
+                                    </ul>
+                                </div>
+                                <div class="mat-foot">ETAPA OBRIGATÓRIA ANTES DE PRODUÇÃO EM ESCALA</div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot">
+                        <span>COMPROMISSO COM ENGENHARIA TRANSPARENTE</span>
+                        <span>ELETRON AGV</span>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 16: ENCERRAMENTO — NOSSA PROPOSTA COMERCIAL
+                 =================================================== -->
+            <section class="slide" aria-label="16 Encerramento e Proposta Comercial">
+                <div class="ambient-arc" style="top: -280px;"></div>
+                <div class="floor-grid-3d"></div>
+
+                <div class="slide-pad">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill"><span class="pill-dot"></span>09 · NOSSA PROPOSTA</span>
+                        <span class="brand-mini">ELETRON · 16 / 16</span>
+                    </header>
+
+                    <div class="closing-grid">
+                        <div>
+                            <h2 class="closing-quote">
+                                <span class="blur-word d1">Mais eficiência na movimentação.</span><br>
+                                <span class="blur-word d2">Mais inteligência na operação.</span><br>
+                                <span class="blur-word d3 serif-it">O futuro da logística industrial começa com a automação.</span>
+                            </h2>
+
+                            <div class="closing-benefits reveal d4">
+                                <span class="benefit-pill">✓ Redução de deslocamentos improdutivos</span>
+                                <span class="benefit-pill">✓ Implantação modular sem obra civil</span>
+                                <span class="benefit-pill">✓ Plataforma aberta ROS 2</span>
+                                <span class="benefit-pill">✓ Supervisão Web em tempo real</span>
+                            </div>
+
+                            <div class="dji-pills reveal d5">
+                                <span class="ghost-pill primary">Agendar Demonstração Técnica</span>
+                                <span class="ghost-pill">Projeto Piloto Assistido</span>
+                            </div>
+                        </div>
+
+                        <div class="bento-card commercial-card reveal-tilt d4">
+                            <div class="comm-block">
+                                <small>PERFIL DE CLIENTE IDEAL</small>
+                                <p>Indústrias automotivas, metalúrgicas, eletroeletrônicas e centros logísticos que buscam automatizar fluxos internos repetitivos com retorno rápido.</p>
+                            </div>
+                            <div class="comm-divider"></div>
+                            <div class="comm-block">
+                                <small>IMPLANTAÇÃO &amp; CONDIÇÕES COMERCIAIS</small>
+                                <p>Avaliação de planta → Piloto em rota dedicada → Customização de carga e escala. <strong>Investimento sob consulta</strong> conforme escopo.</p>
+                            </div>
+                            <div class="comm-divider"></div>
+                            <div class="comm-block">
+                                <small>EQUIPE ELETRON &amp; CONTATO</small>
+                                <p style="font-size:17px;">
+                                    João Pedro de Campos da Silva · Bruno de Souza de Oliveira<br>
+                                    Gustavo Pereira Cesário de Carvalho · Caike
+                                </p>
+                                <p style="font-family:var(--font-mono);font-size:15px;color:var(--lavender);margin-top:8px;">
+                                    contato@eletron-agv.com.br
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slide-foot" style="position:relative;z-index:4;">
+                        <span>ELETRON · AUTOMAÇÃO &amp; LOGÍSTICA INDUSTRIAL</span>
+                        <span>OBRIGADO PELA ATENÇÃO</span>
+                    </footer>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Navigation Controls (Outside Stage) -->
+    <nav class="deck-controls" aria-label="Navegação de slides">
+        <button class="nav-btn" id="prevBtn" aria-label="Slide anterior">←</button>
+        <div class="dots-wrap" id="dotsWrap"></div>
+        <span id="slideCounter">01 / 16</span>
+        <button class="nav-btn" id="nextBtn" aria-label="Próximo slide">→</button>
+        <button class="nav-btn" id="fsBtn" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
+    </nav>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           1920x1080 uniform stage scaling + keyboard/wheel/touch nav
+           =========================================== */
+        class SlidePresentation {
+            constructor() {
+                this.slides = Array.from(document.querySelectorAll('.slide'));
+                this.stage = document.getElementById('deckStage');
+                this.progressFill = document.getElementById('progressFill');
+                this.slideCounter = document.getElementById('slideCounter');
+                this.dotsWrap = document.getElementById('dotsWrap');
+                this.currentSlide = 0;
+                this.wheelLock = false;
+
+                this.buildDots();
+                this.setupStageScale();
+                this.setupKeyboardNav();
+                this.setupWheelNav();
+                this.setupTouchNav();
+                this.setupButtons();
+
+                // Allow jumping to a specific slide via URL hash (#slide=5 or #slide=5&instant=1)
+                const hashMatch = window.location.hash.match(/slide=(\d+)/);
+                const isInstant = window.location.hash.includes('instant=1');
+                const startIdx = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
+                if (isInstant) document.documentElement.classList.add('instant-render');
+                this.showSlide(startIdx);
+                if (isInstant) {
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        document.documentElement.classList.remove('instant-render');
+                    }));
+                }
+            }
+
+            buildDots() {
+                this.dots = this.slides.map((_, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'dot-btn';
+                    btn.setAttribute('aria-label', `Slide ${idx + 1}`);
+                    btn.addEventListener('click', () => this.showSlide(idx));
+                    this.dotsWrap.appendChild(btn);
+                    return btn;
+                });
+            }
+
+            setupStageScale() {
+                const viewport = document.querySelector('.deck-viewport');
+                const scale = () => {
+                    const rect = viewport.getBoundingClientRect();
+                    const vw = rect.width || window.innerWidth;
+                    const vh = rect.height || window.innerHeight;
+                    const factor = Math.min(vw / 1920, vh / 1080);
+                    const x = (vw - 1920 * factor) / 2;
+                    const y = (vh - 1080 * factor) / 2;
+                    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+                };
+                scale();
+                window.addEventListener('resize', scale);
+            }
+
+            setupButtons() {
+                document.getElementById('prevBtn').addEventListener('click', () => this.prev());
+                document.getElementById('nextBtn').addEventListener('click', () => this.next());
+                document.getElementById('fsBtn').addEventListener('click', () => {
+                    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+                    else document.exitFullscreen?.();
+                });
+            }
+
+            setupKeyboardNav() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.target && e.target.getAttribute('contenteditable') === 'true') return;
+                    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                        e.preventDefault();
+                        this.next();
+                    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                        e.preventDefault();
+                        this.prev();
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        this.showSlide(0);
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        this.showSlide(this.slides.length - 1);
+                    } else if (e.key === 'f' || e.key === 'F') {
+                        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+                        else document.exitFullscreen?.();
+                    }
+                });
+            }
+
+            setupWheelNav() {
+                window.addEventListener('wheel', (e) => {
+                    if (this.wheelLock || Math.abs(e.deltaY) < 28) return;
+                    this.wheelLock = true;
+                    if (e.deltaY > 0) this.next();
+                    else this.prev();
+                    setTimeout(() => { this.wheelLock = false; }, 480);
+                }, { passive: true });
+            }
+
+            setupTouchNav() {
+                let startX = 0;
+                window.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+                window.addEventListener('touchend', (e) => {
+                    const diff = startX - e.changedTouches[0].clientX;
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) this.next();
+                        else this.prev();
+                    }
+                }, { passive: true });
+            }
+
+            next() { this.showSlide(this.currentSlide + 1); }
+            prev() { this.showSlide(this.currentSlide - 1); }
+
+            showSlide(index) {
+                this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+                this.slides.forEach((slide, i) => {
+                    const active = i === this.currentSlide;
+                    slide.classList.toggle('active', active);
+                    slide.classList.toggle('visible', active);
+                });
+                this.dots.forEach((dot, i) => dot.classList.toggle('active', i === this.currentSlide));
+                const pct = ((this.currentSlide + 1) / this.slides.length) * 100;
+                this.progressFill.style.width = `${pct}%`;
+                const curStr = String(this.currentSlide + 1).padStart(2, '0');
+                const totStr = String(this.slides.length).padStart(2, '0');
+                this.slideCounter.textContent = `${curStr} / ${totStr}`;
+            }
+        }
+
+        /* ===========================================
+           SLIDE 05: LIVE 60FPS LINE-FOLLOWING CANVAS ANIMATION
+           Shows Eletron AGV tracking an industrial S-curve guide line
+           =========================================== */
+        function initLineFollowingSimulation() {
+            const canvas = document.getElementById('lineSimCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const speedEl = document.getElementById('simSpeedVal');
+            const errEl = document.getElementById('simErrVal');
+
+            const W = canvas.width;
+            const H = canvas.height;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Closed smooth industrial warehouse circuit (Lissajous-like rounded loop)
+            function trackPoint(u) {
+                const a = u * Math.PI * 2;
+                const x = W * 0.42 + Math.cos(a) * 290 + Math.sin(a * 2) * 44;
+                const y = H * 0.47 + Math.sin(a) * 195 - Math.cos(a * 2) * 24;
+                return { x, y };
+            }
+
+            let progress = 0.56;
+            let lastTime = performance.now();
+
+            function draw(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+                if (!reduced) progress = (progress + dt * 0.068) % 1;
+
+                // 1. Industrial epoxy dark floor
+                const bgGrad = ctx.createRadialGradient(W * 0.48, H * 0.48, 40, W * 0.5, H * 0.5, 620);
+                bgGrad.addColorStop(0, '#11172d');
+                bgGrad.addColorStop(1, '#060812');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Floor grid
+                ctx.strokeStyle = 'rgba(130, 155, 255, 0.07)';
+                ctx.lineWidth = 1;
+                for (let x = 0; x < W; x += 48) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+                }
+                for (let y = 0; y < H; y += 48) {
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+                }
+
+                // Station pads along the circuit
+                const stations = [
+                    { u: 0.02, label: 'ESTAÇÃO A · COLETA', color: '#4f6bff' },
+                    { u: 0.34, label: 'LINHA DE MONTAGEM', color: '#7b61ff' },
+                    { u: 0.68, label: 'ESTAÇÃO B · ENTREGA', color: '#14e390' },
+                ];
+                stations.forEach((st) => {
+                    const pt = trackPoint(st.u);
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(14, 19, 40, 0.85)';
+                    ctx.strokeStyle = st.color;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 14, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.font = '600 12px "JetBrains Mono", monospace';
+                    ctx.fillStyle = '#c7d2fe';
+                    ctx.fillText(st.label, pt.x - 56, pt.y - 24);
+                    ctx.restore();
+                });
+
+                // 2. Guide lane glow & crisp white industrial tape
+                ctx.save();
+                ctx.beginPath();
+                const steps = 180;
+                for (let i = 0; i <= steps; i++) {
+                    const p = trackPoint(i / steps);
+                    if (i === 0) ctx.moveTo(p.x, p.y);
+                    else ctx.lineTo(p.x, p.y);
+                }
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(79, 107, 255, 0.25)';
+                ctx.lineWidth = 24;
+                ctx.stroke();
+
+                ctx.strokeStyle = '#eef2ff';
+                ctx.lineWidth = 6;
+                ctx.stroke();
+                ctx.restore();
+
+                // 3. Compute Eletron AGV pose & slight natural PID micro-correction
+                const p0 = trackPoint(progress);
+                const p1 = trackPoint((progress + 0.004) % 1);
+                const p2 = trackPoint((progress + 0.025) % 1);
+                const heading = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+                const curvature = Math.atan2(p2.y - p1.y, p2.x - p1.x) - heading;
+                const latErrMm = Math.sin(now * 0.003) * 3.4 + Math.sin(curvature * 5) * 2.2;
+                const curSpeed = 0.35 - Math.min(0.11, Math.abs(Math.sin(curvature)) * 0.22);
+
+                if (speedEl && Math.floor(now / 140) !== Math.floor((now - dt * 1000) / 140)) {
+                    speedEl.textContent = curSpeed.toFixed(2);
+                    errEl.textContent = `${latErrMm >= 0 ? '+' : ''}${latErrMm.toFixed(1)} mm`;
+                }
+
+                ctx.save();
+                ctx.translate(p0.x, p0.y);
+                ctx.rotate(heading);
+
+                // Ultrasonic safety cone in front
+                const coneGrad = ctx.createLinearGradient(36, 0, 145, 0);
+                coneGrad.addColorStop(0, 'rgba(20, 227, 144, 0.28)');
+                coneGrad.addColorStop(1, 'rgba(20, 227, 144, 0.0)');
+                ctx.fillStyle = coneGrad;
+                ctx.beginPath();
+                ctx.moveTo(36, -16);
+                ctx.lineTo(145, -52);
+                ctx.lineTo(145, 52);
+                ctx.lineTo(36, 16);
+                ctx.closePath();
+                ctx.fill();
+
+                // Camera optical ROI detection box directly ahead of bumper
+                ctx.strokeStyle = '#4f6bff';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(32, -22, 42, 44);
+                ctx.fillStyle = '#14e390';
+                ctx.beginPath();
+                ctx.arc(53, latErrMm * 0.8, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Eletron AGV Chassis top-down body (scaled 707x504 proportion)
+                ctx.shadowColor = 'rgba(79, 107, 255, 0.55)';
+                ctx.shadowBlur = 24;
+                ctx.fillStyle = '#1b2238';
+                ctx.strokeStyle = '#a5b4fc';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(-42, -30, 84, 60, 14);
+                ctx.fill();
+                ctx.stroke();
+
+                // Drive wheels (left & right PU)
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = '#090b12';
+                ctx.fillRect(-12, -34, 24, 7);
+                ctx.fillRect(-12, 27, 24, 7);
+
+                // Inner aluminum payload bay
+                ctx.fillStyle = '#2b3452';
+                ctx.beginPath();
+                ctx.roundRect(-28, -20, 50, 40, 6);
+                ctx.fill();
+
+                // Front glowing LED bars
+                ctx.fillStyle = '#14e390';
+                ctx.fillRect(36, -15, 4, 10);
+                ctx.fillRect(36, 5, 4, 10);
+
+                ctx.restore();
+
+                if (!reduced) requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        }
+
+        /* ===========================================
+           INLINE EDITOR CONTROLLER
+           JS hover grace period + E key + localStorage + Ctrl+S
+           =========================================== */
+        class InlineEditor {
+            constructor() {
+                this.isActive = false;
+                this.storageKey = 'eletron-agv-deck-edits-v1';
+                this.editableSelector = 'h1, h2, h3, h4, p, li, .te-spec-val, .te-kv strong, .dji-slogan, .hero-team-names';
+                this.toggleBtn = document.getElementById('editToggle');
+                this.toast = document.getElementById('saveToast');
+                this.restoreEdits();
+                this.bindSaveShortcut();
+            }
+
+            toggleEditMode() {
+                this.isActive = !this.isActive;
+                document.body.classList.toggle('edit-mode', this.isActive);
+                this.toggleBtn.classList.toggle('active', this.isActive);
+                this.toggleBtn.textContent = this.isActive ? '✅ Editando (E)' : '✏️ Editar (E)';
+                document.querySelectorAll(this.editableSelector).forEach((el) => {
+                    el.setAttribute('contenteditable', this.isActive ? 'true' : 'false');
+                    if (this.isActive && !el.dataset.editBound) {
+                        el.dataset.editBound = '1';
+                        el.addEventListener('input', () => this.saveToStorage());
+                    }
+                });
+            }
+
+            saveToStorage() {
+                const data = {};
+                document.querySelectorAll(this.editableSelector).forEach((el, idx) => {
+                    data[idx] = el.innerHTML;
+                });
+                localStorage.setItem(this.storageKey, JSON.stringify(data));
+            }
+
+            restoreEdits() {
+                try {
+                    const raw = localStorage.getItem(this.storageKey);
+                    if (!raw) return;
+                    const data = JSON.parse(raw);
+                    document.querySelectorAll(this.editableSelector).forEach((el, idx) => {
+                        if (data[idx] !== undefined) el.innerHTML = data[idx];
+                    });
+                } catch (_) { /* ignore */ }
+            }
+
+            showToast(msg) {
+                this.toast.textContent = msg;
+                this.toast.classList.add('visible');
+                setTimeout(() => this.toast.classList.remove('visible'), 2200);
+            }
+
+            bindSaveShortcut() {
+                document.addEventListener('keydown', (e) => {
+                    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+                        e.preventDefault();
+                        this.saveToStorage();
+                        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+                        const a = document.createElement('a');
+                        a.href = URL.createObjectURL(blob);
+                        a.download = 'eletron-agv-apresentacao.html';
+                        a.click();
+                        URL.revokeObjectURL(a.href);
+                        this.showToast('HTML salvo e baixado!');
+                    }
+                });
+            }
+        }
+
+        /* ===========================================
+           BOOTSTRAP
+           =========================================== */
+        const presentation = new SlidePresentation();
+        const editor = new InlineEditor();
+        initLineFollowingSimulation();
+
+        // Inline Edit Hover Hotzone (400ms grace period)
+        const hotzone = document.querySelector('.edit-hotzone');
+        const editToggle = document.getElementById('editToggle');
+        let hideTimeout = null;
+
+        editToggle.addEventListener('click', () => editor.toggleEditMode());
+        hotzone.addEventListener('click', () => editor.toggleEditMode());
+        hotzone.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimeout);
+            editToggle.classList.add('show');
+        });
+        hotzone.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400);
+        });
+        editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+        editToggle.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400);
+        });
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') {
+                editor.toggleEditMode();
+            }
+        });
+    </script>
+</body>
+</html>
