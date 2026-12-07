@@ -5180,18 +5180,18 @@
                 <div class="safety-hud-vignette"></div>
 
                 <svg class="safety-hud-leaders" viewBox="0 0 1920 1080" fill="none">
-                    <!-- 01. E-Stop nas costas do robô (~682, 368) -> Callout Top-Left -->
-                    <polyline points="682,368 545,390 450,390" stroke="#ff5c6c" stroke-width="2" stroke-dasharray="4 4"/>
-                    <circle cx="682" cy="368" r="7" fill="#ff5c6c"/>
-                    <!-- 02. Sensores ultrassônicos frontais (~1235, 610) -> Callout Top-Right -->
-                    <polyline points="1235,610 1365,410 1470,410" stroke="#14e390" stroke-width="2" stroke-dasharray="4 4"/>
-                    <circle cx="1235" cy="610" r="7" fill="#14e390"/>
-                    <!-- 03. Proteção elétrica / lateral (~850, 585) -> Callout Bottom-Left -->
-                    <polyline points="850,585 570,830 450,830" stroke="#4f6bff" stroke-width="2" stroke-dasharray="4 4"/>
-                    <circle cx="850" cy="585" r="7" fill="#4f6bff"/>
-                    <!-- 04. Comportamento Fail-Safe / núcleo (~1105, 650) -> Callout Bottom-Right -->
-                    <polyline points="1105,650 1350,830 1470,830" stroke="#7af2be" stroke-width="2" stroke-dasharray="4 4"/>
-                    <circle cx="1105" cy="650" r="7" fill="#7af2be"/>
+                    <!-- 01. E-Stop traseiro (~580, 540) -> Callout Top-Left -->
+                    <polyline points="580,540 500,390 450,390" stroke="#ff5c6c" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="580" cy="540" r="7" fill="#ff5c6c"/>
+                    <!-- 02. Sensores ultrassônicos frontais (~1430, 385) -> Callout Top-Right -->
+                    <polyline points="1430,385 1455,390 1470,390" stroke="#14e390" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="1430" cy="385" r="7" fill="#14e390"/>
+                    <!-- 03. Caixa de fusíveis / barramento 12V (~830, 620) -> Callout Bottom-Left -->
+                    <polyline points="830,620 560,850 450,850" stroke="#4f6bff" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="830" cy="620" r="7" fill="#4f6bff"/>
+                    <!-- 04. Raspberry Pi 4B / Watchdog (~1225, 625) -> Callout Bottom-Right -->
+                    <polyline points="1225,625 1370,850 1470,850" stroke="#7af2be" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="1225" cy="625" r="7" fill="#7af2be"/>
                 </svg>
 
                 <div class="slide-pad" style="justify-content: flex-start;">
@@ -5216,25 +5216,25 @@
                     </div>
                 </div>
 
-                <div class="safety-callout reveal-card d3" style="left: 72px; top: 330px; border-color: rgba(255, 92, 108, 0.38);">
+                <div class="safety-callout reveal-card d3" style="left: 72px; top: 315px; border-color: rgba(255, 92, 108, 0.38);">
                     <div class="safety-callout-kicker" style="color:#ff8a96;">01 · Parada de Emergência</div>
                     <h4>E-Stop Traseiro + Dashboard</h4>
                     <p>Botão físico na traseira + atalho no Dashboard com rearme controlado em 5 passos.</p>
                 </div>
 
-                <div class="safety-callout reveal-card d4" style="right: 72px; top: 345px;">
+                <div class="safety-callout reveal-card d4" style="right: 72px; top: 315px;">
                     <div class="safety-callout-kicker">02 · Detecção Frontal</div>
                     <h4>Sensores Ultrassônicos</h4>
                     <p>Sensores frontais pausam o avanço suavemente antes de colisões.</p>
                 </div>
 
-                <div class="safety-callout reveal-card d5" style="left: 72px; bottom: 76px; border-color: rgba(79, 107, 255, 0.36);">
+                <div class="safety-callout reveal-card d5" style="left: 72px; bottom: 72px; border-color: rgba(79, 107, 255, 0.36);">
                     <div class="safety-callout-kicker" style="color:#b4c2ff;">03 · Proteção Elétrica</div>
                     <h4>Barramento 12 V Protegido</h4>
                     <p>Fusíveis por canal, chave geral, limite 40 A e corte térmico.</p>
                 </div>
 
-                <div class="safety-callout reveal-card d6" style="right: 72px; bottom: 76px;">
+                <div class="safety-callout reveal-card d6" style="right: 72px; bottom: 72px;">
                     <div class="safety-callout-kicker">04 · Comportamento Fail-Safe</div>
                     <h4>Watchdog 200 ms + CRC16</h4>
                     <p>Validação contínua e parada automática imediata sem sinal.</p>
