@@ -695,59 +695,129 @@
         .compare-cols {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 36px;
-            margin-top: 38px;
+            gap: 32px;
+            margin-top: 32px;
             flex: 1;
+            min-height: 0;
             align-items: stretch;
         }
 
         .compare-panel {
-            padding: 42px;
-            border-radius: 24px;
+            padding: 36px 40px;
+            border-radius: 26px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 24px;
         }
 
         .compare-panel.legacy {
-            background: rgba(18, 20, 32, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(16, 18, 30, 0.72);
+            border: 1px solid rgba(255, 77, 90, 0.22);
         }
 
         .compare-panel.modern {
-            background: linear-gradient(155deg, rgba(30, 42, 92, 0.62), rgba(14, 18, 38, 0.85));
-            border: 1px solid rgba(120, 148, 255, 0.38);
-            box-shadow: 0 24px 64px rgba(79, 107, 255, 0.16);
+            background: linear-gradient(155deg, rgba(26, 38, 84, 0.72), rgba(12, 17, 38, 0.90));
+            border: 1px solid rgba(120, 148, 255, 0.42);
+            box-shadow: 0 24px 64px rgba(79, 107, 255, 0.18);
+        }
+
+        .cmp-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
         }
 
         .compare-tag {
             font-family: var(--font-mono);
-            font-size: 14px;
-            letter-spacing: 0.14em;
+            font-size: 13px;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            margin-bottom: 18px;
+        }
+
+        .cmp-badge {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            padding: 6px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .cmp-badge.neg {
+            background: rgba(255, 77, 90, 0.12);
+            color: var(--crimson);
+            border: 1px solid rgba(255, 77, 90, 0.3);
+        }
+
+        .cmp-badge.pos {
+            background: rgba(20, 227, 144, 0.12);
+            color: var(--emerald);
+            border: 1px solid rgba(20, 227, 144, 0.35);
         }
 
         .compare-panel h3 {
             font-family: var(--font-display);
-            font-size: 38px;
+            font-size: 36px;
             font-weight: 600;
-            margin-bottom: 28px;
+            margin-bottom: 18px;
+        }
+
+        .cmp-viz {
+            background: rgba(6, 9, 20, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 16px 20px 12px;
+            margin-bottom: 22px;
+        }
+
+        .cmp-viz-label {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .cmp-dot-err {
+            animation: cmpJitter 3.6s ease-in-out infinite;
+        }
+
+        .cmp-dot-smooth {
+            animation: cmpGlide 4s var(--ease-expo) infinite;
+        }
+
+        @keyframes cmpJitter {
+            0%, 100% { transform: translate(0, 0); opacity: 0.9; }
+            25%      { transform: translate(110px, -18px); opacity: 1; }
+            50%      { transform: translate(230px, 16px); opacity: 0.65; }
+            75%      { transform: translate(340px, -10px); opacity: 1; }
+        }
+
+        @keyframes cmpGlide {
+            0%   { transform: translate(0, 0); opacity: 0; }
+            15%  { opacity: 1; }
+            85%  { opacity: 1; }
+            100% { transform: translate(400px, 0); opacity: 0; }
         }
 
         .check-list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
         }
 
         .check-list li {
             display: flex;
             align-items: flex-start;
-            gap: 16px;
-            font-size: 21px;
-            line-height: 1.45;
+            gap: 14px;
+            font-size: 20px;
+            line-height: 1.4;
             color: var(--text-secondary);
         }
 
@@ -756,14 +826,14 @@
         }
 
         .bullet-icon {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             display: grid;
             place-items: center;
             flex-shrink: 0;
             font-family: var(--font-mono);
-            font-size: 15px;
+            font-size: 14px;
             margin-top: 2px;
         }
 
@@ -777,6 +847,38 @@
             background: rgba(20, 227, 144, 0.14);
             color: var(--emerald);
             border: 1px solid rgba(20, 227, 144, 0.38);
+        }
+
+        .cmp-foot {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .cmp-stat {
+            background: rgba(7, 10, 22, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 16px;
+        }
+
+        .cmp-stat small {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .cmp-stat strong {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+            color: #f6f8ff;
         }
 
         /* ===========================================
@@ -3401,13 +3503,24 @@
                         <div class="compare-cols">
                             <div class="compare-panel legacy reveal-card d3">
                                 <div>
-                                    <div class="compare-wave">
-                                        <svg viewBox="0 0 420 40" width="100%" height="40" fill="none">
-                                            <path d="M0 24 L40 10 L75 34 L120 14 L165 32 L215 8 L260 30 L310 16 L360 32 L420 18" stroke="rgba(255,77,90,0.45)" stroke-width="2.5" stroke-dasharray="6 6"/>
+                                    <div class="cmp-head">
+                                        <span class="compare-tag" style="color: var(--crimson);">Cenário convencional</span>
+                                        <span class="cmp-badge neg">Variável</span>
+                                    </div>
+                                    <h3>Movimentação Manual</h3>
+
+                                    <div class="cmp-viz">
+                                        <div class="cmp-viz-label">
+                                            <span>Perfil de ritmo operacional</span>
+                                            <span style="color:var(--crimson);">Oscilação &amp; paradas</span>
+                                        </div>
+                                        <svg viewBox="0 0 460 74" width="100%" height="74" fill="none">
+                                            <line x1="0" y1="38" x2="460" y2="38" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+                                            <path d="M10 46 L52 18 L94 56 L142 22 L188 60 L236 16 L284 52 L332 24 L382 54 L448 30" stroke="rgba(255,77,90,0.6)" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+                                            <circle class="cmp-dot-err" cx="48" cy="38" r="5.5" fill="#ff4d5a"/>
                                         </svg>
                                     </div>
-                                    <div class="compare-tag" style="color: var(--crimson);">CENÁRIO CONVENCIONAL</div>
-                                    <h3>Movimentação Manual</h3>
+
                                     <ul class="check-list">
                                         <li><span class="bullet-icon neg">✕</span>Ritmo variável entre operadores e turnos.</li>
                                         <li><span class="bullet-icon neg">✕</span>Paradas na linha por atraso de abastecimento.</li>
@@ -3415,24 +3528,57 @@
                                         <li><span class="bullet-icon neg">✕</span>Sem medição real de tempo de ciclo.</li>
                                     </ul>
                                 </div>
+
+                                <div class="cmp-foot">
+                                    <div class="cmp-stat">
+                                        <small>Cadência</small>
+                                        <strong style="color:var(--crimson);">Irregular</strong>
+                                    </div>
+                                    <div class="cmp-stat">
+                                        <small>Rastreabilidade</small>
+                                        <strong>Sem telemetria</strong>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="compare-panel modern reveal-card d4">
                                 <div>
-                                    <div class="compare-wave">
-                                        <svg viewBox="0 0 420 40" width="100%" height="40" fill="none">
-                                            <path d="M0 26 C 70 26, 90 12, 160 12 L 280 12 C 340 12, 360 22, 420 22" stroke="rgba(20,227,144,0.28)" stroke-width="3"/>
-                                            <path d="M0 26 C 70 26, 90 12, 160 12 L 280 12 C 340 12, 360 22, 420 22" stroke="#14e390" stroke-width="3" class="bus-flow"/>
+                                    <div class="cmp-head">
+                                        <span class="compare-tag" style="color: var(--emerald);">Cenário com Eletron AGV</span>
+                                        <span class="cmp-badge pos">Padronizado</span>
+                                    </div>
+                                    <h3>Intralogística Automatizada</h3>
+
+                                    <div class="cmp-viz">
+                                        <div class="cmp-viz-label">
+                                            <span>Perfil de velocidade · Curva S</span>
+                                            <span style="color:var(--emerald);">0,35 m/s contínuo</span>
+                                        </div>
+                                        <svg viewBox="0 0 460 74" width="100%" height="74" fill="none">
+                                            <line x1="0" y1="38" x2="460" y2="38" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+                                            <path d="M10 58 C 72 58, 92 20, 156 20 L 312 20 C 376 20, 396 58, 450 58" stroke="rgba(20,227,144,0.28)" stroke-width="3.2"/>
+                                            <path d="M10 58 C 72 58, 92 20, 156 20 L 312 20 C 376 20, 396 58, 450 58" stroke="#14e390" stroke-width="3" class="bus-flow"/>
+                                            <circle class="cmp-dot-smooth" cx="24" cy="20" r="5" fill="#14e390"/>
                                         </svg>
                                     </div>
-                                    <div class="compare-tag" style="color: var(--emerald);">CENÁRIO COM ELETRON AGV</div>
-                                    <h3>Intralogística Automatizada</h3>
+
                                     <ul class="check-list">
                                         <li><span class="bullet-icon pos">✓</span>Rotas cadenciadas e repetíveis em todo ciclo.</li>
                                         <li><span class="bullet-icon pos">✓</span>Equipe focada em tarefas de maior valor.</li>
                                         <li><span class="bullet-icon pos">✓</span>Curva S suave que protege a carga.</li>
                                         <li><span class="bullet-icon pos">✓</span>Supervisão em tempo real via navegador.</li>
                                     </ul>
+                                </div>
+
+                                <div class="cmp-foot">
+                                    <div class="cmp-stat">
+                                        <small>Guiagem</small>
+                                        <strong style="color:var(--emerald);">±10 mm · Curva S</strong>
+                                    </div>
+                                    <div class="cmp-stat">
+                                        <small>Supervisão</small>
+                                        <strong>Telemetria 20 Hz</strong>
+                                    </div>
                                 </div>
                             </div>
                         </div>
