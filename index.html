@@ -3854,7 +3854,7 @@
 
                 <div class="slide-pad" style="justify-content:center;">
                     <header class="top-bar reveal d1" style="position:absolute;top:54px;left:96px;right:96px;justify-content:flex-end;">
-                        <span class="brand-mini">02 / 17</span>
+                        <span class="brand-mini">02 / 16</span>
                     </header>
 
                     <div style="margin-top:24px;">
@@ -3948,7 +3948,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>02 · IMPACTO NA OPERAÇÃO</span>
-                        <span class="brand-mini">03 / 17</span>
+                        <span class="brand-mini">03 / 16</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -4075,7 +4075,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>03 · FUNCIONAMENTO NA PRÁTICA</span>
-                        <span class="brand-mini">05 / 17</span>
+                        <span class="brand-mini">05 / 16</span>
                     </header>
 
                     <div class="aaxion-shell">
@@ -4145,7 +4145,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>04 · APLICAÇÕES</span>
-                        <span class="brand-mini">06 / 17</span>
+                        <span class="brand-mini">06 / 16</span>
                     </header>
 
                     <div class="apps-header-row">
@@ -4324,7 +4324,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>04 · CENÁRIO OPERACIONAL</span>
-                        <span class="brand-mini">07 / 17</span>
+                        <span class="brand-mini">07 / 16</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -4414,7 +4414,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — CHASSI</span>
-                        <span class="brand-mini">08 / 17</span>
+                        <span class="brand-mini">08 / 16</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -4555,7 +4555,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · CAPACIDADE &amp; ENERGIA</span>
-                        <span class="brand-mini">09 / 17</span>
+                        <span class="brand-mini">09 / 16</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -4715,7 +4715,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — OPERAÇÃO</span>
-                        <span class="brand-mini">10 / 17</span>
+                        <span class="brand-mini">10 / 16</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -4869,7 +4869,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · ARQUITETURA E ENGENHARIA</span>
-                        <span class="brand-mini">11 / 17</span>
+                        <span class="brand-mini">11 / 16</span>
                     </header>
 
                     <div>
@@ -5066,79 +5066,6 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 11: ENGENHARIA EMBARCADA (4 PILARES)
-                 =================================================== -->
-            <section class="slide" aria-label="11 Engenharia Embarcada e Software">
-                <div class="ambient-arc" style="bottom: -420px; left: 75%;"></div>
-                <div class="bg-grid-subtle"></div>
-
-                <div class="slide-pad">
-                    <header class="top-bar reveal d1">
-                        <span class="section-pill"><span class="pill-dot"></span>06 · COMO FOI CONSTRUÍDO</span>
-                        <span class="brand-mini">12 / 17</span>
-                    </header>
-
-                    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
-                        <h2 class="slide-h2">
-                            <span class="blur-word d1">Engenharia projetada</span>
-                            <span class="blur-word d2">para</span>
-                            <span class="blur-word d3 serif-it">confiabilidade.</span>
-                        </h2>
-
-                        <div class="eng-grid">
-                            <article class="bento-card eng-card reveal-card d2">
-                                <div>
-                                    <div class="eng-tag">01 · HARDWARE</div>
-                                    <h3>Separação Lógica e Potência</h3>
-                                    <ul class="eng-list">
-                                        <li>Raspberry Pi 4B (ARM64) dedicado à visão e controle.</li>
-                                        <li>ESP32 determinístico para sensores, IMU e E-Stop.</li>
-                                        <li>Barramento 12 V com fusíveis + DC-DC 5,1 V isolado.</li>
-                                    </ul>
-                                </div>
-                            </article>
-
-                            <article class="bento-card eng-card reveal-card d3">
-                                <div>
-                                    <div class="eng-tag">02 · SOFTWARE (ROS 2)</div>
-                                    <h3>Serviços Modulares</h3>
-                                    <ul class="eng-list">
-                                        <li>Pacotes desacoplados para visão, PID e drivers.</li>
-                                        <li>Arbitragem via <strong>twist_mux</strong> com prioridade de segurança.</li>
-                                        <li>Runtime Docker com boot automático embarcado.</li>
-                                    </ul>
-                                </div>
-                            </article>
-
-                            <article class="bento-card eng-card reveal-card d4">
-                                <div>
-                                    <div class="eng-tag">03 · CONECTIVIDADE</div>
-                                    <h3>Protocolos Robustos</h3>
-                                    <ul class="eng-list">
-                                        <li>Serial UART protegida por <strong>CRC16-CCITT</strong> @ 30 Hz.</li>
-                                        <li>USB-C direto nos 2 drivers REV SPARK MAX.</li>
-                                        <li>API REST / MJPEG pronta para MES, WMS e IoT.</li>
-                                    </ul>
-                                </div>
-                            </article>
-
-                            <article class="bento-card eng-card reveal-card d5">
-                                <div>
-                                    <div class="eng-tag">04 · MECÂNICA &amp; ELÉTRICA</div>
-                                    <h3>Robustez Estrutural</h3>
-                                    <ul class="eng-list">
-                                        <li>Chassi em Alumínio 6061-T6 leve e rígido.</li>
-                                        <li>Tração diferencial centralizada com 4 rodízios.</li>
-                                        <li>Proteção térmica e de corrente contra quedas de tensão.</li>
-                                    </ul>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
                  SLIDE 12: COCKPIT WEB HMI — STUDIO MONITOR 3D MOCKUP
                  Uses REAL dashboard screenshot inside nocturnal 3D monitor!
                  =================================================== -->
@@ -5149,7 +5076,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · INTERFACE &amp; SUPERVISÃO</span>
-                        <span class="brand-mini">13 / 17</span>
+                        <span class="brand-mini">12 / 16</span>
                     </header>
 
                     <div class="monitor-layout">
@@ -5188,73 +5115,101 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 13: DIFERENCIAIS COMPETITIVOS (VALOR AO COMPRADOR)
+                 SLIDE 13: DIFERENCIAIS COMPETITIVOS (BENTO GRID B3)
                  =================================================== -->
-            <section class="slide" aria-label="13 Diferenciais Competitivos">
-                <div class="ambient-arc" style="top: -360px;"></div>
-                <div class="bg-grid-subtle"></div>
-
+            <section class="slide slide-b3" aria-label="13 Diferenciais Competitivos">
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>07 · DIFERENCIAIS COMPETITIVOS</span>
-                        <span class="brand-mini">14 / 17</span>
+                        <span class="brand-mini">13 / 16</span>
                     </header>
 
-                    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+                    <div style="margin-top: 12px;">
                         <h2 class="slide-h2">
                             <span class="blur-word d1">Por que escolher o</span>
                             <span class="blur-word d2 serif-it">Eletron AGV?</span>
                         </h2>
+                    </div>
 
-                        <div class="diff-grid" style="margin-top:42px;">
-                            <article class="bento-card diff-card reveal-card d3">
-                                <div>
-                                    <div class="diff-kicker">01 · FLEXIBILIDADE</div>
-                                    <h3>Adapta-se à sua Planta</h3>
-                                    <ul>
-                                        <li>Ajuste rápido de rotas sem quebrar piso ou parar a linha.</li>
-                                        <li>Chassi aberto para diferentes berços e perfis de carga.</li>
-                                    </ul>
-                                </div>
-                                <div class="diff-value">✓ IMPLANTAÇÃO SEM OBRA CIVIL</div>
-                            </article>
+                    <div class="b3-grid">
+                        <!-- 1. TALL PHOTO (Cols 1-3, Rows 1-2) -->
+                        <article class="b3-card photo reveal-card d2" style="grid-column: 1 / 4; grid-row: 1 / 3;">
+                            <img src="assets/dji_cover_bg.jpg" style="object-position: center center;" alt="Eletron AGV operando em corredor industrial">
+                            <span class="b3-photo-cap">Pronto para planta real</span>
+                        </article>
 
-                            <article class="bento-card diff-card reveal-card d4">
-                                <div>
-                                    <div class="diff-kicker">02 · TECNOLOGIA</div>
-                                    <h3>Plataforma Aberta</h3>
-                                    <ul>
-                                        <li>Padrão global ROS 2 — sem dependência proprietária.</li>
-                                        <li>API REST pronta para ERP, WMS, MES e IoT.</li>
-                                    </ul>
-                                </div>
-                                <div class="diff-value">✓ ZERO LOCK-IN DE FORNECEDOR</div>
-                            </article>
+                        <!-- 2. COBALT FLEXIBILIDADE (Cols 4-8, Row 1) -->
+                        <article class="b3-card cobalt reveal-card d2" style="grid-column: 4 / 9; grid-row: 1 / 2;">
+                            <div class="b3-top">
+                                <span class="b3-kicker">01 · Flexibilidade</span>
+                                <span class="b3-pill">Sem obra civil</span>
+                            </div>
+                            <div class="b3-val">100%<small>modular</small></div>
+                            <span class="b3-sub">Ajuste rápido de rotas sem quebrar piso e chassi aberto para diferentes berços de carga.</span>
+                            <svg class="b3-wave-bg" viewBox="0 0 600 112" preserveAspectRatio="none" fill="none">
+                                <path class="b3-w1" d="M0 68 Q 75 34 150 68 T 300 68 T 450 68 T 600 68 T 750 68 T 900 68 L 900 120 L 0 120 Z" fill="rgba(180, 194, 255, 0.15)"/>
+                                <path class="b3-w2" d="M0 82 Q 75 108 150 82 T 300 82 T 450 82 T 600 82 T 750 82 T 900 82 L 900 120 L 0 120 Z" fill="rgba(180, 194, 255, 0.14)"/>
+                            </svg>
+                        </article>
 
-                            <article class="bento-card diff-card reveal-card d5">
-                                <div>
-                                    <div class="diff-kicker">03 · OPERAÇÃO</div>
-                                    <h3>Curva Mínima</h3>
-                                    <ul>
-                                        <li>Supervisão via navegador — zero software por posto.</li>
-                                        <li>Troca simples entre modo autônomo e manual.</li>
-                                    </ul>
-                                </div>
-                                <div class="diff-value">✓ OPERAÇÃO EM MINUTOS</div>
-                            </article>
+                        <!-- 3. LAVENDER PLATAFORMA ABERTA (Cols 9-12, Row 1) -->
+                        <article class="b3-card lav reveal-card d3" style="grid-column: 9 / 13; grid-row: 1 / 2;">
+                            <div class="b3-top">
+                                <span class="b3-kicker">02 · Plataforma aberta</span>
+                                <span class="b3-pill">Zero lock-in</span>
+                            </div>
+                            <div class="b3-val">ROS 2<small style="color:#4f6bff;">padrão</small></div>
+                            <span class="b3-sub">Sem dependência proprietária e pronto para ERP, WMS, MES e IoT.</span>
+                        </article>
 
-                            <article class="bento-card diff-card reveal-card d6">
-                                <div>
-                                    <div class="diff-kicker">04 · MANUTENÇÃO</div>
-                                    <h3>Feito para Evoluir</h3>
-                                    <ul>
-                                        <li>Diagnóstico remoto de motores e sensores em tempo real.</li>
-                                        <li>Atualizações de software sem trocar o equipamento.</li>
-                                    </ul>
-                                </div>
-                                <div class="diff-value">✓ MENOR TEMPO DE PARADA</div>
-                            </article>
-                        </div>
+                        <!-- 4. OPERAÇÃO EM MINUTOS (Cols 4-7, Row 2) -->
+                        <article class="b3-card reveal-card d3" style="grid-column: 4 / 8; grid-row: 2 / 3;">
+                            <div class="b3-top">
+                                <span class="b3-kicker">03 · Operação simples</span>
+                                <span class="b3-pill">Via navegador</span>
+                            </div>
+                            <div class="b3-title">Curva mínima de aprendizado</div>
+                            <span class="b3-sub">Zero software por posto e troca imediata entre modo autônomo e manual.</span>
+                            <div class="b3-chips">
+                                <span class="b3-chip on">● Web HMI</span>
+                                <span class="b3-chip">● Autônomo</span>
+                                <span class="b3-chip ok">● Gamepad</span>
+                            </div>
+                        </article>
+
+                        <!-- 5. MANUTENÇÃO & DIAGNÓSTICO (Cols 8-12, Row 2) -->
+                        <article class="b3-card sensor reveal-card d4" style="grid-column: 8 / 13; grid-row: 2 / 3;">
+                            <div class="b3-top">
+                                <span class="b3-kicker">04 · Manutenção evolutiva</span>
+                                <span class="b3-pill">Tempo real</span>
+                            </div>
+                            <div class="b3-val" style="font-size:46px;">24/7<small style="color:#14e390;">diagnóstico</small></div>
+                            <span class="b3-sub">Monitoramento remoto de motores e sensores com atualizações de software sem trocar o equipamento.</span>
+                        </article>
+
+                        <!-- 6. BOTTOM LEFT LAVENDER (Cols 1-6, Row 3) -->
+                        <article class="b3-card lav reveal-card d5" style="grid-column: 1 / 7; grid-row: 3 / 4;">
+                            <div class="b3-top">
+                                <span class="b3-kicker">05 · Conectividade industrial</span>
+                                <span class="b3-pill">REST · MJPEG · Wi-Fi</span>
+                            </div>
+                            <div class="b3-title">Integração direta ao seu ecossistema</div>
+                            <span class="b3-sub">Converse com coletores, painéis de fábrica e sistemas de gestão sem middleware caro.</span>
+                        </article>
+
+                        <!-- 7. BOTTOM RIGHT DARK (Cols 7-12, Row 3) -->
+                        <article class="b3-card reveal-card d6" style="grid-column: 7 / 13; grid-row: 3 / 4;">
+                            <div class="b3-top">
+                                <span class="b3-kicker">06 · Retorno operacional</span>
+                                <span class="b3-pill">Escala gradual</span>
+                            </div>
+                            <div class="b3-title">Comece com 1 unidade e escale</div>
+                            <div class="b3-chips">
+                                <span class="b3-chip ok">✓ Sem parar a linha</span>
+                                <span class="b3-chip on">✓ Baixo TCO</span>
+                                <span class="b3-chip">✓ Peças comerciais</span>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </section>
@@ -5274,7 +5229,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08 · SEGURANÇA &amp; CONFIABILIDADE</span>
-                        <span class="brand-mini">15 / 17</span>
+                        <span class="brand-mini">14 / 16</span>
                     </header>
 
                     <div class="safety-top-center">
@@ -5324,7 +5279,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>08 · TRANSPARÊNCIA TÉCNICA</span>
-                        <span class="brand-mini">16 / 17</span>
+                        <span class="brand-mini">15 / 16</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -5393,7 +5348,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>09 · NOSSA PROPOSTA</span>
-                        <span class="brand-mini">17 / 17</span>
+                        <span class="brand-mini">16 / 16</span>
                     </header>
 
                     <div class="closing-grid">
