@@ -2187,19 +2187,20 @@
 
         .cx-stats {
             display: grid;
-            grid-template-columns: 0.85fr 0.85fr 1.3fr;
+            grid-template-columns: 0.9fr 1.15fr 1fr 0.95fr;
             border-top: 1.5px solid var(--te-ink);
         }
 
-        .cx-stats > div { padding: 18px 0 0; }
-        .cx-stats > div + div { padding-left: 24px; border-left: 1px solid var(--te-line); }
+        .cx-stats > div { padding: 18px 8px 0 0; }
+        .cx-stats > div + div { padding-left: 18px; border-left: 1px solid var(--te-line); }
 
         .cx-stats .te-spec-val {
             display: block;
             text-align: left;
-            font-size: 30px;
+            font-size: 25px;
             font-weight: 700;
             margin-top: 4px;
+            white-space: nowrap;
         }
 
         html.instant-render .cx-crate { animation: none !important; opacity: 1; transform: none; }
@@ -4690,12 +4691,16 @@
                                     <span class="te-spec-val">216 Wh</span>
                                 </div>
                                 <div>
-                                    <span class="mx-kicker">Recarga</span>
-                                    <span class="te-spec-val">4 a 5 h</span>
+                                    <span class="mx-kicker">Alcance</span>
+                                    <span class="te-spec-val" style="color:#0b9a62;">5–7,5 km</span>
                                 </div>
                                 <div>
-                                    <span class="mx-kicker">Troca rápida</span>
-                                    <span class="te-spec-val" style="color:#0b9a62;">Bateria reserva</span>
+                                    <span class="mx-kicker">Standby</span>
+                                    <span class="te-spec-val">24–30 h</span>
+                                </div>
+                                <div>
+                                    <span class="mx-kicker">Recarga</span>
+                                    <span class="te-spec-val">4 a 5 h</span>
                                 </div>
                             </div>
                         </article>
