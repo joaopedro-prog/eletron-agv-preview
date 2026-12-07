@@ -3202,123 +3202,107 @@
         }
 
         /* ===========================================
-           SLIDE 14: DJI ENTERPRISE PITCH-BLACK SAFETY
-           Rim-backlit matte black Fusion front silhouette + emerald LED glow
+           SLIDE 14: SEGURANÇA — HUD CINEMATOGRÁFICO COM CALLOUTS
+           Full-bleed real AGV photo + twist_mux inline hierarchy + leader pins
            =========================================== */
-        .safety-studio-bg {
+        .safety-hud-bg {
             position: absolute;
             inset: 0;
-            background:
-                radial-gradient(ellipse 52% 34% at 50% 58%, rgba(20, 227, 144, 0.34) 0%, rgba(79, 107, 255, 0.16) 44%, rgba(3, 5, 10, 0.96) 76%, #020306 100%);
             z-index: 0;
+            overflow: hidden;
+            background: #05070c;
         }
-
-        .safety-studio-floor {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 360px;
-            background:
-                radial-gradient(ellipse 48% 40% at 50% 18%, rgba(90, 145, 255, 0.24) 0%, rgba(20, 227, 144, 0.10) 42%, transparent 72%),
-                linear-gradient(180deg, rgba(14, 22, 38, 0.85) 0%, #04060b 55%, #020306 100%);
-            border-top: 1px solid rgba(122, 242, 190, 0.22);
-            z-index: 1;
-        }
-
-        .safety-robot-wrap {
-            position: absolute;
-            left: 0;
-            right: 0;
-            margin: 0 auto;
-            bottom: 150px;
-            width: 740px;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            pointer-events: none;
-        }
-
-        .safety-robot-wrap img {
+        .safety-hud-bg img {
             width: 100%;
-            height: auto;
-            filter:
-                drop-shadow(0 -6px 24px rgba(122, 242, 190, 0.44))
-                drop-shadow(0 0 12px rgba(140, 180, 255, 0.28))
-                drop-shadow(0 24px 30px rgba(0, 0, 0, 0.92));
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 54%;
+            display: block;
         }
-
-        .safety-led-bar {
+        .safety-hud-vignette {
             position: absolute;
-            bottom: 96px;
-            width: 44px;
-            height: 6px;
-            border-radius: 999px;
-            background: #2affab;
-            box-shadow: 0 0 18px 4px rgba(20, 227, 144, 0.85);
-            opacity: 0.92;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, rgba(6, 8, 14, 0.90) 0%, rgba(6, 8, 14, 0.14) 44%, rgba(6, 8, 14, 0.68) 100%),
+                radial-gradient(circle at 50% 54%, transparent 26%, rgba(6, 8, 14, 0.72) 86%);
         }
-
-        .safety-led-bar.left { left: 222px; }
-        .safety-led-bar.right { right: 222px; }
-
-        .safety-top-center {
-            text-align: center;
+        .safety-hud-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 22px;
+            position: relative;
+            z-index: 3;
+        }
+        .safety-hud-prio {
+            text-align: right;
+            font-family: var(--font-mono);
+            font-size: 13.5px;
             display: flex;
             flex-direction: column;
+            gap: 7px;
+            padding-top: 6px;
+        }
+        .safety-hud-prio-title {
+            font-size: 11px;
+            letter-spacing: 0.16em;
+            color: rgba(246, 248, 255, 0.52);
+            text-transform: uppercase;
+        }
+        .safety-hud-prio-line {
+            display: flex;
             align-items: center;
-            margin-top: -8px;
-        }
-
-        .safety-prio-bar {
-            display: inline-flex;
-            gap: 14px;
-            margin-top: 26px;
-            padding: 12px 18px;
-            border-radius: 999px;
-            background: rgba(8, 12, 24, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(12px);
-        }
-
-        .prio-chip {
-            padding: 8px 18px;
-            border-radius: 999px;
-            font-family: var(--font-mono);
-            font-size: 15px;
+            justify-content: flex-end;
+            gap: 10px;
             font-weight: 600;
         }
-
-        .prio-chip.e255 { background: rgba(255, 77, 90, 0.2); color: #ff8e97; border: 1px solid rgba(255, 77, 90, 0.5); }
-        .prio-chip.j100 { background: rgba(245, 166, 35, 0.18); color: #ffd07a; border: 1px solid rgba(245, 166, 35, 0.45); }
-        .prio-chip.a30  { background: rgba(20, 227, 144, 0.16); color: #7af2be; border: 1px solid rgba(20, 227, 144, 0.45); }
-
-        .safety-bottom-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 22px;
+        .safety-hud-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
-
-        .safety-glass {
-            background: rgba(8, 11, 20, 0.76);
+        .safety-hud-leaders {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .safety-callout {
+            position: absolute;
+            z-index: 4;
+            width: 380px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: rgba(9, 12, 22, 0.80);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 18px;
-            padding: 24px 26px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
         }
-
-        .safety-glass h4 {
+        .safety-callout-kicker {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #7af2be;
+            margin-bottom: 5px;
+        }
+        .safety-callout h4 {
             font-family: var(--font-display);
-            font-size: 22px;
-            margin-bottom: 8px;
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 5px;
             color: #ffffff;
         }
-
-        .safety-glass p {
-            font-size: 16px;
-            line-height: 1.5;
-            color: var(--text-secondary);
+        .safety-callout p {
+            font-size: 15px;
+            line-height: 1.44;
+            color: rgba(246, 248, 255, 0.78);
         }
 
         /* ===========================================
@@ -5187,56 +5171,73 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 14: SEGURANÇA — DJI ENTERPRISE PITCH-BLACK RIM (FUSION)
+                 SLIDE 14: SEGURANÇA — HUD CINEMATOGRÁFICO COM CALLOUTS
                  =================================================== -->
             <section class="slide" aria-label="14 Segurança e Confiabilidade">
-                <div class="safety-studio-bg"></div>
-                <div class="safety-studio-floor"></div>
-                <div class="safety-robot-wrap reveal d2">
-                    <img src="assets/fusion_front_safety.png" alt="Vista frontal do Eletron AGV com sensores ultrassônicos">
-                    <span class="safety-led-bar left"></span>
-                    <span class="safety-led-bar right"></span>
+                <div class="safety-hud-bg">
+                    <img src="assets/safety_agv_real.jpg" alt="Eletron AGV com E-Stop traseiro e sensores ultrassônicos frontais">
                 </div>
+                <div class="safety-hud-vignette"></div>
 
-                <div class="slide-pad">
+                <svg class="safety-hud-leaders" viewBox="0 0 1920 1080" fill="none">
+                    <!-- 01. E-Stop nas costas do robô (~682, 368) -> Callout Top-Left -->
+                    <polyline points="682,368 545,390 450,390" stroke="#ff5c6c" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="682" cy="368" r="7" fill="#ff5c6c"/>
+                    <!-- 02. Sensores ultrassônicos frontais (~1235, 610) -> Callout Top-Right -->
+                    <polyline points="1235,610 1365,410 1470,410" stroke="#14e390" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="1235" cy="610" r="7" fill="#14e390"/>
+                    <!-- 03. Proteção elétrica / lateral (~850, 585) -> Callout Bottom-Left -->
+                    <polyline points="850,585 570,830 450,830" stroke="#4f6bff" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="850" cy="585" r="7" fill="#4f6bff"/>
+                    <!-- 04. Comportamento Fail-Safe / núcleo (~1105, 650) -> Callout Bottom-Right -->
+                    <polyline points="1105,650 1350,830 1470,830" stroke="#7af2be" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="1105" cy="650" r="7" fill="#7af2be"/>
+                </svg>
+
+                <div class="slide-pad" style="justify-content: flex-start;">
                     <header class="top-bar reveal d1">
                         <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08 · SEGURANÇA &amp; CONFIABILIDADE</span>
                         <span class="brand-mini">14 / 16</span>
                     </header>
 
-                    <div class="safety-top-center">
+                    <div class="safety-hud-header">
                         <h2 class="slide-h2">
                             <span class="blur-word d1">Projetado para operar</span><br>
                             <span class="blur-word d2">com</span>
                             <span class="blur-word d3 serif-it" style="color:#7af2be;">responsabilidade.</span>
                         </h2>
-                        <div class="safety-prio-bar reveal d4">
-                            <span class="prio-chip e255">1º EMERGÊNCIA (255)</span>
-                            <span style="color:var(--text-muted);align-self:center;">&gt;</span>
-                            <span class="prio-chip j100">2º MANUAL / JOYSTICK (100)</span>
-                            <span style="color:var(--text-muted);align-self:center;">&gt;</span>
-                            <span class="prio-chip a30">3º AUTONOMIA (30)</span>
-                        </div>
-                    </div>
 
-                    <div class="safety-bottom-grid">
-                        <div class="safety-glass reveal-card d3">
-                            <h4>Parada de Emergência</h4>
-                            <p>E-Stop físico + atalho no Dashboard com rearme controlado em 5 passos.</p>
-                        </div>
-                        <div class="safety-glass reveal-card d4">
-                            <h4>Detecção Frontal</h4>
-                            <p>Sensores ultrassônicos pausam o avanço antes de colisões.</p>
-                        </div>
-                        <div class="safety-glass reveal-card d5">
-                            <h4>Proteção Elétrica</h4>
-                            <p>Fusíveis por canal, chave geral, limite 40 A e corte térmico.</p>
-                        </div>
-                        <div class="safety-glass reveal-card d6">
-                            <h4>Comportamento Fail-Safe</h4>
-                            <p>Watchdog 200 ms, CRC16 e parada automática sem sinal.</p>
+                        <div class="safety-hud-prio reveal d3">
+                            <div class="safety-hud-prio-title">Hierarquia twist_mux</div>
+                            <div class="safety-hud-prio-line"><span style="color:#ff8a96;">1º Emergência (255)</span><span class="safety-hud-dot" style="background:#ff5c6c;"></span></div>
+                            <div class="safety-hud-prio-line"><span style="color:#b4c2ff;">2º Manual / Joystick (100)</span><span class="safety-hud-dot" style="background:#4f6bff;"></span></div>
+                            <div class="safety-hud-prio-line"><span style="color:#7af2be;">3º Autonomia (30)</span><span class="safety-hud-dot" style="background:#14e390;"></span></div>
                         </div>
                     </div>
+                </div>
+
+                <div class="safety-callout reveal-card d3" style="left: 72px; top: 330px; border-color: rgba(255, 92, 108, 0.38);">
+                    <div class="safety-callout-kicker" style="color:#ff8a96;">01 · Parada de Emergência</div>
+                    <h4>E-Stop Traseiro + Dashboard</h4>
+                    <p>Botão físico na traseira + atalho no Dashboard com rearme controlado em 5 passos.</p>
+                </div>
+
+                <div class="safety-callout reveal-card d4" style="right: 72px; top: 345px;">
+                    <div class="safety-callout-kicker">02 · Detecção Frontal</div>
+                    <h4>Sensores Ultrassônicos</h4>
+                    <p>Sensores frontais pausam o avanço suavemente antes de colisões.</p>
+                </div>
+
+                <div class="safety-callout reveal-card d5" style="left: 72px; bottom: 76px; border-color: rgba(79, 107, 255, 0.36);">
+                    <div class="safety-callout-kicker" style="color:#b4c2ff;">03 · Proteção Elétrica</div>
+                    <h4>Barramento 12 V Protegido</h4>
+                    <p>Fusíveis por canal, chave geral, limite 40 A e corte térmico.</p>
+                </div>
+
+                <div class="safety-callout reveal-card d6" style="right: 72px; bottom: 76px;">
+                    <div class="safety-callout-kicker">04 · Comportamento Fail-Safe</div>
+                    <h4>Watchdog 200 ms + CRC16</h4>
+                    <p>Validação contínua e parada automática imediata sem sinal.</p>
                 </div>
             </section>
 
