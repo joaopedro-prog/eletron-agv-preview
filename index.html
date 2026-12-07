@@ -2685,6 +2685,167 @@
         }
         .slide.visible .b3-wifi-bars span:nth-child(4) { animation: pulseBar 1.8s ease-in-out infinite; }
 
+        /* ===========================================
+           SLIDE 11: CLEAN HARDWARE ARCHITECTURE (v2)
+           =========================================== */
+        .arch-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            margin: 18px 0 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .arch-canvas {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1fr 1.16fr 1fr;
+            grid-template-rows: auto auto;
+            align-content: center;
+            gap: 64px 74px;
+            padding-bottom: 34px;
+        }
+        .arch-wires {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: visible;
+        }
+        .arch-badges {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 4;
+            overflow: visible;
+        }
+        .arch-node {
+            position: relative;
+            z-index: 2;
+            background: #101320;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 20px;
+            padding: 20px 22px;
+            min-height: 184px;
+            display: grid;
+            grid-template-columns: 1fr 104px;
+            gap: 14px;
+            align-items: center;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+        }
+        .arch-node.hub {
+            grid-template-columns: 1fr 116px;
+            min-height: 204px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(123, 97, 255, 0.52), transparent 58%),
+                linear-gradient(145deg, #1b2f8a 0%, #101942 68%, #0c122e 100%);
+            border: 1.5px solid rgba(140, 160, 255, 0.5);
+            box-shadow: 0 24px 64px rgba(79, 107, 255, 0.28);
+        }
+        .arch-node.cam { border-color: rgba(123, 97, 255, 0.42); }
+        .arch-node.hmi { border-color: rgba(20, 227, 144, 0.42); background: linear-gradient(155deg, rgba(16, 44, 36, 0.72), #0d131a); }
+        .arch-node.pwr { border-color: rgba(245, 166, 35, 0.42); background: linear-gradient(155deg, rgba(46, 30, 16, 0.72), #121118); }
+        .arch-node.drv { border-color: rgba(79, 107, 255, 0.42); }
+        .arch-node.esp { border-color: rgba(255, 77, 90, 0.44); background: linear-gradient(155deg, rgba(48, 18, 26, 0.72), #121018); }
+
+        .arch-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+        }
+        .arch-kicker {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--lavender);
+        }
+        .arch-node.hmi .arch-kicker { color: #7af2be; }
+        .arch-node.pwr .arch-kicker { color: #ffd07a; }
+        .arch-node.esp .arch-kicker { color: #ff9ca3; }
+
+        .arch-node h3 {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+        .arch-node.hub h3 { font-size: 27px; }
+        .arch-node p {
+            font-size: 14.5px;
+            line-height: 1.4;
+            color: rgba(236, 240, 255, 0.78);
+        }
+        .arch-viz {
+            width: 100%;
+            height: 112px;
+            border-radius: 14px;
+            background: rgba(6, 9, 18, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            place-items: center;
+            padding: 6px;
+        }
+        .arch-node.hub .arch-viz {
+            height: 124px;
+            background: rgba(8, 12, 30, 0.55);
+            border-color: rgba(180, 194, 255, 0.2);
+        }
+        .arch-legend {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            padding: 10px 24px;
+            border-radius: 999px;
+            background: rgba(16, 19, 32, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            align-self: center;
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+        .arch-legend span { display: inline-flex; align-items: center; gap: 8px; }
+        .arch-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+
+        .arch-pulse {
+            stroke-dasharray: 12 18;
+            animation: archFlow 1.6s linear infinite;
+        }
+        .arch-pulse.rev {
+            animation: archFlowRev 2.2s linear infinite;
+        }
+        @keyframes archFlow    { to { stroke-dashoffset: -30; } }
+        @keyframes archFlowRev { to { stroke-dashoffset: 30; } }
+
+        .arch-neo-rotor {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .slide.visible .arch-neo-rotor {
+            animation: mxSpin 2s linear infinite;
+        }
+        .slide.visible .arch-sig-dot {
+            animation: archSigMove 1.4s ease-in-out infinite;
+        }
+        @keyframes archSigMove {
+            0%   { transform: translateX(0); opacity: 0; }
+            30%  { opacity: 1; }
+            85%  { opacity: 1; }
+            100% { transform: translateX(18px); opacity: 0; }
+        }
+
         .te-three-cols {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -4736,95 +4897,188 @@
                         </h2>
                     </div>
 
-                    <div class="diagram-frame reveal-tilt d4">
-                        <svg viewBox="0 0 1640 600" width="1640" height="600" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#1b2654"/>
-                                    <stop offset="100%" stop-color="#0e1329"/>
-                                </linearGradient>
-                                <linearGradient id="gPwr" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#361f2d"/>
-                                    <stop offset="100%" stop-color="#170f19"/>
-                                </linearGradient>
-                                <linearGradient id="gSafe" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#13332a"/>
-                                    <stop offset="100%" stop-color="#0b1a17"/>
-                                </linearGradient>
-                            </defs>
+                                        <div class="arch-stage">
+                        <div class="arch-canvas">
+                            <!-- LIVE ANIMATED SIGNAL & POWER BUSES -->
+                            <svg class="arch-wires" viewBox="0 0 1728 620" preserveAspectRatio="none" fill="none">
+                                <!-- Camera -> Hub -->
+                                <path d="M480 155 L600 155" stroke="#7b61ff" stroke-width="3" opacity="0.32"/>
+                                <path d="M480 155 L600 155" stroke="#b4c2ff" stroke-width="3" class="arch-pulse"/>
+                                <!-- Hub -> Dashboard -->
+                                <path d="M1128 155 L1248 155" stroke="#14e390" stroke-width="3" opacity="0.32"/>
+                                <path d="M1128 155 L1248 155" stroke="#14e390" stroke-width="3" class="arch-pulse"/>
+                                <!-- Hub <-> Traction -->
+                                <path d="M864 265 L864 345" stroke="#4f6bff" stroke-width="3" opacity="0.35"/>
+                                <path d="M864 265 L864 345" stroke="#8ea4ff" stroke-width="3" class="arch-pulse"/>
+                                <!-- Hub <-> ESP32 -->
+                                <path d="M1128 215 L1176 215 L1176 445 L1248 445" stroke="#4f6bff" stroke-width="2.8" opacity="0.32"/>
+                                <path d="M1128 215 L1176 215 L1176 445 L1248 445" stroke="#8ea4ff" stroke-width="2.8" class="arch-pulse"/>
+                                <!-- Power -> Traction & Hub -->
+                                <path d="M480 445 L600 445" stroke="#f5a623" stroke-width="3" opacity="0.36"/>
+                                <path d="M480 445 L600 445" stroke="#f5a623" stroke-width="3" class="arch-pulse"/>
+                                <path d="M480 395 L548 395 L548 215 L600 215" stroke="#f5a623" stroke-width="2.5" opacity="0.32"/>
+                                <path d="M480 395 L548 395 L548 215 L600 215" stroke="#ffd07a" stroke-width="2.5" class="arch-pulse"/>
+                                <!-- Physical E-Stop Loop cleanly below bottom cards -->
+                                <path d="M1470 535 L1470 598 L258 598 L258 535" stroke="#ff4d5a" stroke-width="2.6" opacity="0.45"/>
+                                <path d="M1470 535 L1470 598 L258 598 L258 535" stroke="#ff4d5a" stroke-width="2.6" class="arch-pulse rev"/>
+                            </svg>
 
-                            <!-- CONNECTION LINES WITH ANIMATED PULSES -->
-                            <!-- RPi <-> SPARK MAX -->
-                            <path d="M820 215 L820 355" stroke="#4f6bff" stroke-width="3" opacity="0.35"/>
-                            <path d="M820 215 L820 355" stroke="#8ea4ff" stroke-width="3" class="bus-flow"/>
-                            <!-- RPi <-> Camera -->
-                            <path d="M475 135 L580 135" stroke="#7b61ff" stroke-width="3" opacity="0.35"/>
-                            <path d="M475 135 L580 135" stroke="#b4c2ff" stroke-width="3" class="bus-flow"/>
-                            <!-- RPi <-> Web HMI -->
-                            <path d="M1060 135 L1175 135" stroke="#14e390" stroke-width="3" opacity="0.35"/>
-                            <path d="M1060 135 L1175 135" stroke="#14e390" stroke-width="3" class="bus-flow"/>
-                            <!-- RPi <-> ESP32 -->
-                            <path d="M1060 185 L1120 185 L1120 435 L1175 435" stroke="#4f6bff" stroke-width="3" opacity="0.35"/>
-                            <path d="M1060 185 L1120 185 L1120 435 L1175 435" stroke="#8ea4ff" stroke-width="3" class="bus-flow"/>
-                            <!-- Power -> SPARK MAX & RPi -->
-                            <path d="M475 435 L580 435" stroke="#f5a623" stroke-width="3" opacity="0.4"/>
-                            <path d="M475 435 L580 435" stroke="#f5a623" stroke-width="3" class="bus-flow"/>
-                            <path d="M260 355 L260 280 L640 280 L640 215" stroke="#f5a623" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.65"/>
-                            <!-- E-Stop -> Power Cutoff -->
-                            <path d="M1395 520 L1395 568 L260 568 L260 520" stroke="#ff4d5a" stroke-width="3" stroke-dasharray="8 6"/>
+                            <!-- CONNECTION BADGES ON TOP -->
+                            <svg class="arch-badges" viewBox="0 0 1728 620" preserveAspectRatio="none" fill="none">
+                                <rect x="786" y="290" width="156" height="28" rx="8" fill="#0c1229" stroke="#4f6bff" stroke-width="1.4"/>
+                                <text x="864" y="308" text-anchor="middle" fill="#b4c2ff" font-family="JetBrains Mono" font-size="12" font-weight="600">USB-C @ 50 Hz</text>
 
-                            <!-- BLOCK 1: CAMERA (TOP LEFT) -->
-                            <rect x="45" y="55" width="430" height="160" rx="20" fill="url(#gBlue)" stroke="#7b61ff" stroke-width="1.6"/>
-                            <text x="72" y="95" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13" letter-spacing="2">PERCEPÇÃO ÓPTICA</text>
-                            <text x="72" y="132" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">Câmera Inferior V4L2 / CSI</text>
-                            <text x="72" y="164" fill="#98a3c4" font-family="Plus Jakarta Sans" font-size="15.5">320×240 @ 15 FPS · Segmentação ROI OpenCV</text>
-                            <text x="72" y="192" fill="#7b61ff" font-family="JetBrains Mono" font-size="13.5">/camera/image_raw → line_detector</text>
+                                <rect x="1108" y="290" width="136" height="28" rx="8" fill="#0c1229" stroke="#4f6bff" stroke-width="1.4"/>
+                                <text x="1176" y="308" text-anchor="middle" fill="#b4c2ff" font-family="JetBrains Mono" font-size="12" font-weight="600">UART CRC16</text>
 
-                            <!-- BLOCK 2: COMPUTADOR CENTRAL RASPBERRY PI + ROS 2 (TOP CENTER) -->
-                            <rect x="580" y="35" width="480" height="180" rx="22" fill="url(#gBlue)" stroke="#4f6bff" stroke-width="2.4"/>
-                            <text x="610" y="76" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13" letter-spacing="2">COMPUTADOR CENTRAL · ARM64</text>
-                            <text x="610" y="114" fill="#ffffff" font-family="Outfit" font-size="28" font-weight="700">Raspberry Pi + ROS 2 Humble</text>
-                            <text x="610" y="148" fill="#d0d8f5" font-family="Plus Jakarta Sans" font-size="15.5">line_follower (PID + Curva S) · twist_mux (255/100/30)</text>
-                            <text x="610" y="178" fill="#98a3c4" font-family="Plus Jakarta Sans" font-size="15.5">sparkmax_driver · serial_bridge · rpi_sensors (12 V)</text>
+                                <rect x="714" y="584" width="300" height="28" rx="8" fill="#210d14" stroke="#ff4d5a" stroke-width="1.4"/>
+                                <text x="864" y="602" text-anchor="middle" fill="#ff9ca3" font-family="JetBrains Mono" font-size="11.5" font-weight="600">MALHA FÍSICA E-STOP · CORTE</text>
+                            </svg>
 
-                            <!-- BLOCK 3: DASHBOARD WEB HMI & TELEOP (TOP RIGHT) -->
-                            <rect x="1175" y="55" width="420" height="160" rx="20" fill="url(#gSafe)" stroke="#14e390" stroke-width="1.6"/>
-                            <text x="1202" y="95" fill="#7af2be" font-family="JetBrains Mono" font-size="13" letter-spacing="2">OPERAÇÃO &amp; SUPERVISÃO</text>
-                            <text x="1202" y="132" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">Dashboard Web HMI (:8080)</text>
-                            <text x="1202" y="164" fill="#a8d8c5" font-family="Plus Jakarta Sans" font-size="15.5">Cockpit, MJPEG HUD, Osciloscópio &amp; AGVLog</text>
-                            <text x="1202" y="192" fill="#14e390" font-family="JetBrains Mono" font-size="13.5">Rede Dedicada Wi-Fi · REST + Gamepad API</text>
+                            <!-- 1. CÂMERA INFERIOR -->
+                            <article class="arch-node cam reveal-card d2">
+                                <div class="arch-text">
+                                    <span class="arch-kicker">Percepção óptica</span>
+                                    <h3>Câmera Inferior</h3>
+                                    <p>Lê a faixa guia no piso em 320×240 @ 15 FPS via OpenCV.</p>
+                                </div>
+                                <div class="arch-viz">
+                                    <svg viewBox="0 0 100 100" width="88" height="88" fill="none">
+                                        <rect x="26" y="10" width="48" height="28" rx="6" fill="#1b2242" stroke="#7b61ff" stroke-width="2"/>
+                                        <circle cx="50" cy="24" r="8" fill="#090d1c" stroke="#b4c2ff" stroke-width="2"/>
+                                        <circle cx="50" cy="24" r="3" fill="#4f6bff"/>
+                                        <path d="M40 38 L16 86 L84 86 L60 38 Z" fill="rgba(79,107,255,0.18)"/>
+                                        <rect x="22" y="74" width="56" height="14" rx="4" fill="rgba(17,24,48,0.8)" stroke="#4f6bff" stroke-width="1.5"/>
+                                        <line x1="50" y1="68" x2="50" y2="92" stroke="#eef2ff" stroke-width="4" stroke-linecap="round"/>
+                                        <circle cx="50" cy="81" r="3.5" fill="#14e390"/>
+                                    </svg>
+                                </div>
+                            </article>
 
-                            <!-- BLOCK 4: SISTEMA DE POTÊNCIA 12V (BOTTOM LEFT) -->
-                            <rect x="45" y="355" width="430" height="165" rx="20" fill="url(#gPwr)" stroke="#f5a623" stroke-width="1.8"/>
-                            <text x="72" y="395" fill="#ffd07a" font-family="JetBrains Mono" font-size="13" letter-spacing="2">ENERGIA &amp; PROTEÇÃO</text>
-                            <text x="72" y="432" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">Bateria 12 V / 18 Ah + PDB</text>
-                            <text x="72" y="464" fill="#d4b89c" font-family="Plus Jakarta Sans" font-size="15.5">Chave Geral · Fusíveis 30–40 A · Contator K1</text>
-                            <text x="72" y="494" fill="#f5a623" font-family="JetBrains Mono" font-size="13.5">Step-Down DC/DC 5,1 V / 5 A isolado</text>
+                            <!-- 2. RASPBERRY PI 4B + ROS 2 -->
+                            <article class="arch-node hub reveal-card d1">
+                                <div class="arch-text">
+                                    <span class="arch-kicker">Computador central</span>
+                                    <h3>Raspberry Pi 4B + ROS 2</h3>
+                                    <p>Processa visão, controle PID com Curva S e telemetria 20 Hz.</p>
+                                </div>
+                                <div class="arch-viz">
+                                    <svg viewBox="0 0 110 110" width="98" height="98" fill="none">
+                                        <rect x="14" y="20" width="76" height="68" rx="8" fill="#145338" stroke="#14e390" stroke-width="2"/>
+                                        <rect x="22" y="25" width="44" height="8" rx="2" fill="#0a0d16" stroke="#ffd07a" stroke-width="1"/>
+                                        <rect x="34" y="44" width="22" height="22" rx="3" fill="#c7d2fe" stroke="#11131b" stroke-width="1.5"/>
+                                        <rect x="40" y="50" width="10" height="10" rx="1.5" fill="#4f6bff"/>
+                                        <rect x="78" y="30" width="16" height="16" rx="2" fill="#98a3c4"/>
+                                        <rect x="78" y="50" width="16" height="14" rx="2" fill="#98a3c4"/>
+                                        <rect x="78" y="68" width="16" height="14" rx="2" fill="#98a3c4"/>
+                                        <circle cx="24" cy="78" r="3.5" fill="#14e390"/>
+                                    </svg>
+                                </div>
+                            </article>
 
-                            <!-- BLOCK 5: TRAÇÃO BRUSHLESS (BOTTOM CENTER) -->
-                            <rect x="580" y="355" width="480" height="165" rx="20" fill="url(#gBlue)" stroke="#4f6bff" stroke-width="1.8"/>
-                            <text x="610" y="395" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13" letter-spacing="2">TRAÇÃO DIFERENCIAL</text>
-                            <text x="610" y="432" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">2× REV SPARK MAX + NEO v1.1</text>
-                            <text x="610" y="464" fill="#98a3c4" font-family="Plus Jakarta Sans" font-size="15.5">PID interno @ 1 kHz · Encoders Hall · Rodas PU 6"</text>
-                            <text x="610" y="494" fill="#8ea4ff" font-family="JetBrains Mono" font-size="13.5">Dual USB-C (CAN ID 1 &amp; 2) · Telemetria 20 Hz</text>
+                            <!-- 3. DASHBOARD WEB -->
+                            <article class="arch-node hmi reveal-card d2">
+                                <div class="arch-text">
+                                    <span class="arch-kicker">Supervisão remota</span>
+                                    <h3>Dashboard Web</h3>
+                                    <p>Operação, fila de pedidos e diagnóstico via Wi-Fi 2.4 GHz.</p>
+                                </div>
+                                <div class="arch-viz">
+                                    <svg viewBox="0 0 100 100" width="88" height="88" fill="none">
+                                        <rect x="8" y="14" width="84" height="72" rx="8" fill="#09101a" stroke="#14e390" stroke-width="2"/>
+                                        <line x1="8" y1="28" x2="92" y2="28" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+                                        <circle cx="17" cy="21" r="2.5" fill="#ff4d5a"/>
+                                        <circle cx="25" cy="21" r="2.5" fill="#f5a623"/>
+                                        <circle cx="33" cy="21" r="2.5" fill="#14e390"/>
+                                        <rect x="16" y="36" width="38" height="40" rx="4" fill="#111b2d" stroke="#4f6bff" stroke-width="1.2"/>
+                                        <line x1="35" y1="40" x2="35" y2="72" stroke="#eef2ff" stroke-width="3"/>
+                                        <rect x="60" y="36" width="24" height="12" rx="3" fill="rgba(20,227,144,0.22)" stroke="#14e390" stroke-width="1"/>
+                                        <rect x="60" y="54" width="24" height="22" rx="3" fill="rgba(79,107,255,0.22)"/>
+                                    </svg>
+                                </div>
+                            </article>
 
-                            <!-- BLOCK 6: HUB DE SENSORES & SEGURANÇA ESP32 (BOTTOM RIGHT) -->
-                            <rect x="1175" y="355" width="420" height="165" rx="20" fill="url(#gBlue)" stroke="#ff4d5a" stroke-width="1.8"/>
-                            <text x="1202" y="395" fill="#ff9ca3" font-family="JetBrains Mono" font-size="13" letter-spacing="2">MICROCONTROLADOR &amp; SEGURANÇA</text>
-                            <text x="1202" y="432" fill="#ffffff" font-family="Outfit" font-size="26" font-weight="600">ESP32 Hub de Sensores</text>
-                            <text x="1202" y="464" fill="#98a3c4" font-family="Plus Jakarta Sans" font-size="15.5">2× Ultrassônicos HC-SR04 · IMU MPU6050 I2C</text>
-                            <text x="1202" y="494" fill="#ff8e97" font-family="JetBrains Mono" font-size="13.5">E-Stop Físico GPIO 33 · UART 115200 CRC16</text>
+                            <!-- 4. BATERIA 12 V / 18 AH -->
+                            <article class="arch-node pwr reveal-card d3">
+                                <div class="arch-text">
+                                    <span class="arch-kicker">Energia &amp; proteção</span>
+                                    <h3>Bateria 12 V / 18 Ah</h3>
+                                    <p>Barramento protegido com 4–6 h de autonomia e troca rápida.</p>
+                                </div>
+                                <div class="arch-viz">
+                                    <svg viewBox="0 0 100 100" width="88" height="88" fill="none">
+                                        <rect x="24" y="16" width="14" height="10" rx="2" fill="#98a3c4"/>
+                                        <rect x="62" y="16" width="14" height="10" rx="2" fill="#ff4d5a"/>
+                                        <rect x="14" y="26" width="72" height="58" rx="8" fill="#1a1720" stroke="#f5a623" stroke-width="2"/>
+                                        <rect x="22" y="42" width="56" height="32" rx="5" fill="#2b2316"/>
+                                        <rect x="24" y="44" width="44" height="28" rx="4" fill="#f5a623" opacity="0.85"/>
+                                        <path d="M52 46 L44 58 H51 L48 69 L58 55 H51 Z" fill="#11131b"/>
+                                    </svg>
+                                </div>
+                            </article>
 
-                            <!-- LINK LABELS -->
-                            <rect x="742" y="266" width="156" height="30" rx="8" fill="#0c1229" stroke="#4f6bff"/>
-                            <text x="820" y="286" text-anchor="middle" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13">USB-C @ 50 Hz</text>
+                            <!-- 5. SPARK MAX + MOTOR NEO (ANIMATED SIGNAL + SPINNING ROTOR) -->
+                            <article class="arch-node drv reveal-card d4">
+                                <div class="arch-text">
+                                    <span class="arch-kicker">Tração diferencial</span>
+                                    <h3>SPARK MAX + motor NEO</h3>
+                                    <p>Acionamento brushless de precisão com redução 3:1 e encoders Hall.</p>
+                                </div>
+                                <div class="arch-viz">
+                                    <svg viewBox="0 0 110 100" width="96" height="88" fill="none">
+                                        <!-- Incoming signal arrow -->
+                                        <line x1="2" y1="50" x2="18" y2="50" stroke="#4f6bff" stroke-width="2"/>
+                                        <circle class="arch-sig-dot" cx="4" cy="50" r="3" fill="#14e390"/>
+                                        <!-- SPARK MAX ESC -->
+                                        <rect x="18" y="26" width="32" height="48" rx="6" fill="#1b2238" stroke="#4f6bff" stroke-width="2"/>
+                                        <rect x="24" y="34" width="20" height="8" rx="2" fill="#4f6bff" opacity="0.65"/>
+                                        <circle cx="34" cy="60" r="3.5" fill="#14e390"/>
+                                        <!-- Power/PWM link to NEO -->
+                                        <line x1="50" y1="50" x2="62" y2="50" stroke="#ffd07a" stroke-width="2.5"/>
+                                        <!-- Spinning NEO Brushless Motor -->
+                                        <circle cx="82" cy="50" r="20" fill="#181c2c" stroke="#ff6a2b" stroke-width="2.5"/>
+                                        <g class="arch-neo-rotor">
+                                            <circle cx="82" cy="50" r="13" stroke="#98a3c4" stroke-width="2" stroke-dasharray="5 5"/>
+                                            <line x1="82" y1="37" x2="82" y2="63" stroke="#b4c2ff" stroke-width="2"/>
+                                            <line x1="69" y1="50" x2="95" y2="50" stroke="#b4c2ff" stroke-width="2"/>
+                                        </g>
+                                        <circle cx="82" cy="50" r="4" fill="#ffffff"/>
+                                    </svg>
+                                </div>
+                            </article>
 
-                            <rect x="1052" y="266" width="136" height="30" rx="8" fill="#0c1229" stroke="#4f6bff"/>
-                            <text x="1120" y="286" text-anchor="middle" fill="#b4c2ff" font-family="JetBrains Mono" font-size="13">UART CRC16</text>
+                            <!-- 6. ESP32 HUB DE SENSORES -->
+                            <article class="arch-node esp reveal-card d5">
+                                <div class="arch-text">
+                                    <span class="arch-kicker">Microcontrolador &amp; segurança</span>
+                                    <h3>ESP32 Hub de Sensores</h3>
+                                    <p>Leitura dos 2× HC-SR04 (≥ 25 cm) e E-Stop físico com corte de potência.</p>
+                                </div>
+                                <div class="arch-viz">
+                                    <svg viewBox="0 0 100 100" width="88" height="88" fill="none">
+                                        <rect x="26" y="14" width="48" height="72" rx="6" fill="#171b2e" stroke="#ff4d5a" stroke-width="2"/>
+                                        <rect x="34" y="22" width="32" height="24" rx="3" fill="#98a3c4"/>
+                                        <text x="50" y="37" text-anchor="middle" fill="#11131b" font-family="JetBrains Mono" font-size="8" font-weight="700">ESP32</text>
+                                        <line x1="20" y1="26" x2="26" y2="26" stroke="#ffd07a" stroke-width="2"/>
+                                        <line x1="20" y1="36" x2="26" y2="36" stroke="#ffd07a" stroke-width="2"/>
+                                        <line x1="20" y1="46" x2="26" y2="46" stroke="#ffd07a" stroke-width="2"/>
+                                        <line x1="20" y1="56" x2="26" y2="56" stroke="#ffd07a" stroke-width="2"/>
+                                        <line x1="74" y1="26" x2="80" y2="26" stroke="#ffd07a" stroke-width="2"/>
+                                        <line x1="74" y1="36" x2="80" y2="36" stroke="#ffd07a" stroke-width="2"/>
+                                        <line x1="74" y1="46" x2="80" y2="46" stroke="#ffd07a" stroke-width="2"/>
+                                        <line x1="74" y1="56" x2="80" y2="56" stroke="#ffd07a" stroke-width="2"/>
+                                        <circle cx="50" cy="68" r="9" fill="#ff4d5a" stroke="#ffffff" stroke-width="1.5"/>
+                                    </svg>
+                                </div>
+                            </article>
+                        </div>
 
-                            <rect x="645" y="551" width="350" height="32" rx="8" fill="#210d14" stroke="#ff4d5a"/>
-                            <text x="820" y="572" text-anchor="middle" fill="#ff9ca3" font-family="JetBrains Mono" font-size="13">MALHA FÍSICA E-STOP · CORTE DE POTÊNCIA</text>
-                        </svg>
+                        <div class="arch-legend reveal d6">
+                            <span><i style="background:#4f6bff;"></i>Controle &amp; Visão</span>
+                            <span><i style="background:#14e390;"></i>Supervisão Web</span>
+                            <span><i style="background:#f5a623;"></i>Alimentação 12 V / 5 V</span>
+                            <span><i style="background:#ff4d5a;"></i>Corte Físico E-Stop</span>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -6061,8 +6315,8 @@
         class InlineEditor {
             constructor() {
                 this.isActive = false;
-                this.storageKey = 'eletron-agv-deck-edits-v5';
-                try { localStorage.removeItem('eletron-agv-deck-edits-v1'); localStorage.removeItem('eletron-agv-deck-edits-v2'); localStorage.removeItem('eletron-agv-deck-edits-v3'); localStorage.removeItem('eletron-agv-deck-edits-v4'); } catch (_) {}
+                this.storageKey = 'eletron-agv-deck-edits-v6';
+                try { localStorage.removeItem('eletron-agv-deck-edits-v1'); localStorage.removeItem('eletron-agv-deck-edits-v2'); localStorage.removeItem('eletron-agv-deck-edits-v3'); localStorage.removeItem('eletron-agv-deck-edits-v4'); localStorage.removeItem('eletron-agv-deck-edits-v5'); } catch (_) {}
                 this.editableSelector = 'h1, h2, h3, h4, p, li, .te-spec-val, .te-kv strong, .dji-slogan, .hero-team-names';
                 this.toggleBtn = document.getElementById('editToggle');
                 this.toast = document.getElementById('saveToast');
