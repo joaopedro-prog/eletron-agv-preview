@@ -2533,6 +2533,7 @@
             z-index: 2;
         }
         .b3-card.lav .b3-sub { color: #4e5669; }
+        .b3-card.lav .b3-title { color: #11131b; }
 
         /* Animated waves inside Velocity card */
         .b3-wave-bg {
@@ -4613,11 +4614,11 @@
                             <span class="b3-sub">Câmera 320×240 @ 15 FPS dedicada ao piso.</span>
                         </article>
 
-                        <!-- 4. TRACTION 3:1 (Cols 11-12, Row 1) -->
+                        <!-- 4. CLOSED-LOOP CONTROL (Cols 11-12, Row 1) -->
                         <article class="b3-card reveal-card d4" style="grid-column: 11 / 13; grid-row: 1 / 2;">
-                            <span class="b3-kicker">Tração</span>
-                            <div class="b3-title">Diferencial<br>3:1</div>
-                            <span class="b3-sub">2× REV NEO v1.1 com resposta imediata.</span>
+                            <span class="b3-kicker">Controle</span>
+                            <div class="b3-title">ROS 2<br>Malha PID</div>
+                            <span class="b3-sub">Correção contínua de trajetória em tempo real.</span>
                         </article>
 
                         <!-- 5. TELEMETRY 20 HZ LIVE SCREEN (Cols 4-6, Row 2) -->
@@ -4679,14 +4680,25 @@
                             </div>
                         </article>
 
-                        <!-- 9. OPERATION MODES (Cols 5-7, Row 3) -->
-                        <article class="b3-card reveal-card d5" style="grid-column: 5 / 8; grid-row: 3 / 4;">
-                            <span class="b3-kicker">Modos de operação</span>
-                            <div class="b3-title">Autônomo, Manual e Standby</div>
-                            <span class="b3-sub">Comandos via Dashboard, Gamepad USB ou API REST.</span>
+                        <!-- 9. OPERATION MODES — LAVENDER CONTRAST + GAMEPAD ICON (Cols 5-7, Row 3) -->
+                        <article class="b3-card lav reveal-card d5" style="grid-column: 5 / 8; grid-row: 3 / 4;">
+                            <div class="b3-top">
+                                <span class="b3-kicker">Modos de operação</span>
+                                <span class="b3-pill" style="display:inline-flex;align-items:center;gap:6px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="6" width="20" height="12" rx="6"/>
+                                        <path d="M6 12h4M8 10v4"/>
+                                        <circle cx="15.5" cy="11" r="1" fill="#4f6bff"/>
+                                        <circle cx="17.5" cy="13" r="1" fill="#4f6bff"/>
+                                    </svg>
+                                    Controle
+                                </span>
+                            </div>
+                            <div class="b3-title">Autônomo &amp; Manual</div>
+                            <span class="b3-sub">Alternância imediata entre rota guiada e Gamepad USB.</span>
                         </article>
 
-                        <!-- 10. CONNECTIVITY (Cols 8-9, Row 3) -->
+                        <!-- 10. CONNECTIVITY WI-FI 2.4 GHZ (Cols 8-9, Row 3) -->
                         <article class="b3-card reveal-card d6" style="grid-column: 8 / 10; grid-row: 3 / 4;">
                             <div class="b3-top">
                                 <span class="b3-kicker">Conectividade</span>
@@ -4697,7 +4709,7 @@
                                     <span style="height:22px;"></span>
                                 </div>
                             </div>
-                            <div class="b3-title" style="font-size:21px;">Wi-Fi · REST</div>
+                            <div class="b3-title" style="font-size:21px;">Wi-Fi 2.4 GHz</div>
                             <span class="b3-sub">Rede industrial local.</span>
                         </article>
                     </div>
