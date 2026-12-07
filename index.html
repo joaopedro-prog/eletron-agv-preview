@@ -2550,23 +2550,61 @@
         @keyframes b3WaveSlide    { from { transform: translateX(0); }      to { transform: translateX(-300px); } }
         @keyframes b3WaveSlideRev { from { transform: translateX(-300px); } to { transform: translateX(0); } }
 
-        /* Dashboard screenshot in Telemetry card */
-        .b3-dash-wrap {
-            position: relative;
+        /* Live embedded 20 Hz telemetry monitor screen */
+        .b3-tel-screen {
             flex: 1;
             min-height: 0;
             margin-top: 8px;
-            border-radius: 12px;
-            overflow: hidden;
+            border-radius: 14px;
+            background: #060913;
             border: 1px solid rgba(140, 160, 255, 0.22);
-            background: #060914;
+            box-shadow: inset 0 0 24px rgba(79, 107, 255, 0.08);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
         }
-        .b3-dash-wrap img {
+        .b3-tel-wave {
+            height: 46px;
+            border-radius: 8px;
+            background: rgba(16, 22, 44, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+        .b3-tel-wave canvas {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: top center;
             display: block;
+        }
+        .b3-tel-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            flex: 1;
+        }
+        .b3-tel-cell {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .b3-tel-cell small {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(246, 248, 255, 0.55);
+        }
+        .b3-tel-cell strong {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
         }
 
         /* Angled HC-SR04 + animated ultrasonic emission waves */
@@ -4582,14 +4620,22 @@
                             <span class="b3-sub">2× REV NEO v1.1 com resposta imediata.</span>
                         </article>
 
-                        <!-- 5. TELEMETRY 20 HZ + DASHBOARD PRINT (Cols 4-6, Row 2) -->
+                        <!-- 5. TELEMETRY 20 HZ LIVE SCREEN (Cols 4-6, Row 2) -->
                         <article class="b3-card reveal-card d3" style="grid-column: 4 / 7; grid-row: 2 / 3;">
                             <div class="b3-top">
-                                <span class="b3-kicker">Telemetria ao vivo</span>
-                                <div class="b3-val" style="font-size:34px;">20<small style="font-size:15px;color:#b4c2ff;">Hz</small></div>
+                                <span class="b3-kicker" style="display:flex;align-items:center;gap:7px;"><span style="width:7px;height:7px;border-radius:50%;background:#14e390;box-shadow:0 0 8px #14e390;"></span>Telemetria ao vivo</span>
+                                <div class="b3-val" style="font-size:32px;">20<small style="font-size:15px;color:#b4c2ff;">Hz</small></div>
                             </div>
-                            <div class="b3-dash-wrap">
-                                <img src="assets/dashboard_hmi_real.png" alt="Print do dashboard de telemetria ao vivo">
+                            <div class="b3-tel-screen">
+                                <div class="b3-tel-wave">
+                                    <canvas id="telMiniCanvas" width="380" height="46"></canvas>
+                                </div>
+                                <div class="b3-tel-grid">
+                                    <div class="b3-tel-cell"><small>Bateria</small><strong id="telVolt" style="color:#14e390;">12,6 V</strong></div>
+                                    <div class="b3-tel-cell"><small>Corrente</small><strong id="telAmp" style="color:#b4c2ff;">4,2 A</strong></div>
+                                    <div class="b3-tel-cell"><small>Torque</small><strong id="telTorq">3,8 Nm</strong></div>
+                                    <div class="b3-tel-cell"><small>Temp.</small><strong id="telTemp">38 °C</strong></div>
+                                </div>
                             </div>
                         </article>
 
@@ -5576,6 +5622,9 @@
                 if (typeof window.__onFlowSlideChange === 'function') {
                     window.__onFlowSlideChange(idx === 6);
                 }
+                if (typeof window.__onTelSlideChange === 'function') {
+                    window.__onTelSlideChange(idx === 9);
+                }
             };
         }
 
@@ -6073,6 +6122,77 @@
         const editor = new InlineEditor();
         initLineFollowingSimulation();
         initMissionFlowSimulation();
+
+        /* ===========================================
+           SLIDE 10: LIVE TELEMETRY MINI-MONITOR (20 HZ)
+           =========================================== */
+        (function initTelemetryMiniMonitor() {
+            const canvas = document.getElementById('telMiniCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const vEl = document.getElementById('telVolt');
+            const aEl = document.getElementById('telAmp');
+            const tEl = document.getElementById('telTorq');
+            const cEl = document.getElementById('telTemp');
+            const W = canvas.width, H = canvas.height;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let active = false, rafId = null, phase = 0, lastTick = 0;
+
+            function draw(now) {
+                if (!reduced) phase += 0.045;
+                ctx.clearRect(0, 0, W, H);
+
+                // Subtle center line
+                ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.stroke();
+
+                // Current curve (cobalt)
+                ctx.beginPath();
+                for (let x = 0; x <= W; x += 4) {
+                    const y = H * 0.56 + Math.sin(x * 0.032 - phase) * 11 + Math.cos(x * 0.015 - phase * 0.6) * 4;
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = '#4f6bff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Torque/Power curve (emerald)
+                ctx.beginPath();
+                for (let x = 0; x <= W; x += 4) {
+                    const y = H * 0.44 + Math.cos(x * 0.028 - phase * 1.15) * 9;
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = '#14e390';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Update numeric readouts smoothly ~4x/sec
+                if (now - lastTick > 260) {
+                    lastTick = now;
+                    const v = 12.6 + Math.sin(phase * 0.35) * 0.1;
+                    const a = 4.2 + Math.sin(phase * 0.9) * 0.45;
+                    const tq = 3.8 + Math.cos(phase * 0.75) * 0.35;
+                    const tp = 38 + Math.sin(phase * 0.25) * 0.8;
+                    if (vEl) vEl.textContent = v.toFixed(1).replace('.', ',') + ' V';
+                    if (aEl) aEl.textContent = a.toFixed(1).replace('.', ',') + ' A';
+                    if (tEl) tEl.textContent = tq.toFixed(1).replace('.', ',') + ' Nm';
+                    if (cEl) cEl.textContent = Math.round(tp) + ' °C';
+                }
+
+                if (active && !reduced) {
+                    rafId = requestAnimationFrame(draw);
+                } else {
+                    rafId = null;
+                }
+            }
+
+            requestAnimationFrame(draw);
+            window.__onTelSlideChange = (on) => {
+                active = on;
+                if (on && !reduced && rafId === null) rafId = requestAnimationFrame(draw);
+            };
+        })();
 
         // Inline Edit Hover Hotzone (400ms grace period)
         const hotzone = document.querySelector('.edit-hotzone');
