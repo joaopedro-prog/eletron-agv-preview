@@ -3777,7 +3777,7 @@
            GALERIA + RCA, DOCUMENTAÇÃO & SIMULADOR NR-12
            =========================================== */
         .vid-grid {
-            display: grid; grid-template-columns: 520px 1fr; gap: 42px;
+            display: grid; grid-template-columns: 1.48fr 0.52fr; gap: 28px;
             align-items: stretch; flex: 1; margin-top: 22px; min-height: 0;
         }
         .vid-cinema-frame {
@@ -3810,7 +3810,7 @@
             background: rgba(20, 227, 144, 0.16); color: var(--emerald);
             border: 1px solid rgba(20, 227, 144, 0.38);
         }
-        .vid-info-col { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; height: 735px; }
+        .vid-info-col { display: flex; flex-direction: column; justify-content: center; gap: 20px; height: 735px; }
         .vid-card {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 20px; padding: 20px 24px;
@@ -3966,6 +3966,100 @@
             margin-top: 16px; color: #e2e8f0; font-family: var(--font-mono); font-size: 16px;
         }
 
+
+        /* Native Slide 12: Dev & Deploy Flow */
+        .devflow-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 46px 0.96fr 46px 1.08fr;
+            align-items: center;
+            margin-top: 16px;
+            flex: 1;
+            min-height: 0;
+        }
+        .devflow-zone {
+            border-radius: 22px;
+            padding: 18px 20px;
+            display: flex; flex-direction: column; gap: 11px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(12,16,28,0.86);
+        }
+        .devflow-zone.dev { background: linear-gradient(160deg, rgba(28,44,108,0.34) 0%, #0b0f1b 72%); border-color: rgba(79,107,255,0.35); }
+        .devflow-zone.prod { background: linear-gradient(160deg, rgba(16,88,62,0.28) 0%, #0a1115 72%); border-color: rgba(20,227,144,0.34); }
+        .devflow-zhead { display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.1); }
+        .devflow-zkicker { font-family:var(--font-mono); font-size:11.5px; font-weight:700; letter-spacing:0.12em; }
+        .devflow-zbadge { font-family:var(--font-mono); font-size:11px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); }
+        .devflow-logos { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+        .devflow-ltile { display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:12px; background:rgba(7,9,16,0.78); border:1px solid rgba(255,255,255,0.1); }
+        .devflow-ltile strong { display:block; font-size:13.5px; font-weight:700; }
+        .devflow-ltile small { display:block; font-size:11.5px; color:var(--text-secondary); }
+        .devflow-card { background:rgba(7,9,16,0.78); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:12px 15px; }
+        .devflow-crow { display:flex; align-items:center; gap:12px; }
+        .devflow-ibox { width:40px; height:40px; border-radius:11px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); }
+        .devflow-card h4 { font-size:16px; font-weight:700; margin-bottom:2px; }
+        .devflow-card p { font-size:13.5px; color:var(--text-secondary); line-height:1.35; }
+        .devflow-docker { background:rgba(7,9,16,0.82); border:1px solid rgba(36,150,237,0.38); border-radius:16px; padding:13px 15px; display:flex; flex-direction:column; gap:10px; }
+        .devflow-dhead { display:flex; align-items:center; justify-content:space-between; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08); }
+        .devflow-simpair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .devflow-simtile { padding:11px 12px; border-radius:12px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.1); }
+        .devflow-simtile p { font-size:13px; color:var(--text-secondary); line-height:1.32; }
+        .devflow-dual { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .devflow-imgbox { padding:12px 13px; border-radius:13px; background:rgba(7,9,16,0.82); border:1px solid rgba(255,255,255,0.1); }
+        .devflow-imgbox h5 { font-size:15px; font-weight:700; margin-bottom:3px; }
+        .devflow-imgbox p { font-size:13px; color:var(--text-secondary); line-height:1.32; }
+        .devflow-hw { background:rgba(7,9,16,0.82); border:1px solid rgba(20,227,144,0.28); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:11px; }
+        .devflow-hwtop { display:grid; grid-template-columns:165px 1fr; gap:14px; align-items:center; }
+        .devflow-hwtop img { width:165px; height:102px; object-fit:cover; border-radius:11px; border:1px solid rgba(255,255,255,0.14); }
+        .devflow-hwgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .devflow-hwitem { padding:9px 11px; border-radius:10px; background:rgba(20,227,144,0.08); border:1px solid rgba(20,227,144,0.24); font-size:13px; font-weight:600; color:#c7fae5; display:flex; justify-content:space-between; align-items:center; }
+        .devflow-hwitem span { font-family:var(--font-mono); font-size:10.5px; opacity:0.75; }
+        .devflow-arrow { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+        .devflow-arrow span { font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:0.08em; writing-mode:vertical-rl; transform:rotate(180deg); }
+        .devflow-pipe { display:flex; align-items:center; justify-content:space-between; padding:11px 20px; border-radius:14px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.1); font-family:var(--font-mono); font-size:12px; font-weight:600; margin-top:10px; }
+        .devflow-pipe > span { display:inline-flex; align-items:center; gap:7px; }
+        .devflow-psep { color:rgba(246,248,255,0.3); }
+
+        /* Evolution Timeline (Slide 14) */
+        .evo-timeline { margin-top: 38px; position: relative; }
+        .evo-track { height: 4px; background: rgba(255,255,255,0.1); border-radius: 999px; position: relative; margin-bottom: 28px; overflow: hidden; }
+        .evo-track-fill { width: 52%; height: 100%; background: linear-gradient(90deg, var(--emerald), var(--cobalt)); border-radius: 999px; }
+        .evo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; }
+        .evo-node { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .evo-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+        .evo-dot.done { background: var(--emerald); box-shadow: 0 0 18px var(--emerald); }
+        .evo-dot.plan { background: var(--cobalt); box-shadow: 0 0 18px var(--cobalt); }
+        .evo-tag { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; padding: 6px 14px; border-radius: 999px; }
+        .evo-tag.done { background: rgba(20,227,144,0.14); color: var(--emerald); border: 1px solid rgba(20,227,144,0.35); }
+        .evo-tag.plan { background: rgba(79,107,255,0.16); color: #b4c2ff; border: 1px solid rgba(140,160,255,0.35); }
+        .evo-body { background: rgba(12,16,28,0.72); border: 1px solid rgba(255,255,255,0.11); border-radius: 22px; padding: 30px 32px; }
+        .evo-body h3 { font-size: 28px; font-weight: 700; margin-bottom: 18px; }
+        .evo-body ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .evo-body li { font-size: 17.5px; line-height: 1.48; color: var(--text-secondary); padding-left: 20px; position: relative; }
+        .evo-body li::before { content: "›"; position: absolute; left: 0; font-weight: 700; font-size: 20px; line-height: 1.1; color: var(--emerald); }
+        .evo-stage.plan .evo-body li::before { color: #8fa6ff; }
+        .evo-body li strong { color: #ffffff; }
+
+        /* HMI Screen Tabs */
+        .hmi-tab.active { border-color: var(--emerald) !important; background: rgba(20,227,144,0.08) !important; }
+
+        /* Auto Photo Carousel (Slide 16) */
+        .auto-carousel { flex: 1; margin-top: 18px; min-height: 0; display: flex; }
+        .auto-car-stage {
+            position: relative; width: 100%; height: 730px; border-radius: 24px; overflow: hidden;
+            background: #050812; border: 1px solid var(--card-border-strong);
+            box-shadow: 0 28px 80px rgba(0,0,0,0.7);
+        }
+        .auto-car-stage img { width: 100%; height: 100%; object-fit: contain; display: block; transition: opacity 0.45s ease; }
+        .auto-car-overlay {
+            position: absolute; left: 24px; right: 24px; bottom: 24px;
+            padding: 14px 20px; border-radius: 14px;
+            background: rgba(5,7,14,0.84); backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.14);
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 16.5px; font-weight: 500; color: #f6f8ff;
+        }
+        .auto-car-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,0.1); }
+        #autoCarProgress { height: 100%; width: 0%; background: var(--emerald); transition: width 3.4s linear; }
+
     </style>
 </head>
 <body>
@@ -4033,7 +4127,7 @@
 
                 <div class="slide-pad" style="justify-content:center;">
                     <header class="top-bar reveal d1" style="position:absolute;top:54px;left:96px;right:96px;justify-content:flex-end;">
-                        <span class="brand-mini">02 / 21</span>
+                        <span class="brand-mini">02 / 18</span>
                     </header>
 
                     <div style="margin-top:24px;">
@@ -4127,7 +4221,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>02 · IMPACTO NA OPERAÇÃO</span>
-                        <span class="brand-mini">03 / 21</span>
+                        <span class="brand-mini">03 / 18</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -4245,76 +4339,6 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 05: NAVEGAÇÃO EM AÇÃO (REFERÊNCIA VÍDEO AAXION)
-                 Live 60fps HTML5 Canvas + Glassmorphic Live Status Widget
-                 =================================================== -->
-            <section class="slide" aria-label="05 Navegação Guiada em Tempo Real">
-                <div class="ambient-arc" style="top: -380px; left: 25%;"></div>
-
-                <div class="slide-pad">
-                    <header class="top-bar reveal d1">
-                        <span class="section-pill"><span class="pill-dot"></span>03 · FUNCIONAMENTO NA PRÁTICA</span>
-                        <span class="brand-mini">05 / 21</span>
-                    </header>
-
-                    <div class="aaxion-shell">
-                        <div class="aaxion-left">
-                            <div>
-                                <h2 class="aaxion-title">
-                                    <span class="blur-word d1">Movimentação</span><br>
-                                    <span class="blur-word d2">guiada por</span>
-                                    <span class="blur-word d3 serif-it">visão.</span>
-                                </h2>
-                                <p class="aaxion-copy reveal d3">
-                                    Leitura óptica em tempo real com ajuste suave de curva e velocidade estável.
-                                </p>
-                                <div class="aaxion-steps">
-                                    <div class="aaxion-step reveal-card d4"><b>01</b> Câmera inferior lê a faixa guia na zona frontal (ROI).</div>
-                                    <div class="aaxion-step reveal-card d5"><b>02</b> Controle PID corrige o alinhamento em curvas.</div>
-                                    <div class="aaxion-step reveal-card d6"><b>03</b> Sensores frontais pausam a rota diante de obstáculos.</div>
-                                </div>
-                            </div>
-
-                            <div class="fleet-mini-card reveal-card d7">
-                                <img src="assets/fusion_top_cutaway.png" alt="Vista superior completa Eletron AGV" style="object-fit:contain;padding:4px;">
-                                <div>
-                                    <h4>Eletron AGV · Série S1</h4>
-                                    <p>● MODO AUTÔNOMO · CURVA S ATIVA</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="aaxion-media-box reveal-tilt d3">
-                            <canvas id="lineSimCanvas" width="980" height="720"></canvas>
-                            <div class="live-tag-top">
-                                <span class="live-pulse"></span>
-                                <span>SIMULAÇÃO DE SEGUIMENTO DE LINHA · 60 FPS</span>
-                            </div>
-
-                            <div class="live-status-widget">
-                                <div class="lsw-head">
-                                    <span>Live Status</span>
-                                    <span style="color:var(--emerald);">● NOMINAL</span>
-                                </div>
-                                <div class="lsw-row">
-                                    <span class="lsw-val" id="simSpeedVal">0.35</span>
-                                    <span class="lsw-lbl">m/s · Velocidade</span>
-                                </div>
-                                <div class="lsw-row accent-row">
-                                    <span class="lsw-val" id="simErrVal">±3 mm</span>
-                                    <span class="lsw-lbl">Erro Lateral PID</span>
-                                </div>
-                                <div class="lsw-row">
-                                    <span class="lsw-val" id="simCycleVal">99.2%</span>
-                                    <span class="lsw-lbl">Aderência de Rota</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
                  SLIDE 06: APLICAÇÕES INDUSTRIAIS (BENTO LIMPO + MICRO-ANIMAÇÕES)
                  =================================================== -->
             <section class="slide" aria-label="06 Aplicações Industriais">
@@ -4324,7 +4348,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>04 · APLICAÇÕES</span>
-                        <span class="brand-mini">06 / 21</span>
+                        <span class="brand-mini">05 / 18</span>
                     </header>
 
                     <div class="apps-header-row">
@@ -4503,7 +4527,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>04 · CENÁRIO OPERACIONAL</span>
-                        <span class="brand-mini">07 / 21</span>
+                        <span class="brand-mini">06 / 18</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -4593,7 +4617,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — CHASSI</span>
-                        <span class="brand-mini">08 / 21</span>
+                        <span class="brand-mini">07 / 18</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -4734,7 +4758,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · CAPACIDADE &amp; ENERGIA</span>
-                        <span class="brand-mini">09 / 21</span>
+                        <span class="brand-mini">08 / 18</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -4894,7 +4918,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — OPERAÇÃO</span>
-                        <span class="brand-mini">10 / 21</span>
+                        <span class="brand-mini">09 / 18</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -5048,7 +5072,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · ARQUITETURA E ENGENHARIA</span>
-                        <span class="brand-mini">11 / 21</span>
+                        <span class="brand-mini">10 / 18</span>
                     </header>
 
                     <div>
@@ -5243,19 +5267,170 @@
                     </div>
                 </div>
             </section>
-
             <!-- ===================================================
-                 SLIDE 12: ENGENHARIA & FLUXO DE DESENVOLVIMENTO
+                 SLIDE 12: ENGENHARIA & FLUXO DE DESENVOLVIMENTO (NATIVO)
                  =================================================== -->
-            <section class="slide" aria-label="12 Engenharia e Fluxo de Desenvolvimento" style="background: #080d16;">
-                <div class="slide-pad" style="padding-bottom: 24px;">
+            <section class="slide" aria-label="12 Engenharia e Fluxo de Desenvolvimento">
+                <div class="ambient-arc" style="top: -360px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad" style="justify-content: flex-start;">
                     <header class="top-bar reveal d1">
-                        <span class="section-pill" style="background:rgba(79,107,255,0.14);border-color:rgba(140,160,255,0.32);color:#cdd8ff;"><span class="pill-dot" style="background:#4f6bff;box-shadow:0 0 12px #4f6bff;"></span>06 · ENGENHARIA &amp; DESENVOLVIMENTO</span>
-                        <span class="brand-mini">12 / 21</span>
+                        <span class="section-pill"><span class="pill-dot"></span>06 · ENGENHARIA &amp; DESENVOLVIMENTO</span>
+                        <span class="brand-mini">11 / 18</span>
                     </header>
 
-                    <div class="reveal d2" style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin-top: 8px;">
-                        <img src="assets/dev_architecture_clean.jpg" alt="Arquitetura técnica de desenvolvimento, simulação Docker (Gazebo/RViz 2), GitHub, deploy SSH offline e hardware do Eletron AGV" style="width: 100%; height: 100%; object-fit: contain; border-radius: 18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top: 12px;">
+                        <h2 class="slide-h2">
+                            <span class="blur-word d1">Do ambiente virtual</span>
+                            <span class="blur-word d2 serif-it">ao robô real.</span>
+                        </h2>
+                        <p class="lead-p reveal d3" style="max-width:520px; text-align:right; font-size:18px; margin:0;">
+                            Código único no GitHub, validado em simulação Docker e implantado offline na Raspberry via SSH.
+                        </p>
+                    </div>
+
+                    <div class="devflow-grid reveal-card d2">
+                        <!-- ZONA 1: DEV & SIMULAÇÃO -->
+                        <div class="devflow-zone dev">
+                            <div class="devflow-zhead">
+                                <span class="devflow-zkicker" style="color:#8fa6ff;">01 · ESTAÇÃO LOCAL (DEV &amp; SIM)</span>
+                                <span class="devflow-zbadge">Windows 10 + WSL2</span>
+                            </div>
+
+                            <div class="devflow-logos">
+                                <div class="devflow-ltile"><svg width="20" height="20" viewBox="0 0 24 24" fill="#00ADEF"><path d="M2 4.5l9-1.3v8.3H2V4.5zm10-1.4L22 1.6v9.9H12V3.1zM2 12.5h9v8.3l-9-1.3v-7zm10 0h10v9.9l-10-1.5v-8.4z"/></svg><div><strong>Windows 10</strong><small>Host local</small></div></div>
+                                <div class="devflow-ltile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17.5 2L7.8 10.9 3.6 7.7 2 8.7v6.6l1.6 1 4.2-3.2L17.5 22l4.5-2.1V4.1L17.5 2zm0 4.9v10.2l-5.7-5.1 5.7-5.1z" fill="#23A9F2"/></svg><div><strong>VS Code</strong><small>Editor</small></div></div>
+                                <div class="devflow-ltile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#E95420" stroke-width="2.2"/><circle cx="12" cy="4.2" r="2" fill="#E95420"/><circle cx="5.2" cy="16" r="2" fill="#E95420"/><circle cx="18.8" cy="16" r="2" fill="#E95420"/></svg><div><strong>WSL2 Ubuntu</strong><small>24.04 LTS</small></div></div>
+                            </div>
+
+                            <div class="devflow-card">
+                                <div class="devflow-crow">
+                                    <div class="devflow-ibox"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f6f8ff"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></div>
+                                    <div>
+                                        <h4>Repositório Local + Dockerfile</h4>
+                                        <p>Código clonado do GitHub com <strong>Dockerfile</strong> dedicado para simular a Raspberry.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="devflow-docker">
+                                <div class="devflow-dhead">
+                                    <div style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;"><svg width="24" height="19" viewBox="0 0 28 22" fill="#2496ED"><path d="M12.5 2h2.8v2.6h-2.8V2zm-3.4 0h2.8v2.6H9.1V2zm6.8 3.2h2.8v2.6h-2.8V5.2zm-3.4 0h2.8v2.6h-2.8V5.2zm-3.4 0h2.8v2.6H9.1V5.2zm-3.4 0h2.8v2.6H5.7V5.2zm10.2 3.2h2.8V11h-2.8V8.4zm-3.4 0h2.8V11h-2.8V8.4zm-3.4 0h2.8V11H9.1V8.4zm-3.4 0h2.8V11H5.7V8.4zm-3.4 0h2.8V11H2.3V8.4zm23.3 1.4c-.6-.4-2-.5-3-.3-.2-1-.9-1.9-1.9-2.5l-.4-.2-.2.4c-.4.9-.5 2.3.1 3.4-.5.3-1.4.6-2.7.6H1.2l-.1.6c-.2 2 .3 4 1.5 5.6 1.3 1.7 3.3 2.7 6 2.7 5.7 0 10-2.6 12-7.4.8 0 2.5 0 3.4-1.7.1-.1.3-.5.4-.8l-.4-.4z"/></svg><span>Container Docker · Simulação</span></div>
+                                    <div style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:#9fb2ff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="#9fb2ff"><circle cx="6" cy="6" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg><span>ROS 2</span></div>
+                                </div>
+                                <div class="devflow-simpair">
+                                    <div class="devflow-simtile">
+                                        <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;margin-bottom:4px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5811E" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><polyline points="3 7 12 12 21 7"/><line x1="12" y1="12" x2="12" y2="22"/></svg><span>Gazebo</span></div>
+                                        <p>Simulação física 3D do AGV, piso e sensores.</p>
+                                    </div>
+                                    <div class="devflow-simtile">
+                                        <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;margin-bottom:4px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14e390" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span>RViz 2</span></div>
+                                        <p>Monitoramento de tópicos, câmera e rota.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="devflow-arrow">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6f89ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                            <span style="color:#8fa6ff;">GIT PUSH</span>
+                        </div>
+
+                        <!-- ZONA 2: GITHUB + 2 IMAGENS + SSH -->
+                        <div class="devflow-zone mid">
+                            <div class="devflow-zhead">
+                                <span class="devflow-zkicker">02 · GITHUB &amp; DEPLOY</span>
+                                <span class="devflow-zbadge">2 Imagens Docker</span>
+                            </div>
+
+                            <div class="devflow-card">
+                                <div class="devflow-crow">
+                                    <div class="devflow-ibox"><svg width="22" height="22" viewBox="0 0 24 24" fill="#f6f8ff"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></div>
+                                    <div>
+                                        <h4>GitHub · Fonte Única</h4>
+                                        <p>Todo o versionamento de código, URDF, launch files e Dockerfiles.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="devflow-dual">
+                                <div class="devflow-imgbox" style="border-color:rgba(79,107,255,0.38);">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><svg width="24" height="19" viewBox="0 0 28 22" fill="#2496ED"><path d="M12.5 2h2.8v2.6h-2.8V2zm-3.4 0h2.8v2.6H9.1V2zm6.8 3.2h2.8v2.6h-2.8V5.2zm-3.4 0h2.8v2.6h-2.8V5.2zm-3.4 0h2.8v2.6H9.1V5.2zm-3.4 0h2.8v2.6H5.7V5.2zm10.2 3.2h2.8V11h-2.8V8.4zm-3.4 0h2.8V11h-2.8V8.4zm-3.4 0h2.8V11H9.1V8.4zm-3.4 0h2.8V11H5.7V8.4zm-3.4 0h2.8V11H2.3V8.4zm23.3 1.4c-.6-.4-2-.5-3-.3-.2-1-.9-1.9-1.9-2.5l-.4-.2-.2.4c-.4.9-.5 2.3.1 3.4-.5.3-1.4.6-2.7.6H1.2l-.1.6c-.2 2 .3 4 1.5 5.6 1.3 1.7 3.3 2.7 6 2.7 5.7 0 10-2.6 12-7.4.8 0 2.5 0 3.4-1.7.1-.1.3-.5.4-.8l-.4-.4z"/></svg><span style="font-family:var(--font-mono);font-size:11px;color:#8fa6ff;">IMAGEM 01</span></div>
+                                    <h5>Dev / Simulação</h5>
+                                    <p>Completa com Gazebo, RViz 2 e ferramentas.</p>
+                                </div>
+                                <div class="devflow-imgbox" style="border-color:rgba(20,227,144,0.38);">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><svg width="24" height="19" viewBox="0 0 28 22" fill="#2496ED"><path d="M12.5 2h2.8v2.6h-2.8V2zm-3.4 0h2.8v2.6H9.1V2zm6.8 3.2h2.8v2.6h-2.8V5.2zm-3.4 0h2.8v2.6h-2.8V5.2zm-3.4 0h2.8v2.6H9.1V5.2zm-3.4 0h2.8v2.6H5.7V5.2zm10.2 3.2h2.8V11h-2.8V8.4zm-3.4 0h2.8V11h-2.8V8.4zm-3.4 0h2.8V11H9.1V8.4zm-3.4 0h2.8V11H5.7V8.4zm-3.4 0h2.8V11H2.3V8.4zm23.3 1.4c-.6-.4-2-.5-3-.3-.2-1-.9-1.9-1.9-2.5l-.4-.2-.2.4c-.4.9-.5 2.3.1 3.4-.5.3-1.4.6-2.7.6H1.2l-.1.6c-.2 2 .3 4 1.5 5.6 1.3 1.7 3.3 2.7 6 2.7 5.7 0 10-2.6 12-7.4.8 0 2.5 0 3.4-1.7.1-.1.3-.5.4-.8l-.4-.4z"/></svg><span style="font-family:var(--font-mono);font-size:11px;color:#7af2be;">IMAGEM 02</span></div>
+                                    <h5>Produção (RPi)</h5>
+                                    <p>Enxuta: só código de execução, sem simulação.</p>
+                                </div>
+                            </div>
+
+                            <div class="devflow-card" style="border-color:rgba(255,92,108,0.4);background:rgba(255,92,108,0.06);">
+                                <div class="devflow-crow">
+                                    <div class="devflow-ibox" style="border-color:rgba(255,92,108,0.35);background:rgba(255,92,108,0.12);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff8a96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.2" fill="#ff8a96"/></svg></div>
+                                    <div>
+                                        <h4>Deploy Direto via SSH <span style="font-family:var(--font-mono);font-size:11px;color:#ff9aa4;margin-left:6px;">RPI OFFLINE</span></h4>
+                                        <p>A Raspberry <strong>não tem internet</strong> e <strong>não faz git pull</strong>. O PC envia o código via SSH.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="devflow-arrow">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14e390" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                            <span style="color:#7af2be;">DEPLOY SSH</span>
+                        </div>
+
+                        <!-- ZONA 3: AMBIENTE REAL -->
+                        <div class="devflow-zone prod">
+                            <div class="devflow-zhead">
+                                <span class="devflow-zkicker" style="color:#7af2be;">03 · AMBIENTE REAL (NO ROBÔ)</span>
+                                <span class="devflow-zbadge" style="color:#9cf5cf;">Offline · Embarcado</span>
+                            </div>
+
+                            <div class="devflow-card" style="border-color:rgba(20,227,144,0.32);">
+                                <div class="devflow-crow">
+                                    <div class="devflow-ibox" style="background:rgba(197,26,74,0.14);border-color:rgba(197,26,74,0.35);"><svg width="20" height="24" viewBox="0 0 24 28" fill="none"><path d="M12 6c-2-3-5.5-3.5-7-2s-.5 4 2.5 5c1-.5 3-.5 4.5-3zm0 0c2-3 5.5-3.5 7-2s.5 4-2.5 5c-1-.5-3-.5-4.5-3z" fill="#6CC04A"/><circle cx="12" cy="14" r="7.5" fill="#C51A4A"/><circle cx="9.2" cy="11.8" r="1.7" fill="#fff" fill-opacity="0.28"/><circle cx="14.8" cy="11.8" r="1.7" fill="#fff" fill-opacity="0.28"/><circle cx="12" cy="15.2" r="1.8" fill="#fff" fill-opacity="0.28"/><circle cx="8.8" cy="17.2" r="1.5" fill="#fff" fill-opacity="0.28"/><circle cx="15.2" cy="17.2" r="1.5" fill="#fff" fill-opacity="0.28"/></svg></div>
+                                    <div>
+                                        <h4>Raspberry Pi 4B</h4>
+                                        <p>Executa o <strong>Container de Produção</strong> (ROS 2 leve, sem Gazebo/RViz 2) atualizado via SSH.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="devflow-hw">
+                                <div class="devflow-hwtop">
+                                    <img src="assets/dji_hero_bg.jpg" alt="Eletron AGV">
+                                    <div>
+                                        <span style="font-family:var(--font-mono);font-size:11px;color:#7af2be;letter-spacing:0.12em;">ELETRÔNICA CONECTADA</span>
+                                        <h4 style="font-size:18px;margin:3px 0;">Hardware Real do AGV</h4>
+                                        <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.35;">Toda a eletrônica ligada diretamente à Raspberry Pi 4B.</p>
+                                    </div>
+                                </div>
+                                <div class="devflow-hwgrid">
+                                    <div class="devflow-hwitem">ESP32 Hub <span>UART</span></div>
+                                    <div class="devflow-hwitem">2× SPARK MAX + NEO <span>USB-C</span></div>
+                                    <div class="devflow-hwitem">Câmera Inferior <span>CSI</span></div>
+                                    <div class="devflow-hwitem">Bateria 12V 18Ah <span>E-Stop</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="devflow-pipe reveal d4">
+                        <span style="color:#9fb2ff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17.5 2L7.8 10.9 3.6 7.7 2 8.7v6.6l1.6 1 4.2-3.2L17.5 22l4.5-2.1V4.1L17.5 2zm0 4.9v10.2l-5.7-5.1 5.7-5.1z" fill="#23A9F2"/></svg> VS Code + Win 10</span>
+                        <span class="devflow-psep">→</span>
+                        <span style="color:#ffb38a;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#E95420" stroke-width="2.2"/><circle cx="12" cy="4.2" r="2" fill="#E95420"/><circle cx="5.2" cy="16" r="2" fill="#E95420"/><circle cx="18.8" cy="16" r="2" fill="#E95420"/></svg> WSL2 Ubuntu 24.04</span>
+                        <span class="devflow-psep">→</span>
+                        <span style="color:#7ac4ff;"><svg width="24" height="19" viewBox="0 0 28 22" fill="#2496ED"><path d="M12.5 2h2.8v2.6h-2.8V2zm-3.4 0h2.8v2.6H9.1V2zm6.8 3.2h2.8v2.6h-2.8V5.2zm-3.4 0h2.8v2.6h-2.8V5.2zm-3.4 0h2.8v2.6H9.1V5.2zm-3.4 0h2.8v2.6H5.7V5.2zm10.2 3.2h2.8V11h-2.8V8.4zm-3.4 0h2.8V11h-2.8V8.4zm-3.4 0h2.8V11H9.1V8.4zm-3.4 0h2.8V11H5.7V8.4zm-3.4 0h2.8V11H2.3V8.4zm23.3 1.4c-.6-.4-2-.5-3-.3-.2-1-.9-1.9-1.9-2.5l-.4-.2-.2.4c-.4.9-.5 2.3.1 3.4-.5.3-1.4.6-2.7.6H1.2l-.1.6c-.2 2 .3 4 1.5 5.6 1.3 1.7 3.3 2.7 6 2.7 5.7 0 10-2.6 12-7.4.8 0 2.5 0 3.4-1.7.1-.1.3-.5.4-.8l-.4-.4z"/></svg> Docker Dev (Gazebo + RViz 2)</span>
+                        <span class="devflow-psep">→</span>
+                        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="#f6f8ff"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub</span>
+                        <span class="devflow-psep">→</span>
+                        <span style="color:#ff9aa4;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff8a96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.2" fill="#ff8a96"/></svg> Deploy SSH (Offline)</span>
+                        <span class="devflow-psep">→</span>
+                        <span style="color:#7af2be;"><svg width="20" height="24" viewBox="0 0 24 28" fill="none"><path d="M12 6c-2-3-5.5-3.5-7-2s-.5 4 2.5 5c1-.5 3-.5 4.5-3zm0 0c2-3 5.5-3.5 7-2s.5 4-2.5 5c-1-.5-3-.5-4.5-3z" fill="#6CC04A"/><circle cx="12" cy="14" r="7.5" fill="#C51A4A"/><circle cx="9.2" cy="11.8" r="1.7" fill="#fff" fill-opacity="0.28"/><circle cx="14.8" cy="11.8" r="1.7" fill="#fff" fill-opacity="0.28"/><circle cx="12" cy="15.2" r="1.8" fill="#fff" fill-opacity="0.28"/><circle cx="8.8" cy="17.2" r="1.5" fill="#fff" fill-opacity="0.28"/><circle cx="15.2" cy="17.2" r="1.5" fill="#fff" fill-opacity="0.28"/></svg> RPi 4B Produção + AGV</span>
                     </div>
                 </div>
             </section>
@@ -5271,14 +5446,15 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · INTERFACE &amp; SUPERVISÃO</span>
-                        <span class="brand-mini">13 / 21</span>
+                        <span class="brand-mini">12 / 18</span>
                     </header>
 
                     <div class="monitor-layout">
                         <div class="monitor-stage reveal-tilt d2">
                             <div class="monitor-bezel">
                                 <div class="monitor-screen">
-                                    <img src="assets/dashboard_hmi_real.png" alt="Print real do Dashboard Web HMI do Eletron AGV">
+                                    <img id="hmiScreenImg" src="assets/dashboard_hmi_real.png" alt="Print real do Dashboard Web HMI do Eletron AGV">
+                                    <div id="hmiScreenBadge" style="position:absolute;left:14px;bottom:14px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(5,8,16,0.82);border:1px solid rgba(140,160,255,0.3);font-family:var(--font-mono);font-size:11px;color:#cdd8ff;">01 · OPERAÇÃO &amp; VISÃO HUD</div>
                                     <div class="monitor-glare"></div>
                                 </div>
                             </div>
@@ -5292,90 +5468,18 @@
                                     Controle total em <span class="serif-it">qualquer tela.</span>
                                 </h2>
                             </div>
-                            <div class="hmi-item reveal-card d3">
-                                <h4>Comando &amp; Segurança</h4>
-                                <p>START, STOP, Rearme e E-STOP (Espaço) sempre visíveis.</p>
+                            <div class="hmi-item hmi-tab active reveal-card d3" onclick="pickHmiScreen('assets/dashboard_hmi_real.png','01 · OPERAÇÃO &amp; VISÃO HUD',this)" style="cursor:pointer;">
+                                <h4>01 · Comando &amp; Visão HUD</h4>
+                                <p>START, STOP, Rearme, E-STOP (Espaço), câmera ROI e troca de Curva S.</p>
                             </div>
-                            <div class="hmi-item reveal-card d4">
-                                <h4>Visão HUD &amp; Perfis ao Vivo</h4>
-                                <p>Câmera com zona ROI e troca instantânea de Curva S.</p>
+                            <div class="hmi-item hmi-tab reveal-card d4" onclick="pickHmiScreen('assets/dashboard_hmi_real.png','02 · TELEMETRIA &amp; GRÁFICOS (PRONTO PARA PRINT)',this)" style="cursor:pointer;">
+                                <h4>02 · Telemetria &amp; Gráficos</h4>
+                                <p>Acompanhamento ao vivo dos 2 motores, corrente, tensão e osciloscópio.</p>
                             </div>
-                            <div class="hmi-item reveal-card d5">
-                                <h4>Telemetria &amp; Osciloscópio</h4>
-                                <p>Diagnóstico dos 2 motores, IMU e gráficos em tempo real.</p>
+                            <div class="hmi-item hmi-tab reveal-card d5" onclick="pickHmiScreen('assets/dashboard_hmi_real.png','03 · MAPA DE MISSÕES (PRONTO PARA PRINT)',this)" style="cursor:pointer;">
+                                <h4>03 · Mapa de Missões</h4>
+                                <p>Visualização de rotas, estações de parada e fila de missões em planta.</p>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===================================================
-                 SLIDE 13: DIFERENCIAIS COMPETITIVOS (VALOR AO COMPRADOR)
-                 =================================================== -->
-            <section class="slide" aria-label="13 Diferenciais Competitivos">
-                <div class="ambient-arc" style="top: -360px;"></div>
-                <div class="bg-grid-subtle"></div>
-
-                <div class="slide-pad">
-                    <header class="top-bar reveal d1">
-                        <span class="section-pill"><span class="pill-dot"></span>07 · DIFERENCIAIS COMPETITIVOS</span>
-                        <span class="brand-mini">14 / 21</span>
-                    </header>
-
-                    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
-                        <h2 class="slide-h2">
-                            <span class="blur-word d1">Por que escolher o</span>
-                            <span class="blur-word d2 serif-it">Eletron AGV?</span>
-                        </h2>
-
-                        <div class="diff-grid" style="margin-top:42px;">
-                            <article class="bento-card diff-card reveal-card d3">
-                                <div>
-                                    <div class="diff-kicker">01 · FLEXIBILIDADE</div>
-                                    <h3>Adapta-se à sua Planta</h3>
-                                    <ul>
-                                        <li>Ajuste rápido de rotas sem quebrar piso ou parar a linha.</li>
-                                        <li>Chassi aberto para diferentes berços e perfis de carga.</li>
-                                    </ul>
-                                </div>
-                                <div class="diff-value">✓ IMPLANTAÇÃO SEM OBRA CIVIL</div>
-                            </article>
-
-                            <article class="bento-card diff-card reveal-card d4">
-                                <div>
-                                    <div class="diff-kicker">02 · TECNOLOGIA</div>
-                                    <h3>Plataforma Aberta</h3>
-                                    <ul>
-                                        <li>Padrão global ROS 2 — sem dependência proprietária.</li>
-                                        <li>API REST pronta para ERP, WMS, MES e IoT.</li>
-                                    </ul>
-                                </div>
-                                <div class="diff-value">✓ ZERO LOCK-IN DE FORNECEDOR</div>
-                            </article>
-
-                            <article class="bento-card diff-card reveal-card d5">
-                                <div>
-                                    <div class="diff-kicker">03 · OPERAÇÃO</div>
-                                    <h3>Curva Mínima</h3>
-                                    <ul>
-                                        <li>Supervisão via navegador — zero software por posto.</li>
-                                        <li>Troca simples entre modo autônomo e manual.</li>
-                                    </ul>
-                                </div>
-                                <div class="diff-value">✓ OPERAÇÃO EM MINUTOS</div>
-                            </article>
-
-                            <article class="bento-card diff-card reveal-card d6">
-                                <div>
-                                    <div class="diff-kicker">04 · MANUTENÇÃO</div>
-                                    <h3>Feito para Evoluir</h3>
-                                    <ul>
-                                        <li>Diagnóstico remoto de motores e sensores em tempo real.</li>
-                                        <li>Atualizações de software sem trocar o equipamento.</li>
-                                    </ul>
-                                </div>
-                                <div class="diff-value">✓ MENOR TEMPO DE PARADA</div>
-                            </article>
                         </div>
                     </div>
                 </div>
@@ -5408,7 +5512,7 @@
                 <div class="slide-pad" style="justify-content: flex-start;">
                     <header class="top-bar reveal d1">
                         <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08 · SEGURANÇA &amp; CONFIABILIDADE</span>
-                        <span class="brand-mini">15 / 21</span>
+                        <span class="brand-mini">13 / 18</span>
                     </header>
 
                     <div class="safety-hud-header">
@@ -5453,70 +5557,56 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 15: SEGURANÇA — TRANSPARÊNCIA DE MATURIDADE
-                 Explicit separation: Implemented vs Planned vs Certification
+                 SLIDE 14: MATURIDADE — TIMELINE DE EVOLUÇÃO (IMPLEMENTADO -> PLANEJADO)
                  =================================================== -->
-            <section class="slide" aria-label="15 Maturidade e Requisitos Industriais">
+            <section class="slide" aria-label="15 Maturidade e Evolução do Projeto">
                 <div class="ambient-arc" style="bottom: -440px;"></div>
                 <div class="bg-grid-subtle"></div>
 
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>08 · TRANSPARÊNCIA TÉCNICA</span>
-                        <span class="brand-mini">16 / 21</span>
+                        <span class="brand-mini">14 / 18</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
                         <h2 class="slide-h2">
-                            <span class="blur-word d1">Status real e caminho para</span>
-                            <span class="blur-word d2 serif-it">operação industrial.</span>
+                            <span class="blur-word d1">Linha de evolução</span>
+                            <span class="blur-word d2 serif-it">técnica.</span>
                         </h2>
 
-                        <div class="maturity-grid">
-                            <article class="bento-card mat-col col-done reveal-card d2">
-                                <div>
-                                    <span class="mat-badge done">● JÁ IMPLEMENTADO</span>
-                                    <h3>Pronto no Equipamento</h3>
-                                    <div class="mat-meter"><span style="width:100%;background:var(--emerald);"></span></div>
-                                    <ul class="mat-list">
-                                        <li>E-Stop físico (GPIO 33) + parada remota 255.</li>
-                                        <li>2× Ultrassônicos frontais com parada configurável.</li>
-                                        <li>Telemetria de bateria, corrente e temperatura.</li>
-                                        <li>Watchdog 200 ms, CRC16 e parada sem linha.</li>
-                                    </ul>
-                                </div>
-                                <div class="mat-foot">VALIDADO EM PROTÓTIPO</div>
-                            </article>
+                        <div class="evo-timeline reveal-card d2">
+                            <div class="evo-track">
+                                <div class="evo-track-fill"></div>
+                            </div>
 
-                            <article class="bento-card mat-col col-plan reveal-card d3">
-                                <div>
-                                    <span class="mat-badge plan">◎ PLANEJADO / EXPANSÃO</span>
-                                    <h3>Roadmap de Evolução</h3>
-                                    <div class="mat-meter"><span style="width:60%;background:var(--cobalt);"></span></div>
-                                    <ul class="mat-list">
-                                        <li>Scanner LiDAR 360° para zonas dinâmicas.</li>
-                                        <li>Estação de recarga automática por contato.</li>
-                                        <li>Torre LED e alerta sonoro por zona.</li>
-                                        <li>Gestão de frota multi-AGV e cruzamentos.</li>
-                                    </ul>
+                            <div class="evo-cols">
+                                <div class="evo-stage done">
+                                    <div class="evo-node"><span class="evo-dot done"></span><span class="evo-tag done">FASE ATUAL · JÁ IMPLEMENTADO</span></div>
+                                    <div class="evo-body">
+                                        <h3>Validado no Equipamento</h3>
+                                        <ul>
+                                            <li><strong>Segurança NR-12:</strong> E-Stop físico (GPIO 33) + parada remota (prioridade 255) e rearme em 5 passos.</li>
+                                            <li><strong>Detecção &amp; Controle:</strong> 2× ultrassônicos frontais, visão OpenCV na faixa guia e malha PID em ROS 2.</li>
+                                            <li><strong>Supervisão &amp; Telemetria:</strong> Dashboard Web HMI local com gráficos de bateria, corrente e temperatura.</li>
+                                            <li><strong>Confiabilidade:</strong> Watchdog 200 ms, protocolo UART CRC16 e parada automática sem sinal.</li>
+                                        </ul>
+                                    </div>
                                 </div>
-                                <div class="mat-foot">ARQUITETURA PREPARADA</div>
-                            </article>
 
-                            <article class="bento-card mat-col col-cert reveal-card d4">
-                                <div>
-                                    <span class="mat-badge cert">▲ VALIDAÇÃO &amp; CERTIFICAÇÃO</span>
-                                    <h3>Requisitos de Planta</h3>
-                                    <div class="mat-meter"><span style="width:35%;background:var(--amber);"></span></div>
-                                    <ul class="mat-list">
-                                        <li>Ensaios formais sob <strong>NR-12</strong> e <strong>ISO 3691-4</strong>.</li>
-                                        <li>Avaliação de risco de layout e corredores.</li>
-                                        <li>Validação térmica e frenagem em carga plena.</li>
-                                        <li>Homologação elétrica e EMC fabril.</li>
-                                    </ul>
+                                <div class="evo-stage plan">
+                                    <div class="evo-node"><span class="evo-dot plan"></span><span class="evo-tag plan">PRÓXIMOS PASSOS · PLANEJADO</span></div>
+                                    <div class="evo-body">
+                                        <h3>Expansão Industrial</h3>
+                                        <ul>
+                                            <li><strong>Navegação Avançada:</strong> Scanner LiDAR 360° para zonas dinâmicas e desvio autônomo de obstáculos.</li>
+                                            <li><strong>Autonomia Contínua:</strong> Estação de recarga automática por contato para operação em múltiplos turnos.</li>
+                                            <li><strong>Sinalização Fabril:</strong> Torre LED indicativa e alerta sonoro por zona de operação.</li>
+                                            <li><strong>Escala de Frota:</strong> Gestão coordenada multi-AGV, cruzamentos e homologação formal NR-12 / ISO 3691-4.</li>
+                                        </ul>
+                                    </div>
                                 </div>
-                                <div class="mat-foot">PRÉ-PRODUÇÃO EM ESCALA</div>
-                            </article>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -5527,7 +5617,7 @@
                  =================================================== -->
             
             <!-- ===================================================
-                 SLIDE 16: VALIDAÇÃO REAL EM LABORATÓRIO (VÍDEO MP4)
+                 SLIDE 15: VALIDAÇÃO REAL EM LABORATÓRIO (FOCO NO VÍDEO)
                  =================================================== -->
             <section class="slide" aria-label="16 Validação Real em Laboratório SENAI (Vídeo)">
                 <div class="ambient-arc" style="top: -380px;"></div>
@@ -5536,11 +5626,11 @@
                 <div class="slide-pad" style="justify-content: flex-start;">
                     <header class="top-bar reveal d1">
                         <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08 · EVIDÊNCIA REAL NO LABORATÓRIO SENAI</span>
-                        <span class="brand-mini">17 / 21</span>
+                        <span class="brand-mini">15 / 18</span>
                     </header>
 
-                    <h2 class="slide-h2" style="margin-top: 14px;">
-                        <span class="blur-word d1">Ensaios reais de locomoção</span>
+                    <h2 class="slide-h2" style="margin-top: 10px;">
+                        <span class="blur-word d1">Validação real</span>
                         <span class="blur-word d2 serif-it" style="color:var(--lavender);">no piso do laboratório.</span>
                     </h2>
 
@@ -5548,7 +5638,7 @@
                         <div class="vid-cinema-frame reveal-tilt d2">
                             <video id="agvLabVideo" src="assets/agv_lab_real.mp4" poster="assets/frame_01_topo.jpg" controls autoplay muted loop playsinline preload="auto"></video>
                             <div class="vid-overlay-bar">
-                                <span class="vid-pill-live">● VÍDEO REAL · 03/12/2026</span>
+                                <span class="vid-pill-live">● VÍDEO REAL · SENAI</span>
                                 <div style="display:flex; gap:6px;">
                                     <button class="vid-btn" id="vidPlayBtn" onclick="toggleLabVideo()">⏸ Pausar</button>
                                     <button class="vid-btn" id="vidMuteBtn" onclick="toggleLabMute()">🔇 Som</button>
@@ -5559,36 +5649,19 @@
 
                         <div class="vid-info-col">
                             <div class="vid-card reveal-card d3" style="border-left:4px solid var(--emerald);">
-                                <h3>✓ Comportamento Dinâmico Validado em Piso Real</h3>
+                                <h3>✓ Comportamento Validado</h3>
                                 <ul class="vid-list">
-                                    <li><strong>Locomoção Diferencial Estável:</strong> avanço e marcha à ré controlados sobre a chapa base metálica <code>500 × 500 mm</code>.</li>
-                                    <li><strong>Giro sobre o Próprio Eixo (Raio Zero):</strong> manobrabilidade validada para corredores estreitos de logística interna.</li>
-                                    <li><strong>Superação de Desníveis:</strong> travessia limpa de emendas e transição entre carpete e piso frio sem travamento dos rodízios.</li>
-                                    <li><strong>Segregação Elétrica 12V / 5V:</strong> operação contínua da bateria 12V 18Ah, roteador <code>Eletron-AGV</code> e eletrônica embarcada.</li>
+                                    <li>Locomoção diferencial estável e giro raio zero.</li>
+                                    <li>Travessia limpa de desníveis e emendas de piso.</li>
+                                    <li>Operação contínua 12V / 5V com roteador local.</li>
                                 </ul>
                             </div>
 
-                            <div class="vid-card reveal-card d4" style="border-left:4px solid var(--amber);">
-                                <h3>▲ Estado Físico Consolidado &amp; Transparência de PoC</h3>
-                                <ul class="vid-list warn">
-                                    <li><strong>Chassi Semiaberto (Open-Frame):</strong> chapa base e <strong>2 chapas laterais em alumínio montadas</strong>; fechamento frontal, traseiro e tampa superior mantidos abertos nesta PoC (100% detalhados no CAD / Apêndice A) para ventilação, acesso técnico e inspeção na banca.</li>
-                                    <li><strong>Limites Assumidos:</strong> sem mecanismo de elevação, sem meta de 50 kg nesta estrutura/PLA e supervisão em rede local (<code>:8080</code>) sem MQTT em nuvem.</li>
-                                </ul>
-                            </div>
-
-                            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;" class="reveal-card d5">
-                                <div class="vid-card" style="padding:16px 18px; text-align:center;">
-                                    <div style="font-family:var(--font-mono); font-size:25px; font-weight:700; color:var(--emerald);">Base + Laterais</div>
-                                    <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Alumínio montado na oficina</div>
-                                </div>
-                                <div class="vid-card" style="padding:16px 18px; text-align:center;">
-                                    <div style="font-family:var(--font-mono); font-size:25px; font-weight:700; color:var(--lavender);">272 un.</div>
-                                    <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Fixadores ISO/DIN na BOM</div>
-                                </div>
-                                <div class="vid-card" style="padding:16px 18px; text-align:center;">
-                                    <div style="font-family:var(--font-mono); font-size:25px; font-weight:700; color:var(--cobalt);">~20 s</div>
-                                    <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Deploy offline FAST_SYMLINK</div>
-                                </div>
+                            <div class="vid-card reveal-card d4" style="border-left:4px solid var(--cobalt);">
+                                <h3>▲ Chassi PoC (Open-Frame)</h3>
+                                <p style="font-size:15.5px; color:var(--text-secondary); line-height:1.45;">
+                                    Base e laterais em alumínio montadas; tampa superior mantida aberta na PoC para acesso e inspeção técnica.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -5596,67 +5669,31 @@
             </section>
 
             <!-- ===================================================
-                 SLIDE 17: FOTOS REAIS DA MONTAGEM v2.0 & ANÁLISE DE FALHA (RCA)
+                 SLIDE 16: MONTAGEM REAL v2.0 — CARROSSEL AUTOMÁTICO DE FOTOS
                  =================================================== -->
-            <section class="slide" aria-label="17 Montagem Real v2.0 e Análise de Causa Raiz da Transmissão">
+            <section class="slide" aria-label="17 Montagem Real v2.0 Carrossel Automático">
                 <div class="ambient-arc" style="bottom: -420px;"></div>
                 <div class="bg-grid-subtle"></div>
 
                 <div class="slide-pad" style="justify-content: flex-start;">
                     <header class="top-bar reveal d1">
-                        <span class="section-pill" style="background:rgba(245,166,35,0.14);border-color:rgba(245,166,35,0.38);color:#fcd34d;"><span class="pill-dot" style="background:var(--amber);box-shadow:0 0 12px var(--amber);"></span>08B · MONTAGEM REAL v2.0 &amp; GESTÃO DA MANUTENÇÃO (RCA)</span>
-                        <span class="brand-mini">18 / 21</span>
+                        <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08B · MONTAGEM REAL DO PROTÓTIPO</span>
+                        <span class="brand-mini">16 / 18</span>
                     </header>
 
-                    <h2 class="slide-h2" style="margin-top: 12px;">
-                        <span class="blur-word d1">Montagem real no SENAI &amp;</span>
-                        <span class="blur-word d2 serif-it" style="color:var(--lavender);">engenharia de resposta a falha.</span>
+                    <h2 class="slide-h2" style="margin-top: 10px;">
+                        <span class="blur-word d1">Construção física</span>
+                        <span class="blur-word d2 serif-it" style="color:var(--lavender);">no laboratório SENAI.</span>
                     </h2>
 
-                    <div class="rca-grid">
-                        <div class="gallery-box reveal-tilt d2">
-                            <div class="gallery-main" onclick="openAgvLightbox(document.getElementById('realGalImg').src, document.getElementById('realGalCap').textContent)">
-                                <img id="realGalImg" src="assets/real_03_topo_eletronica_v2.jpg" alt="Vista superior real ELETRON AGV v2.0" />
-                                <div class="gallery-main-cap">
-                                    <span id="realGalCap">Vista Superior v2.0 — 2× REV NEO, 2× SPARK MAX, XF-01, RPi CM4, ESP32 e Roteador TP-Link</span>
-                                    <span style="color:var(--emerald); font-weight:700;">🔍 ZOOM</span>
-                                </div>
+                    <div class="auto-carousel reveal-tilt d2">
+                        <div class="auto-car-stage">
+                            <img id="autoCarImg" src="assets/real_03_topo_eletronica_v2.jpg" alt="Montagem real Eletron AGV">
+                            <div class="auto-car-overlay">
+                                <span id="autoCarCap">Vista Superior v2.0 — 2× REV NEO, 2× SPARK MAX, XF-01, RPi e ESP32</span>
+                                <span id="autoCarCount" style="font-family:var(--font-mono);color:var(--emerald);">01 / 06</span>
                             </div>
-                            <div class="gallery-thumbs">
-                                <button class="g-thumb active" onclick="pickRealPhoto('assets/real_03_topo_eletronica_v2.jpg','Vista Superior v2.0 — 2× REV NEO, 2× SPARK MAX, XF-01, RPi CM4, ESP32 e Roteador TP-Link',this)"><img src="assets/real_03_topo_eletronica_v2.jpg" alt="Topo" /></button>
-                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_02_frontal_ultrassonicos.jpg','Vista Frontal — 2× HC-SR04 montados, janela inferior da câmera CSI e chapas laterais',this)"><img src="assets/real_02_frontal_ultrassonicos.jpg" alt="Frontal" /></button>
-                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_04_isometrica_frente.jpg','Vista Isométrica Frontal — Chicote estruturado, Wago, SPARK MAX e Raspberry Pi CM4',this)"><img src="assets/real_04_isometrica_frente.jpg" alt="Isométrica" /></button>
-                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_05_lateral_chapa_roda.jpg','Vista Lateral — Chapa de alumínio dobrada na oficina SENAI e conjunto de roda motriz',this)"><img src="assets/real_05_lateral_chapa_roda.jpg" alt="Lateral" /></button>
-                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_06_traseira_potencia.jpg','Vista Traseira — Trava da bateria 12V, caixa de fusíveis XF-01 e conector Anderson',this)"><img src="assets/real_06_traseira_potencia.jpg" alt="Traseira" /></button>
-                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_01_oficina_chapas.jpg','Oficina SENAI Taubaté — Marcação e corte das chapas laterais em alumínio conforme CAD',this)"><img src="assets/real_01_oficina_chapas.jpg" alt="Oficina" /></button>
-                            </div>
-                        </div>
-
-                        <div class="rca-col">
-                            <div class="vid-card reveal-card d3" style="border-left:4px solid var(--crimson);">
-                                <span class="rca-step-badge" style="background:rgba(255,77,90,0.16); color:#ff8a96;">01 · MODO DE FALHA (VÉSPERA · 10/12)</span>
-                                <h3>Espanamento do Sextavado na Engrenagem PLA</h3>
-                                <ul class="vid-list danger">
-                                    <li>Sob o torque elevado dos motores Brushless <strong>REV NEO v1.1</strong>, o alojamento sextavado da engrenagem impressa em PLA espanou durante os testes finais da redução.</li>
-                                    <li><strong>Causa Raiz:</strong> anisotropia do polímero + engrenagem original com rebaixo parcial apenas para cabeça de parafuso (ajuste manual em lima não garante tolerância de acoplamento).</li>
-                                </ul>
-                            </div>
-
-                            <div class="vid-card reveal-card d4" style="border-left:4px solid var(--emerald);">
-                                <span class="rca-step-badge" style="background:rgba(20,227,144,0.16); color:var(--emerald);">02 · AÇÃO CORRETIVA DE ENGENHARIA (11/12)</span>
-                                <h3>Redesenho com Eixo Sextavado Metálico + Rolamento</h3>
-                                <ul class="vid-list">
-                                    <li><strong>Acoplamento Robusto:</strong> substituição por <strong>eixo sextavado metálico</strong> cortado na medida exata, apoiado em <strong>rolamento fixado no para-lama</strong> (roda e rolamento validados com encaixe perfeito).</li>
-                                    <li><strong>Reimpressão Paramétrica:</strong> engrenagem reprojetada com <strong>furo sextavado passante integral</strong> (e especificada em metal usinado CNC para a versão industrial V3.0).</li>
-                                </ul>
-                            </div>
-
-                            <div class="vid-card reveal-card d5" style="border-left:4px solid var(--cobalt); padding:16px 22px;">
-                                <div style="font-family:var(--font-mono); font-size:12px; color:var(--lavender); letter-spacing:0.08em; margin-bottom:6px;">03 · SUBSISTEMAS 100% DEMONSTRÁVEIS EM BANCADA HOJE</div>
-                                <div style="font-size:15px; color:#e2e8f0; line-height:1.45;">
-                                    ✓ Eletrônica v2.0 cabeada (2× NEO + 2× SPARK MAX + XF-01) &nbsp;·&nbsp; ✓ Dashboard Web HMI (<code>:8080</code>) &nbsp;·&nbsp; ✓ Visão OpenCV + 2× HC-SR04 + IMU + E-Stop NR-12.
-                                </div>
-                            </div>
+                            <div class="auto-car-bar"><div id="autoCarProgress"></div></div>
                         </div>
                     </div>
                 </div>
@@ -5725,122 +5762,30 @@
             <!-- ===================================================
                  SLIDE 19: SIMULADOR INTERATIVO NR-12 & TWIST_MUX
                  =================================================== -->
-            <section class="slide" aria-label="19 Simulador Interativo NR-12 e twist_mux">
-                <div class="ambient-arc" style="bottom: -420px;"></div>
-                <div class="bg-grid-subtle"></div>
 
-                <div class="slide-pad" style="justify-content: flex-start;">
-                    <header class="top-bar reveal d1">
-                        <span class="section-pill" style="background:rgba(255,77,90,0.14);border-color:rgba(255,77,90,0.38);color:#ff8a96;"><span class="pill-dot" style="background:var(--crimson);box-shadow:0 0 12px var(--crimson);"></span>08D · DEMONSTRAÇÃO INTERATIVA NA BANCA · CONTRATO NR-12</span>
-                        <span class="brand-mini">20 / 21</span>
-                    </header>
-
-                    <h2 class="slide-h2" style="margin-top:14px;">
-                        <span class="blur-word d1">Simulador ao vivo:</span>
-                        <span class="blur-word d2 serif-it" style="color:var(--lavender);">Máquina de 6 Estados &amp; twist_mux.</span>
-                    </h2>
-
-                    <div class="nr12-grid">
-                        <div class="nr12-console reveal-card d2">
-                            <div>
-                                <div style="font-family:var(--font-mono); font-size:13px; color:var(--lavender); letter-spacing:0.1em; margin-bottom:12px;">PAINEL DE COMANDO · FRC DRIVER STATION SIMULADO</div>
-                                <div class="nr12-status-box">
-                                    <div class="nr12-led" id="nrLed"></div>
-                                    <div>
-                                        <div id="nrTitle" style="font-family:var(--font-mono); font-size:21px; font-weight:700; color:#fff;">[1] IDLE — Standby Seguro</div>
-                                        <div id="nrDesc" style="font-size:15.5px; color:var(--text-secondary); margin-top:4px; line-height:1.4;">Sistema pronto em standby aguardando comando START ou teleoperação manual.</div>
-                                    </div>
-                                </div>
-                                <div class="nr12-btn-row">
-                                    <button class="nr12-btn g" onclick="simNR12('START')">▶ START (Linha)</button>
-                                    <button class="nr12-btn y" onclick="simNR12('STOP')">⏸ STOP Remoto</button>
-                                    <button class="nr12-btn r" onclick="simNR12('ESTOP')">🛑 E-STOP (Prio 255)</button>
-                                    <button class="nr12-btn o" onclick="simNR12('RELEASE')">🔓 Soltar Cogumelo</button>
-                                    <button class="nr12-btn b" onclick="simNR12('RESET')">🔄 REARMAR ($RESET)</button>
-                                </div>
-                            </div>
-                            <div style="margin-top:20px;">
-                                <div style="font-family:var(--font-mono); font-size:13px; color:var(--lavender); letter-spacing:0.1em; margin-bottom:14px;">ARBITRAGEM IMUTÁVEL (src/agv_description/config/twist_mux.yaml)</div>
-                                <div class="mux-row"><span>/cmd_vel_emergency</span><div class="mux-track"><div id="mx255" class="mux-bar" style="width:100%; background:#ff4d5a; opacity:0.32;"></div></div><strong style="color:#ff4d5a;">255</strong></div>
-                                <div class="mux-row"><span>/cmd_vel_joy</span><div class="mux-track"><div id="mx100" class="mux-bar" style="width:42%; background:#4f6bff; opacity:0.4;"></div></div><strong style="color:#b4c2ff;">100</strong></div>
-                                <div class="mux-row"><span>/cmd_vel_line</span><div class="mux-track"><div id="mx30" class="mux-bar" style="width:18%; background:#14e390; opacity:0.4;"></div></div><strong style="color:#14e390;">30</strong></div>
-                                <div class="mux-row"><span>/cmd_vel (standby)</span><div class="mux-track"><div id="mx10" class="mux-bar" style="width:9%; background:#7d8598; opacity:0.85;"></div></div><strong style="color:#98a3c4;">10</strong></div>
-                            </div>
-                        </div>
-
-                        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
-                            <div class="vid-card reveal-tilt d3" style="padding:14px; background:#ffffff; cursor:zoom-in;" onclick="openAgvLightbox('assets/fig_seguranca_fsm_twistmux.png','Contrato Formal de Segurança — twist_mux e Máquina de 6 Estados NR-12')">
-                                <img src="assets/fig_seguranca_fsm_twistmux.png" alt="Diagrama FSM NR-12 e twist_mux" style="width:100%; height:345px; object-fit:contain; display:block;" />
-                            </div>
-                            <div class="vid-card reveal-card d4" style="border-left:4px solid var(--cobalt); padding:20px 24px;">
-                                <h3 style="font-size:19.5px; margin-bottom:8px;">🔒 Procedimento Obrigatório de Rearme em 5 Passos</h3>
-                                <ol style="padding-left:22px; font-size:15px; line-height:1.52; color:var(--text-secondary);">
-                                    <li><strong style="color:#fff;">Interlock Mecânico:</strong> verificar a área e girar/destravar fisicamente o botão cogumelo.</li>
-                                    <li><strong style="color:#fff;">Verificação Elétrica:</strong> ESP32 confirma <code>GPIO 33</code> seguro e envia estado <code>4</code> (<code>PENDING_RESET</code>).</li>
-                                    <li><strong style="color:#fff;">Comando Consciente:</strong> operador clica em <em>REARMAR</em> (<code>/agv/reset_emergency</code>).</li>
-                                    <li><strong style="color:#fff;">Handshake v=0:</strong> RPi valida velocidade zero e envia <code>$RESET,&lt;seq&gt;*CRC</code> → <code>$ACK_RESET,1</code>.</li>
-                                    <li><strong style="color:#fff;">Retorno Seguro:</strong> sistema entra em <code>IDLE</code> — o robô <strong>nunca arranca sozinho</strong>!</li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
+            <section class="slide" aria-label="18 Encerramento Eletron AGV" style="background:#05070c;">
+                <div style="position:absolute;inset:0;z-index:0;overflow:hidden;">
+                    <img src="assets/closing_agv_cinematic.jpg" alt="Eletron AGV em corredor industrial" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;">
                 </div>
-            </section>
+                <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(90deg, rgba(5,7,12,0.92) 0%, rgba(5,7,12,0.68) 44%, rgba(5,7,12,0.12) 100%);pointer-events:none;"></div>
 
-            <section class="slide" aria-label="16 Encerramento e Proposta Comercial">
-                <div class="ambient-arc" style="top: -280px;"></div>
-                <div class="floor-grid-3d"></div>
-
-                <div class="slide-pad">
+                <div class="slide-pad" style="position:relative;z-index:2;justify-content:space-between;">
                     <header class="top-bar reveal d1">
-                        <span class="section-pill"><span class="pill-dot"></span>09 · NOSSA PROPOSTA</span>
-                        <span class="brand-mini">21 / 21</span>
+                        <span class="section-pill"><span class="pill-dot"></span>09 · ENCERRAMENTO</span>
+                        <span class="brand-mini">18 / 18</span>
                     </header>
 
-                    <div class="closing-grid">
-                        <div>
-                            <h2 class="closing-quote">
-                                <span class="blur-word d1">Mais eficiência na movimentação.</span><br>
-                                <span class="blur-word d2">Mais inteligência na operação.</span><br>
-                                <span class="blur-word d3 serif-it">O futuro da logística industrial começa com a automação.</span>
-                            </h2>
-
-                            <div class="closing-benefits reveal d4">
-                                <span class="benefit-pill">✓ Menos deslocamentos improdutivos</span>
-                                <span class="benefit-pill">✓ Sem obra civil</span>
-                                <span class="benefit-pill">✓ Plataforma aberta ROS 2</span>
-                                <span class="benefit-pill">✓ Supervisão Web ao vivo</span>
-                            </div>
-
-                            <div class="dji-pills reveal d5">
-                                <span class="ghost-pill primary">Agendar Demonstração Técnica</span>
-                                <span class="ghost-pill">Projeto Piloto Assistido</span>
-                            </div>
-                        </div>
-
-                        <div class="bento-card commercial-card reveal-tilt d4">
-                            <div class="comm-block">
-                                <small>PERFIL DE CLIENTE</small>
-                                <p>Indústrias automotivas, metalúrgicas, eletroeletrônicas e centros logísticos com fluxos internos repetitivos.</p>
-                            </div>
-                            <div class="comm-divider"></div>
-                            <div class="comm-block">
-                                <small>IMPLANTAÇÃO &amp; CONDIÇÕES</small>
-                                <p>Avaliação de planta → Piloto em rota dedicada → Escala. <strong>Investimento sob consulta.</strong></p>
-                            </div>
-                            <div class="comm-divider"></div>
-                            <div class="comm-block">
-                                <small>EQUIPE ELETRON &amp; CONTATO</small>
-                                <p style="font-size:17px;">
-                                    João Pedro de Campos da Silva · Bruno de Souza de Oliveira<br>
-                                    Gustavo Pereira Cezário de Carvalho · Kaique Henrique Farias Sousa
-                                </p>
-                                <p style="font-family:var(--font-mono);font-size:15px;color:var(--lavender);margin-top:8px;">
-                                    contato@eletron-agv.com.br
-                                </p>
-                            </div>
-                        </div>
+                    <div style="max-width:760px; margin: auto 0;">
+                        <h2 class="closing-quote" style="font-size:66px; line-height:1.04;">
+                            <span class="blur-word d1">Mais eficiência na movimentação.</span><br>
+                            <span class="blur-word d2 serif-it" style="color:#b4c2ff;">O futuro da logística industrial começa agora.</span>
+                        </h2>
+                        <p class="lead-p reveal d3" style="margin-top:22px; font-size:22px; color:rgba(246,248,255,0.82); max-width:640px;">
+                            Eletron AGV — automação modular, segura e pronta para evoluir com a sua planta.
+                        </p>
                     </div>
+
+                    <div style="height:28px;"></div>
                 </div>
             </section>
 
@@ -7002,7 +6947,7 @@
             const v = document.getElementById('agvLabVideo');
             const b = document.getElementById('vidPlayBtn');
             if (v) {
-                if (idx === 15) {
+                if (idx === 14) {
                     v.play().catch(()=>{});
                     if (b) b.textContent = '⏸ Pausar';
                 } else {
@@ -7010,6 +6955,65 @@
                 }
             }
         };
+
+
+        function pickHmiScreen(src, label, el) {
+            const img = document.getElementById('hmiScreenImg');
+            const badge = document.getElementById('hmiScreenBadge');
+            if (img) img.src = src;
+            if (badge) badge.innerHTML = label;
+            document.querySelectorAll('.hmi-tab').forEach(t => t.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        const __autoPhotos = [
+            { src: 'assets/real_03_topo_eletronica_v2.jpg', cap: 'Vista Superior v2.0 — 2× REV NEO, 2× SPARK MAX, XF-01, RPi e ESP32' },
+            { src: 'assets/real_02_frontal_ultrassonicos.jpg', cap: 'Vista Frontal — 2× HC-SR04 montados e janela inferior da câmera CSI' },
+            { src: 'assets/real_04_isometrica_frente.jpg', cap: 'Vista Isométrica Frontal — Chicote estruturado, Wago, SPARK MAX e RPi' },
+            { src: 'assets/real_05_lateral_chapa_roda.jpg', cap: 'Vista Lateral — Chapa de alumínio dobrada na oficina SENAI e roda motriz' },
+            { src: 'assets/real_06_traseira_potencia.jpg', cap: 'Vista Traseira — Bateria 12V, caixa de fusíveis XF-01 e conector Anderson' },
+            { src: 'assets/real_01_oficina_chapas.jpg', cap: 'Oficina SENAI — Marcação e corte das chapas laterais em alumínio' }
+        ];
+        let __autoIdx = 0;
+        let __autoTimer = null;
+        function advanceAutoCarousel() {
+            const img = document.getElementById('autoCarImg');
+            const cap = document.getElementById('autoCarCap');
+            const cnt = document.getElementById('autoCarCount');
+            const bar = document.getElementById('autoCarProgress');
+            if (!img) return;
+            __autoIdx = (__autoIdx + 1) % __autoPhotos.length;
+            const item = __autoPhotos[__autoIdx];
+            img.style.opacity = '0.25';
+            setTimeout(() => {
+                img.src = item.src;
+                if (cap) cap.textContent = item.cap;
+                if (cnt) cnt.textContent = String(__autoIdx + 1).padStart(2, '0') + ' / 06';
+                img.style.opacity = '1';
+            }, 220);
+            if (bar) {
+                bar.style.transition = 'none';
+                bar.style.width = '0%';
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    bar.style.transition = 'width 3.4s linear';
+                    bar.style.width = '100%';
+                }));
+            }
+        }
+        function startAutoCarousel() {
+            if (__autoTimer) clearInterval(__autoTimer);
+            const bar = document.getElementById('autoCarProgress');
+            if (bar) {
+                bar.style.transition = 'none';
+                bar.style.width = '0%';
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    bar.style.transition = 'width 3.4s linear';
+                    bar.style.width = '100%';
+                }));
+            }
+            __autoTimer = setInterval(advanceAutoCarousel, 3500);
+        }
+        startAutoCarousel();
 
     </script>
 </body>
