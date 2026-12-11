@@ -3771,6 +3771,201 @@
             color: var(--lavender);
             text-transform: uppercase;
         }
+    
+        /* ===========================================
+           EXTENSÃO SENAI / HORIZONTINA — VÍDEO REAL,
+           GALERIA + RCA, DOCUMENTAÇÃO & SIMULADOR NR-12
+           =========================================== */
+        .vid-grid {
+            display: grid; grid-template-columns: 520px 1fr; gap: 42px;
+            align-items: stretch; flex: 1; margin-top: 22px; min-height: 0;
+        }
+        .vid-cinema-frame {
+            position: relative; height: 735px; border-radius: 24px; overflow: hidden;
+            background: #03050c; border: 1px solid var(--card-border-strong);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 38px var(--cobalt-glow);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .vid-cinema-frame video {
+            width: 100%; height: 100%; object-fit: cover; display: block; background: #03050c;
+        }
+        .vid-overlay-bar {
+            position: absolute; left: 16px; right: 16px; top: 16px;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 10px 14px; border-radius: 14px; z-index: 5;
+            background: rgba(5, 6, 13, 0.78); backdrop-filter: blur(12px);
+            border: 1px solid rgba(140, 160, 255, 0.28);
+        }
+        .vid-btn {
+            background: rgba(79, 107, 255, 0.28); color: #f6f8ff;
+            border: 1px solid rgba(140, 160, 255, 0.38); border-radius: 9px;
+            padding: 7px 12px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+            cursor: pointer; transition: all 0.18s ease;
+        }
+        .vid-btn:hover { background: var(--cobalt); border-color: #fff; }
+        .vid-pill-live {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
+            padding: 5px 11px; border-radius: 999px;
+            background: rgba(20, 227, 144, 0.16); color: var(--emerald);
+            border: 1px solid rgba(20, 227, 144, 0.38);
+        }
+        .vid-info-col { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; height: 735px; }
+        .vid-card {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 20px; padding: 20px 24px;
+        }
+        .vid-card h3 {
+            font-family: var(--font-display); font-size: 21px; font-weight: 700;
+            margin-bottom: 10px; color: var(--text-primary);
+        }
+        .vid-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .vid-list li {
+            font-size: 16px; line-height: 1.42; color: var(--text-secondary);
+            padding-left: 20px; position: relative;
+        }
+        .vid-list li::before {
+            content: "▸"; position: absolute; left: 0; color: var(--emerald); font-weight: 700;
+        }
+        .vid-list.warn li::before { color: var(--amber); }
+        .vid-list.danger li::before { color: var(--crimson); }
+        .vid-list li strong { color: #f6f8ff; }
+
+        /* Slide 17: Real Photos Gallery + RCA */
+        .rca-grid {
+            display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 34px;
+            margin-top: 22px; height: 735px; align-items: stretch;
+        }
+        .gallery-box {
+            background: var(--card-bg); border: 1px solid var(--card-border-strong);
+            border-radius: 22px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+        }
+        .gallery-main {
+            position: relative; height: 555px; border-radius: 16px; overflow: hidden;
+            background: #050812; cursor: zoom-in; border: 1px solid rgba(140, 160, 255, 0.22);
+        }
+        .gallery-main img {
+            width: 100%; height: 100%; object-fit: contain; display: block;
+        }
+        .gallery-main-cap {
+            position: absolute; left: 14px; right: 14px; bottom: 12px;
+            padding: 9px 14px; border-radius: 10px;
+            background: rgba(5, 6, 13, 0.84); backdrop-filter: blur(8px);
+            font-family: var(--font-mono); font-size: 13px; color: #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .gallery-thumbs {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; height: 112px;
+        }
+        .g-thumb {
+            border-radius: 10px; overflow: hidden; cursor: pointer; padding: 0;
+            border: 2px solid rgba(140, 160, 255, 0.22); background: #080c18;
+            transition: all 0.18s ease;
+        }
+        .g-thumb:hover { border-color: var(--lavender); transform: translateY(-2px); }
+        .g-thumb.active { border-color: var(--emerald); box-shadow: 0 0 18px rgba(20, 227, 144, 0.35); }
+        .g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .rca-col { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+        .rca-step-badge {
+            display: inline-block; font-family: var(--font-mono); font-size: 11.5px;
+            font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        /* TE Light Engineering Docs Viewer (Slide 18) */
+        .te-doc-layout {
+            display: grid; grid-template-columns: 440px 1fr; gap: 34px;
+            height: 735px; margin-top: 22px; align-items: stretch;
+        }
+        .te-doc-tabs { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        .te-doc-tab {
+            text-align: left; padding: 14px 18px; border-radius: 15px;
+            background: #ffffff; border: 1px solid rgba(17, 19, 27, 0.12);
+            cursor: pointer; transition: all 0.2s var(--ease-expo);
+            font-family: var(--font-body);
+        }
+        .te-doc-tab:hover { border-color: var(--cobalt); transform: translateX(4px); }
+        .te-doc-tab.active {
+            background: #11131b; color: #ffffff; border-color: #11131b;
+            box-shadow: 0 14px 32px rgba(17, 19, 27, 0.2);
+        }
+        .te-doc-tab .t-kicker {
+            font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--cobalt); font-weight: 600;
+        }
+        .te-doc-tab.active .t-kicker { color: var(--emerald); }
+        .te-doc-tab .t-title { font-size: 17.5px; font-weight: 700; margin-top: 2px; }
+        .te-doc-tab .t-sub { font-size: 13px; color: var(--te-secondary); margin-top: 2px; }
+        .te-doc-tab.active .t-sub { color: #a5b0cf; }
+        .te-doc-stage {
+            background: #ffffff; border-radius: 22px; border: 1px solid rgba(17, 19, 27, 0.12);
+            padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+            box-shadow: 0 20px 50px rgba(17, 19, 27, 0.08); cursor: zoom-in;
+        }
+        .te-doc-stage img {
+            width: 100%; height: 635px; object-fit: contain; border-radius: 12px; background: #fafbfd;
+        }
+        .te-doc-cap {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 10px; font-family: var(--font-mono); font-size: 13.5px; color: var(--te-secondary);
+        }
+
+        /* Interactive NR-12 Simulator Slide (Slide 19) */
+        .nr12-grid {
+            display: grid; grid-template-columns: 1fr 1.05fr; gap: 34px;
+            margin-top: 24px; height: 735px; align-items: stretch;
+        }
+        .nr12-console {
+            background: var(--card-bg); border: 1px solid var(--card-border-strong);
+            border-radius: 22px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .nr12-status-box {
+            display: flex; align-items: center; gap: 18px; padding: 18px 20px;
+            border-radius: 16px; background: rgba(6, 9, 20, 0.92);
+            border: 1px solid rgba(140, 160, 255, 0.25);
+        }
+        .nr12-led {
+            width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+            background: #4f6bff; box-shadow: 0 0 22px #4f6bff;
+        }
+        .nr12-led.blink { animation: nrBlink 0.7s infinite alternate; }
+        @keyframes nrBlink { from { opacity: 0.35; transform: scale(0.9); } to { opacity: 1; transform: scale(1.12); } }
+        .nr12-btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .nr12-btn {
+            padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+            color: #fff; font-family: var(--font-display); font-size: 15.5px; font-weight: 700;
+            cursor: pointer; transition: transform 0.14s, filter 0.14s;
+        }
+        .nr12-btn:hover { filter: brightness(1.14); transform: translateY(-2px); }
+        .nr12-btn.g { background: #10b981; }
+        .nr12-btn.y { background: #d97706; }
+        .nr12-btn.r { background: #e11d48; box-shadow: 0 0 24px rgba(225, 29, 72, 0.45); }
+        .nr12-btn.o { background: #ea580c; }
+        .nr12-btn.b { background: #4f6bff; }
+        .mux-row {
+            display: grid; grid-template-columns: 225px 1fr 72px; gap: 14px;
+            align-items: center; margin-bottom: 12px; font-family: var(--font-mono); font-size: 14px;
+        }
+        .mux-track { height: 18px; border-radius: 999px; background: rgba(140, 160, 255, 0.14); overflow: hidden; }
+        .mux-bar { height: 100%; border-radius: 999px; transition: opacity 0.25s ease; }
+
+        /* Fullscreen Lightbox */
+        .agv-lightbox {
+            position: fixed; inset: 0; z-index: 9999; display: none;
+            align-items: center; justify-content: center; flex-direction: column;
+            background: rgba(3, 4, 10, 0.94); backdrop-filter: blur(12px);
+            padding: 36px; cursor: zoom-out;
+        }
+        .agv-lightbox.open { display: flex; }
+        .agv-lightbox img {
+            max-width: 92vw; max-height: 84vh; object-fit: contain;
+            background: #ffffff; border-radius: 14px; padding: 10px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+        }
+        .agv-lightbox-cap {
+            margin-top: 16px; color: #e2e8f0; font-family: var(--font-mono); font-size: 16px;
+        }
+
     </style>
 </head>
 <body>
@@ -3816,14 +4011,14 @@
                 <div class="dji-bottom-bar reveal d5">
                     <div class="dji-index">
                         <span>Visão Geral do Produto</span>
-                        <span class="active-item">Eletron AGV · Série Industrial</span>
+                        <span class="active-item">SENAI Taubaté · Demanda Horizontina S.A. (#12934)</span>
                         <span>Especificações &amp; Engenharia</span>
                     </div>
                     <div class="hero-team-box">
                         <div class="hero-team-label">EQUIPE RESPONSÁVEL · ELETRON</div>
                         <div class="hero-team-names">
                             João Pedro de Campos da Silva · Bruno de Souza de Oliveira<br>
-                            Gustavo Pereira Cesário de Carvalho · Caike
+                            Gustavo Pereira Cezário de Carvalho · Kaique Henrique Farias Sousa
                         </div>
                     </div>
                 </div>
@@ -3838,7 +4033,7 @@
 
                 <div class="slide-pad" style="justify-content:center;">
                     <header class="top-bar reveal d1" style="position:absolute;top:54px;left:96px;right:96px;justify-content:flex-end;">
-                        <span class="brand-mini">02 / 17</span>
+                        <span class="brand-mini">02 / 21</span>
                     </header>
 
                     <div style="margin-top:24px;">
@@ -3932,7 +4127,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>02 · IMPACTO NA OPERAÇÃO</span>
-                        <span class="brand-mini">03 / 17</span>
+                        <span class="brand-mini">03 / 21</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -4059,7 +4254,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>03 · FUNCIONAMENTO NA PRÁTICA</span>
-                        <span class="brand-mini">05 / 17</span>
+                        <span class="brand-mini">05 / 21</span>
                     </header>
 
                     <div class="aaxion-shell">
@@ -4129,7 +4324,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>04 · APLICAÇÕES</span>
-                        <span class="brand-mini">06 / 17</span>
+                        <span class="brand-mini">06 / 21</span>
                     </header>
 
                     <div class="apps-header-row">
@@ -4308,7 +4503,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>04 · CENÁRIO OPERACIONAL</span>
-                        <span class="brand-mini">07 / 17</span>
+                        <span class="brand-mini">07 / 21</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -4398,7 +4593,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — CHASSI</span>
-                        <span class="brand-mini">08 / 17</span>
+                        <span class="brand-mini">08 / 21</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -4520,7 +4715,7 @@
                             <div class="mx-strip reveal-card d5">
                                 <div>
                                     <span class="mx-kicker">Estrutura</span>
-                                    <span class="te-spec-val">Chapas metálicas + suportes 3D</span>
+                                    <span class="te-spec-val">Base + laterais metálicas (PoC) · Carenagem completa em CAD</span>
                                 </div>
                                 <div>
                                     <span class="mx-kicker">Controle embarcado</span>
@@ -4539,7 +4734,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · CAPACIDADE &amp; ENERGIA</span>
-                        <span class="brand-mini">09 / 17</span>
+                        <span class="brand-mini">09 / 21</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -4558,7 +4753,7 @@
                                 <span class="cx-chip"><span class="mx-dot" style="background:#4f6bff;"></span>Piso plano industrial</span>
                             </div>
                             <div class="cx-hero"><span data-count="35">35</span><small style="color:var(--cobalt);">kg</small></div>
-                            <p class="cx-sub">Carga útil máxima sobre o deck do AGV.</p>
+                            <p class="cx-sub">Meta p/ versão industrial fechada CNC (PoC atual semiaberta sem tampa superior/frontal/traseira — vazio/cargas leves).</p>
 
                             <div class="cx-viz">
                                 <svg viewBox="90 84 620 266" xmlns="http://www.w3.org/2000/svg" fill="none">
@@ -4699,7 +4894,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>05 · ESPECIFICAÇÕES — OPERAÇÃO</span>
-                        <span class="brand-mini">10 / 17</span>
+                        <span class="brand-mini">10 / 21</span>
                     </header>
 
                     <div style="margin-top: 12px;">
@@ -4853,7 +5048,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · ARQUITETURA E ENGENHARIA</span>
-                        <span class="brand-mini">11 / 17</span>
+                        <span class="brand-mini">11 / 21</span>
                     </header>
 
                     <div>
@@ -5056,7 +5251,7 @@
                 <div class="slide-pad" style="padding-bottom: 24px;">
                     <header class="top-bar reveal d1">
                         <span class="section-pill" style="background:rgba(79,107,255,0.14);border-color:rgba(140,160,255,0.32);color:#cdd8ff;"><span class="pill-dot" style="background:#4f6bff;box-shadow:0 0 12px #4f6bff;"></span>06 · ENGENHARIA &amp; DESENVOLVIMENTO</span>
-                        <span class="brand-mini">12 / 17</span>
+                        <span class="brand-mini">12 / 21</span>
                     </header>
 
                     <div class="reveal d2" style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; margin-top: 8px;">
@@ -5076,7 +5271,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>06 · INTERFACE &amp; SUPERVISÃO</span>
-                        <span class="brand-mini">13 / 17</span>
+                        <span class="brand-mini">13 / 21</span>
                     </header>
 
                     <div class="monitor-layout">
@@ -5124,7 +5319,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>07 · DIFERENCIAIS COMPETITIVOS</span>
-                        <span class="brand-mini">14 / 17</span>
+                        <span class="brand-mini">14 / 21</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -5213,7 +5408,7 @@
                 <div class="slide-pad" style="justify-content: flex-start;">
                     <header class="top-bar reveal d1">
                         <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08 · SEGURANÇA &amp; CONFIABILIDADE</span>
-                        <span class="brand-mini">15 / 17</span>
+                        <span class="brand-mini">15 / 21</span>
                     </header>
 
                     <div class="safety-hud-header">
@@ -5268,7 +5463,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>08 · TRANSPARÊNCIA TÉCNICA</span>
-                        <span class="brand-mini">16 / 17</span>
+                        <span class="brand-mini">16 / 21</span>
                     </header>
 
                     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
@@ -5330,6 +5525,268 @@
             <!-- ===================================================
                  SLIDE 16: ENCERRAMENTO — NOSSA PROPOSTA COMERCIAL
                  =================================================== -->
+            
+            <!-- ===================================================
+                 SLIDE 16: VALIDAÇÃO REAL EM LABORATÓRIO (VÍDEO MP4)
+                 =================================================== -->
+            <section class="slide" aria-label="16 Validação Real em Laboratório SENAI (Vídeo)">
+                <div class="ambient-arc" style="top: -380px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad" style="justify-content: flex-start;">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill" style="background:rgba(20,227,144,0.12);border-color:rgba(20,227,144,0.34);color:#7af2be;"><span class="pill-dot" style="background:var(--emerald);box-shadow:0 0 12px var(--emerald);"></span>08 · EVIDÊNCIA REAL NO LABORATÓRIO SENAI</span>
+                        <span class="brand-mini">17 / 21</span>
+                    </header>
+
+                    <h2 class="slide-h2" style="margin-top: 14px;">
+                        <span class="blur-word d1">Ensaios reais de locomoção</span>
+                        <span class="blur-word d2 serif-it" style="color:var(--lavender);">no piso do laboratório.</span>
+                    </h2>
+
+                    <div class="vid-grid">
+                        <div class="vid-cinema-frame reveal-tilt d2">
+                            <video id="agvLabVideo" src="assets/agv_lab_real.mp4" poster="assets/frame_01_topo.jpg" controls autoplay muted loop playsinline preload="auto"></video>
+                            <div class="vid-overlay-bar">
+                                <span class="vid-pill-live">● VÍDEO REAL · 03/12/2026</span>
+                                <div style="display:flex; gap:6px;">
+                                    <button class="vid-btn" id="vidPlayBtn" onclick="toggleLabVideo()">⏸ Pausar</button>
+                                    <button class="vid-btn" id="vidMuteBtn" onclick="toggleLabMute()">🔇 Som</button>
+                                    <button class="vid-btn" onclick="restartLabVideo()">↺</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="vid-info-col">
+                            <div class="vid-card reveal-card d3" style="border-left:4px solid var(--emerald);">
+                                <h3>✓ Comportamento Dinâmico Validado em Piso Real</h3>
+                                <ul class="vid-list">
+                                    <li><strong>Locomoção Diferencial Estável:</strong> avanço e marcha à ré controlados sobre a chapa base metálica <code>500 × 500 mm</code>.</li>
+                                    <li><strong>Giro sobre o Próprio Eixo (Raio Zero):</strong> manobrabilidade validada para corredores estreitos de logística interna.</li>
+                                    <li><strong>Superação de Desníveis:</strong> travessia limpa de emendas e transição entre carpete e piso frio sem travamento dos rodízios.</li>
+                                    <li><strong>Segregação Elétrica 12V / 5V:</strong> operação contínua da bateria 12V 18Ah, roteador <code>Eletron-AGV</code> e eletrônica embarcada.</li>
+                                </ul>
+                            </div>
+
+                            <div class="vid-card reveal-card d4" style="border-left:4px solid var(--amber);">
+                                <h3>▲ Estado Físico Consolidado &amp; Transparência de PoC</h3>
+                                <ul class="vid-list warn">
+                                    <li><strong>Chassi Semiaberto (Open-Frame):</strong> chapa base e <strong>2 chapas laterais em alumínio montadas</strong>; fechamento frontal, traseiro e tampa superior mantidos abertos nesta PoC (100% detalhados no CAD / Apêndice A) para ventilação, acesso técnico e inspeção na banca.</li>
+                                    <li><strong>Limites Assumidos:</strong> sem mecanismo de elevação, sem meta de 50 kg nesta estrutura/PLA e supervisão em rede local (<code>:8080</code>) sem MQTT em nuvem.</li>
+                                </ul>
+                            </div>
+
+                            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;" class="reveal-card d5">
+                                <div class="vid-card" style="padding:16px 18px; text-align:center;">
+                                    <div style="font-family:var(--font-mono); font-size:25px; font-weight:700; color:var(--emerald);">Base + Laterais</div>
+                                    <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Alumínio montado na oficina</div>
+                                </div>
+                                <div class="vid-card" style="padding:16px 18px; text-align:center;">
+                                    <div style="font-family:var(--font-mono); font-size:25px; font-weight:700; color:var(--lavender);">272 un.</div>
+                                    <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Fixadores ISO/DIN na BOM</div>
+                                </div>
+                                <div class="vid-card" style="padding:16px 18px; text-align:center;">
+                                    <div style="font-family:var(--font-mono); font-size:25px; font-weight:700; color:var(--cobalt);">~20 s</div>
+                                    <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">Deploy offline FAST_SYMLINK</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 17: FOTOS REAIS DA MONTAGEM v2.0 & ANÁLISE DE FALHA (RCA)
+                 =================================================== -->
+            <section class="slide" aria-label="17 Montagem Real v2.0 e Análise de Causa Raiz da Transmissão">
+                <div class="ambient-arc" style="bottom: -420px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad" style="justify-content: flex-start;">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill" style="background:rgba(245,166,35,0.14);border-color:rgba(245,166,35,0.38);color:#fcd34d;"><span class="pill-dot" style="background:var(--amber);box-shadow:0 0 12px var(--amber);"></span>08B · MONTAGEM REAL v2.0 &amp; GESTÃO DA MANUTENÇÃO (RCA)</span>
+                        <span class="brand-mini">18 / 21</span>
+                    </header>
+
+                    <h2 class="slide-h2" style="margin-top: 12px;">
+                        <span class="blur-word d1">Montagem real no SENAI &amp;</span>
+                        <span class="blur-word d2 serif-it" style="color:var(--lavender);">engenharia de resposta a falha.</span>
+                    </h2>
+
+                    <div class="rca-grid">
+                        <div class="gallery-box reveal-tilt d2">
+                            <div class="gallery-main" onclick="openAgvLightbox(document.getElementById('realGalImg').src, document.getElementById('realGalCap').textContent)">
+                                <img id="realGalImg" src="assets/real_03_topo_eletronica_v2.jpg" alt="Vista superior real ELETRON AGV v2.0" />
+                                <div class="gallery-main-cap">
+                                    <span id="realGalCap">Vista Superior v2.0 — 2× REV NEO, 2× SPARK MAX, XF-01, RPi CM4, ESP32 e Roteador TP-Link</span>
+                                    <span style="color:var(--emerald); font-weight:700;">🔍 ZOOM</span>
+                                </div>
+                            </div>
+                            <div class="gallery-thumbs">
+                                <button class="g-thumb active" onclick="pickRealPhoto('assets/real_03_topo_eletronica_v2.jpg','Vista Superior v2.0 — 2× REV NEO, 2× SPARK MAX, XF-01, RPi CM4, ESP32 e Roteador TP-Link',this)"><img src="assets/real_03_topo_eletronica_v2.jpg" alt="Topo" /></button>
+                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_02_frontal_ultrassonicos.jpg','Vista Frontal — 2× HC-SR04 montados, janela inferior da câmera CSI e chapas laterais',this)"><img src="assets/real_02_frontal_ultrassonicos.jpg" alt="Frontal" /></button>
+                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_04_isometrica_frente.jpg','Vista Isométrica Frontal — Chicote estruturado, Wago, SPARK MAX e Raspberry Pi CM4',this)"><img src="assets/real_04_isometrica_frente.jpg" alt="Isométrica" /></button>
+                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_05_lateral_chapa_roda.jpg','Vista Lateral — Chapa de alumínio dobrada na oficina SENAI e conjunto de roda motriz',this)"><img src="assets/real_05_lateral_chapa_roda.jpg" alt="Lateral" /></button>
+                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_06_traseira_potencia.jpg','Vista Traseira — Trava da bateria 12V, caixa de fusíveis XF-01 e conector Anderson',this)"><img src="assets/real_06_traseira_potencia.jpg" alt="Traseira" /></button>
+                                <button class="g-thumb" onclick="pickRealPhoto('assets/real_01_oficina_chapas.jpg','Oficina SENAI Taubaté — Marcação e corte das chapas laterais em alumínio conforme CAD',this)"><img src="assets/real_01_oficina_chapas.jpg" alt="Oficina" /></button>
+                            </div>
+                        </div>
+
+                        <div class="rca-col">
+                            <div class="vid-card reveal-card d3" style="border-left:4px solid var(--crimson);">
+                                <span class="rca-step-badge" style="background:rgba(255,77,90,0.16); color:#ff8a96;">01 · MODO DE FALHA (VÉSPERA · 10/12)</span>
+                                <h3>Espanamento do Sextavado na Engrenagem PLA</h3>
+                                <ul class="vid-list danger">
+                                    <li>Sob o torque elevado dos motores Brushless <strong>REV NEO v1.1</strong>, o alojamento sextavado da engrenagem impressa em PLA espanou durante os testes finais da redução.</li>
+                                    <li><strong>Causa Raiz:</strong> anisotropia do polímero + engrenagem original com rebaixo parcial apenas para cabeça de parafuso (ajuste manual em lima não garante tolerância de acoplamento).</li>
+                                </ul>
+                            </div>
+
+                            <div class="vid-card reveal-card d4" style="border-left:4px solid var(--emerald);">
+                                <span class="rca-step-badge" style="background:rgba(20,227,144,0.16); color:var(--emerald);">02 · AÇÃO CORRETIVA DE ENGENHARIA (11/12)</span>
+                                <h3>Redesenho com Eixo Sextavado Metálico + Rolamento</h3>
+                                <ul class="vid-list">
+                                    <li><strong>Acoplamento Robusto:</strong> substituição por <strong>eixo sextavado metálico</strong> cortado na medida exata, apoiado em <strong>rolamento fixado no para-lama</strong> (roda e rolamento validados com encaixe perfeito).</li>
+                                    <li><strong>Reimpressão Paramétrica:</strong> engrenagem reprojetada com <strong>furo sextavado passante integral</strong> (e especificada em metal usinado CNC para a versão industrial V3.0).</li>
+                                </ul>
+                            </div>
+
+                            <div class="vid-card reveal-card d5" style="border-left:4px solid var(--cobalt); padding:16px 22px;">
+                                <div style="font-family:var(--font-mono); font-size:12px; color:var(--lavender); letter-spacing:0.08em; margin-bottom:6px;">03 · SUBSISTEMAS 100% DEMONSTRÁVEIS EM BANCADA HOJE</div>
+                                <div style="font-size:15px; color:#e2e8f0; line-height:1.45;">
+                                    ✓ Eletrônica v2.0 cabeada (2× NEO + 2× SPARK MAX + XF-01) &nbsp;·&nbsp; ✓ Dashboard Web HMI (<code>:8080</code>) &nbsp;·&nbsp; ✓ Visão OpenCV + 2× HC-SR04 + IMU + E-Stop NR-12.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 18: ENGENHARIA DE DETALHE (CAD · KICAD · BOM)
+                 Contraste Teenage Engineering Light (#eef0f4)
+                 =================================================== -->
+            <section class="slide slide-te" aria-label="18 Engenharia de Detalhe CAD KiCad Bambu Lab e BOM">
+                <div class="slide-pad" style="justify-content: flex-start; color:var(--te-ink);">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill" style="background:rgba(79,107,255,0.10);border-color:rgba(79,107,255,0.28);color:var(--cobalt);"><span class="pill-dot" style="background:var(--cobalt);"></span>08C · DOCUMENTAÇÃO DE ENGENHARIA &amp; APÊNDICES DO RELATÓRIO</span>
+                        <span class="brand-mini" style="color:var(--te-muted);">18 / 20</span>
+                    </header>
+
+                    <h2 class="slide-h2" style="margin-top:12px; color:var(--te-ink);">
+                        <span class="blur-word d1">Pranchas CAD, KiCad Rev. 2.0,</span>
+                        <span class="blur-word d2 serif-it" style="color:var(--cobalt);">Bambu Lab 3D e BOM.</span>
+                    </h2>
+
+                    <div class="te-doc-layout">
+                        <div class="te-doc-tabs reveal-card d2">
+                            <button class="te-doc-tab active" onclick="selectDoc('assets/cad_prancha_1.png','Apêndice A · Prancha CAD 1/3 — Chapa Base 500×500 mm, Laterais (2×) e 2º Nível (Bruno Oliveira)',this)">
+                                <div class="t-kicker">APÊNDICE A · CAD 1/3</div>
+                                <div class="t-title">Chapa Base &amp; Laterais</div>
+                                <div class="t-sub">500×500 mm, R353,55 mm (carenagem detalhada p/ V3.0)</div>
+                            </button>
+                            <button class="te-doc-tab" onclick="selectDoc('assets/fig_bambu_paralamas_composto.png','Manufatura Aditiva Bambu Lab — Para-lama 1 (196,75 g / 10h07) e Para-lama 2 (189,87 g / 10h00)',this)">
+                                <div class="t-kicker">MANUFATURA 3D · PLA</div>
+                                <div class="t-title">Para-lamas Bambu Lab</div>
+                                <div class="t-sub">Mesa PEI texturizada • Suportes em árvore</div>
+                            </button>
+                            <button class="te-doc-tab" onclick="selectDoc('assets/kicad_folha_1.png','Apêndice B · Esquemático KiCad Rev. 2.0 — Separação Potência 12V vs. Controle 5V/3,3V',this)">
+                                <div class="t-kicker">APÊNDICE B · KICAD REV 2.0</div>
+                                <div class="t-title">Esquemático Hierárquico (4 Folhas)</div>
+                                <div class="t-sub">Bateria 12V 18Ah, XF-01, XL4015, Relés K1/K2</div>
+                            </button>
+                            <button class="te-doc-tab" onclick="selectDoc('assets/bom_pagina_1.png','Apêndice C · Lista Oficial de Materiais (BOM) — 272 Fixadores Normatizados ISO/DIN',this)">
+                                <div class="t-kicker">APÊNDICE C · BOM OFICIAL</div>
+                                <div class="t-title">272 Fixadores ISO/DIN</div>
+                                <div class="t-sub">144 parafusos + 128 porcas + 2 chavetas + Loctite 243</div>
+                            </button>
+                            <button class="te-doc-tab" onclick="selectDoc('assets/fig_arquitetura_ros2_v2.png','Apêndice D · Arquitetura ROS 2 Humble v2.0 — Container ARM64 Headless + SPARK MAX USB-C + ESP32 CRC16',this)">
+                                <div class="t-kicker">APÊNDICE D · ROS 2 v2.0</div>
+                                <div class="t-title">Stack Embarcado (4 Pacotes)</div>
+                                <div class="t-sub">agv_description, hardware, brain &amp; dashboard</div>
+                            </button>
+                            <button class="te-doc-tab" onclick="selectDoc('assets/fig_perfis_aceleracao_scurve.png','Perfis de Velocidade e Curvas S-Curve com Limitação de Jerk (brain_params.yaml)',this)">
+                                <div class="t-kicker">CONTROLE · S-CURVE</div>
+                                <div class="t-title">Perfis de Aceleração (4 Modos)</div>
+                                <div class="t-sub">SUAVE_CARGA, PADRAO, TURBO e PRECISAO</div>
+                            </button>
+                        </div>
+                        <div class="te-doc-stage reveal-tilt d3" onclick="openAgvLightbox(document.getElementById('teDocImg').src, document.getElementById('teDocCap').textContent)">
+                            <img id="teDocImg" src="assets/cad_prancha_1.png" alt="Documentação Técnica ELETRON AGV" />
+                            <div class="te-doc-cap">
+                                <span id="teDocCap">Apêndice A · Prancha CAD 1/3 — Chapa Base 500×500 mm, Laterais (2×) e 2º Nível (Bruno Oliveira)</span>
+                                <span style="color:var(--cobalt); font-weight:700;">🔍 CLIQUE PARA AMPLIAR</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================
+                 SLIDE 19: SIMULADOR INTERATIVO NR-12 & TWIST_MUX
+                 =================================================== -->
+            <section class="slide" aria-label="19 Simulador Interativo NR-12 e twist_mux">
+                <div class="ambient-arc" style="bottom: -420px;"></div>
+                <div class="bg-grid-subtle"></div>
+
+                <div class="slide-pad" style="justify-content: flex-start;">
+                    <header class="top-bar reveal d1">
+                        <span class="section-pill" style="background:rgba(255,77,90,0.14);border-color:rgba(255,77,90,0.38);color:#ff8a96;"><span class="pill-dot" style="background:var(--crimson);box-shadow:0 0 12px var(--crimson);"></span>08D · DEMONSTRAÇÃO INTERATIVA NA BANCA · CONTRATO NR-12</span>
+                        <span class="brand-mini">20 / 21</span>
+                    </header>
+
+                    <h2 class="slide-h2" style="margin-top:14px;">
+                        <span class="blur-word d1">Simulador ao vivo:</span>
+                        <span class="blur-word d2 serif-it" style="color:var(--lavender);">Máquina de 6 Estados &amp; twist_mux.</span>
+                    </h2>
+
+                    <div class="nr12-grid">
+                        <div class="nr12-console reveal-card d2">
+                            <div>
+                                <div style="font-family:var(--font-mono); font-size:13px; color:var(--lavender); letter-spacing:0.1em; margin-bottom:12px;">PAINEL DE COMANDO · FRC DRIVER STATION SIMULADO</div>
+                                <div class="nr12-status-box">
+                                    <div class="nr12-led" id="nrLed"></div>
+                                    <div>
+                                        <div id="nrTitle" style="font-family:var(--font-mono); font-size:21px; font-weight:700; color:#fff;">[1] IDLE — Standby Seguro</div>
+                                        <div id="nrDesc" style="font-size:15.5px; color:var(--text-secondary); margin-top:4px; line-height:1.4;">Sistema pronto em standby aguardando comando START ou teleoperação manual.</div>
+                                    </div>
+                                </div>
+                                <div class="nr12-btn-row">
+                                    <button class="nr12-btn g" onclick="simNR12('START')">▶ START (Linha)</button>
+                                    <button class="nr12-btn y" onclick="simNR12('STOP')">⏸ STOP Remoto</button>
+                                    <button class="nr12-btn r" onclick="simNR12('ESTOP')">🛑 E-STOP (Prio 255)</button>
+                                    <button class="nr12-btn o" onclick="simNR12('RELEASE')">🔓 Soltar Cogumelo</button>
+                                    <button class="nr12-btn b" onclick="simNR12('RESET')">🔄 REARMAR ($RESET)</button>
+                                </div>
+                            </div>
+                            <div style="margin-top:20px;">
+                                <div style="font-family:var(--font-mono); font-size:13px; color:var(--lavender); letter-spacing:0.1em; margin-bottom:14px;">ARBITRAGEM IMUTÁVEL (src/agv_description/config/twist_mux.yaml)</div>
+                                <div class="mux-row"><span>/cmd_vel_emergency</span><div class="mux-track"><div id="mx255" class="mux-bar" style="width:100%; background:#ff4d5a; opacity:0.32;"></div></div><strong style="color:#ff4d5a;">255</strong></div>
+                                <div class="mux-row"><span>/cmd_vel_joy</span><div class="mux-track"><div id="mx100" class="mux-bar" style="width:42%; background:#4f6bff; opacity:0.4;"></div></div><strong style="color:#b4c2ff;">100</strong></div>
+                                <div class="mux-row"><span>/cmd_vel_line</span><div class="mux-track"><div id="mx30" class="mux-bar" style="width:18%; background:#14e390; opacity:0.4;"></div></div><strong style="color:#14e390;">30</strong></div>
+                                <div class="mux-row"><span>/cmd_vel (standby)</span><div class="mux-track"><div id="mx10" class="mux-bar" style="width:9%; background:#7d8598; opacity:0.85;"></div></div><strong style="color:#98a3c4;">10</strong></div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+                            <div class="vid-card reveal-tilt d3" style="padding:14px; background:#ffffff; cursor:zoom-in;" onclick="openAgvLightbox('assets/fig_seguranca_fsm_twistmux.png','Contrato Formal de Segurança — twist_mux e Máquina de 6 Estados NR-12')">
+                                <img src="assets/fig_seguranca_fsm_twistmux.png" alt="Diagrama FSM NR-12 e twist_mux" style="width:100%; height:345px; object-fit:contain; display:block;" />
+                            </div>
+                            <div class="vid-card reveal-card d4" style="border-left:4px solid var(--cobalt); padding:20px 24px;">
+                                <h3 style="font-size:19.5px; margin-bottom:8px;">🔒 Procedimento Obrigatório de Rearme em 5 Passos</h3>
+                                <ol style="padding-left:22px; font-size:15px; line-height:1.52; color:var(--text-secondary);">
+                                    <li><strong style="color:#fff;">Interlock Mecânico:</strong> verificar a área e girar/destravar fisicamente o botão cogumelo.</li>
+                                    <li><strong style="color:#fff;">Verificação Elétrica:</strong> ESP32 confirma <code>GPIO 33</code> seguro e envia estado <code>4</code> (<code>PENDING_RESET</code>).</li>
+                                    <li><strong style="color:#fff;">Comando Consciente:</strong> operador clica em <em>REARMAR</em> (<code>/agv/reset_emergency</code>).</li>
+                                    <li><strong style="color:#fff;">Handshake v=0:</strong> RPi valida velocidade zero e envia <code>$RESET,&lt;seq&gt;*CRC</code> → <code>$ACK_RESET,1</code>.</li>
+                                    <li><strong style="color:#fff;">Retorno Seguro:</strong> sistema entra em <code>IDLE</code> — o robô <strong>nunca arranca sozinho</strong>!</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section class="slide" aria-label="16 Encerramento e Proposta Comercial">
                 <div class="ambient-arc" style="top: -280px;"></div>
                 <div class="floor-grid-3d"></div>
@@ -5337,7 +5794,7 @@
                 <div class="slide-pad">
                     <header class="top-bar reveal d1">
                         <span class="section-pill"><span class="pill-dot"></span>09 · NOSSA PROPOSTA</span>
-                        <span class="brand-mini">17 / 17</span>
+                        <span class="brand-mini">21 / 21</span>
                     </header>
 
                     <div class="closing-grid">
@@ -5376,7 +5833,7 @@
                                 <small>EQUIPE ELETRON &amp; CONTATO</small>
                                 <p style="font-size:17px;">
                                     João Pedro de Campos da Silva · Bruno de Souza de Oliveira<br>
-                                    Gustavo Pereira Cesário de Carvalho · Caike
+                                    Gustavo Pereira Cezário de Carvalho · Kaique Henrique Farias Sousa
                                 </p>
                                 <p style="font-family:var(--font-mono);font-size:15px;color:var(--lavender);margin-top:8px;">
                                     contato@eletron-agv.com.br
@@ -5394,10 +5851,16 @@
     <nav class="deck-controls" aria-label="Navegação de slides">
         <button class="nav-btn" id="prevBtn" aria-label="Slide anterior">←</button>
         <div class="dots-wrap" id="dotsWrap"></div>
-        <span id="slideCounter">01 / 16</span>
+        <span id="slideCounter">01 / 20</span>
         <button class="nav-btn" id="nextBtn" aria-label="Próximo slide">→</button>
         <button class="nav-btn" id="fsBtn" aria-label="Tela cheia" title="Tela cheia (F)">⛶</button>
     </nav>
+
+    <div class="agv-lightbox" id="agvLightbox" onclick="closeAgvLightbox()">
+        <img id="agvLightboxImg" src="" alt="Ampliação" />
+        <div class="agv-lightbox-cap" id="agvLightboxCap"></div>
+    </div>
+
 
     <script>
         /* ===========================================
@@ -6408,6 +6871,146 @@
                 editor.toggleEditMode();
             }
         });
+    
+        /* ===========================================
+           EXTENSÃO SENAI: VÍDEO, GALERIA REAL, DOCS & NR-12
+           =========================================== */
+        function toggleLabVideo() {
+            const v = document.getElementById('agvLabVideo');
+            const b = document.getElementById('vidPlayBtn');
+            if (!v) return;
+            if (v.paused) { v.play().catch(()=>{}); b.textContent = '⏸ Pausar'; }
+            else { v.pause(); b.textContent = '▶ Reproduzir'; }
+        }
+        function toggleLabMute() {
+            const v = document.getElementById('agvLabVideo');
+            const b = document.getElementById('vidMuteBtn');
+            if (!v) return;
+            v.muted = !v.muted;
+            b.textContent = v.muted ? '🔇 Som' : '🔊 Mudo';
+        }
+        function restartLabVideo() {
+            const v = document.getElementById('agvLabVideo');
+            const b = document.getElementById('vidPlayBtn');
+            if (!v) return;
+            v.currentTime = 0;
+            v.play().catch(()=>{});
+            if (b) b.textContent = '⏸ Pausar';
+        }
+        function pickRealPhoto(src, cap, btn) {
+            const img = document.getElementById('realGalImg');
+            const c = document.getElementById('realGalCap');
+            if (img) img.src = src;
+            if (c) c.textContent = cap;
+            if (btn && btn.parentElement) {
+                btn.parentElement.querySelectorAll('.g-thumb').forEach(el => el.classList.remove('active'));
+                btn.classList.add('active');
+            }
+        }
+        function selectDoc(src, cap, btn) {
+            const img = document.getElementById('teDocImg');
+            const c = document.getElementById('teDocCap');
+            if (img) img.src = src;
+            if (c) c.textContent = cap;
+            if (btn && btn.parentElement) {
+                btn.parentElement.querySelectorAll('.te-doc-tab').forEach(el => el.classList.remove('active'));
+                btn.classList.add('active');
+            }
+        }
+        function openAgvLightbox(src, cap) {
+            const lb = document.getElementById('agvLightbox');
+            document.getElementById('agvLightboxImg').src = src;
+            document.getElementById('agvLightboxCap').textContent = cap || '';
+            lb.classList.add('open');
+        }
+        function closeAgvLightbox() {
+            document.getElementById('agvLightbox').classList.remove('open');
+        }
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAgvLightbox();
+        });
+
+        let __nrState = 'IDLE';
+        function simNR12(act) {
+            const led = document.getElementById('nrLed');
+            const title = document.getElementById('nrTitle');
+            const desc = document.getElementById('nrDesc');
+            const bars = {
+                255: document.getElementById('mx255'),
+                100: document.getElementById('mx100'),
+                30: document.getElementById('mx30'),
+                10: document.getElementById('mx10'),
+            };
+            Object.values(bars).forEach(b => { if (b) b.style.opacity = '0.28'; });
+            led.classList.remove('blink');
+
+            if (act === 'ESTOP') {
+                __nrState = 'ESTOP';
+                led.style.background = '#ff4d5a'; led.style.boxShadow = '0 0 24px #ff4d5a'; led.classList.add('blink');
+                title.textContent = '[5] HARDWARE_ESTOP_ACTIVE — Corte Imediato!';
+                desc.textContent = 'Prioridade 255 ativa: Heartbeat dos SPARK MAX suspenso, motores em Brake (0 RPM) e Relé K2 (LED) piscando.';
+                bars[255].style.opacity = '1';
+            } else if (act === 'RELEASE') {
+                if (__nrState === 'ESTOP') {
+                    __nrState = 'RECOV';
+                    led.style.background = '#f5a623'; led.style.boxShadow = '0 0 22px #f5a623';
+                    title.textContent = '[6] RECOVERY_PENDING — Aguardando $RESET';
+                    desc.textContent = 'Cogumelo destravado (GPIO 33 HIGH). ESP32 reporta estado 4. Clique em REARMAR para concluir os passos 3–5.';
+                    bars[255].style.opacity = '0.85';
+                } else {
+                    desc.textContent = 'O botão de emergência não está acionado no momento.';
+                }
+            } else if (act === 'RESET') {
+                if (__nrState === 'ESTOP') {
+                    desc.textContent = 'BLOQUEADO (NR-12): primeiro solte fisicamente o botão cogumelo antes de enviar $RESET!';
+                    led.classList.add('blink');
+                    bars[255].style.opacity = '1';
+                } else {
+                    __nrState = 'IDLE';
+                    led.style.background = '#4f6bff'; led.style.boxShadow = '0 0 22px #4f6bff';
+                    title.textContent = '[1] IDLE — Rearmado ($ACK_RESET,1)';
+                    desc.textContent = 'Handshake de velocidade zero concluído via /agv/reset_emergency. Robô seguro em standby.';
+                    bars[10].style.opacity = '0.9';
+                }
+            } else if (act === 'START') {
+                if (__nrState === 'ESTOP' || __nrState === 'RECOV') {
+                    desc.textContent = 'BLOQUEADO: é impossível iniciar movimento enquanto E-Stop / Recovery estiver ativo.';
+                    bars[255].style.opacity = '1';
+                } else {
+                    __nrState = 'MOVE';
+                    led.style.background = '#14e390'; led.style.boxShadow = '0 0 22px #14e390';
+                    title.textContent = '[2] EM_MOVIMENTO — PID + Curva S Ativa';
+                    desc.textContent = 'Publicando em /cmd_vel_line (Prioridade 30). Joystick (100) ou E-Stop (255) têm soberania imediata.';
+                    bars[30].style.opacity = '1';
+                }
+            } else if (act === 'STOP') {
+                if (__nrState === 'MOVE') {
+                    __nrState = 'STOP';
+                    led.style.background = '#f5a623'; led.style.boxShadow = '0 0 22px #f5a623'; led.classList.add('blink');
+                    title.textContent = '[3→4] REMOTE_STOP → STOP_CONFIRMED';
+                    desc.textContent = 'Desaceleração suave por rampa S-Curve até |v| ≤ 0,005 m/s por 150 ms. Robô imobilizado.';
+                    bars[10].style.opacity = '0.85';
+                } else {
+                    desc.textContent = 'O AGV já se encontra parado em condição segura.';
+                }
+            }
+        }
+
+        const __prevOnSlideChange = window.__onSlideChange;
+        window.__onSlideChange = function(idx) {
+            if (typeof __prevOnSlideChange === 'function') __prevOnSlideChange(idx);
+            const v = document.getElementById('agvLabVideo');
+            const b = document.getElementById('vidPlayBtn');
+            if (v) {
+                if (idx === 15) {
+                    v.play().catch(()=>{});
+                    if (b) b.textContent = '⏸ Pausar';
+                } else {
+                    v.pause();
+                }
+            }
+        };
+
     </script>
 </body>
 </html>
