@@ -5436,7 +5436,7 @@
                             <div class="devflow-logos">
                                 <div class="devflow-ltile" style="flex-direction:column;text-align:center;padding:14px 8px;gap:8px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="#00ADEF"><path d="M2 4.5l9-1.3v8.3H2V4.5zm10-1.4L22 1.6v9.9H12V3.1zM2 12.5h9v8.3l-9-1.3v-7zm10 0h10v9.9l-10-1.5v-8.4z"/></svg><div><strong>Windows 10</strong><small>Host local</small></div></div>
                                 <div class="devflow-ltile" style="flex-direction:column;text-align:center;padding:14px 8px;gap:8px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M17.5 2L7.8 10.9 3.6 7.7 2 8.7v6.6l1.6 1 4.2-3.2L17.5 22l4.5-2.1V4.1L17.5 2zm0 4.9v10.2l-5.7-5.1 5.7-5.1z" fill="#23A9F2"/></svg><div><strong>VS Code</strong><small>Editor</small></div></div>
-                                <div class="devflow-ltile" style="flex-direction:column;text-align:center;padding:14px 8px;gap:8px;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#E95420" stroke-width="2.2"/><circle cx="12" cy="4.2" r="2" fill="#E95420"/><circle cx="5.2" cy="16" r="2" fill="#E95420"/><circle cx="18.8" cy="16" r="2" fill="#E95420"/></svg><div><strong>WSL2 Ubuntu</strong><small>24.04 LTS</small></div></div>
+                                <div class="devflow-ltile" style="flex-direction:column;text-align:center;padding:14px 8px;gap:8px;"><img src="assets/logo_ubuntu.png" alt="Ubuntu" style="width:46px;height:46px;object-fit:contain;"><div><strong>WSL2 Ubuntu</strong><small>24.04 LTS</small></div></div>
                             </div>
 
                             <div class="devflow-card" style="text-align:center;padding:14px 16px;">
@@ -5453,15 +5453,21 @@
                                     <div style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:13px;color:#9fb2ff;"><svg width="34" height="34" viewBox="0 0 24 24" fill="#9fb2ff"><circle cx="6" cy="6" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg><span>ROS 2</span></div>
                                 </div>
                                 <div class="devflow-simpair">
-                                    <div class="devflow-simtile" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;">
-                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F5811E" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><polyline points="3 7 12 12 21 7"/><line x1="12" y1="12" x2="12" y2="22"/></svg>
-                                        <strong>Gazebo</strong>
-                                        <p>Física 3D e sensores</p>
+                                    <div class="devflow-simtile" style="position:relative;overflow:hidden;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:14px 16px;">
+                                        <img src="assets/gazebo_sim.png" alt="Gazebo Simulação" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.48;">
+                                        <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(7,9,16,0.22) 0%, rgba(7,9,16,0.88) 100%);"></div>
+                                        <div style="position:relative;z-index:2;">
+                                            <strong style="font-size:18px;color:#fff;">Gazebo</strong>
+                                            <p style="margin-top:2px;color:#dbe4ff;">Física 3D e sensores</p>
+                                        </div>
                                     </div>
-                                    <div class="devflow-simtile" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;">
-                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#14e390" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-                                        <strong>RViz 2</strong>
-                                        <p>Câmera e tópicos</p>
+                                    <div class="devflow-simtile" style="position:relative;overflow:hidden;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:14px 16px;">
+                                        <img src="assets/rviz2_sim.png" alt="RViz 2 Visualização" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.45;">
+                                        <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(7,9,16,0.22) 0%, rgba(7,9,16,0.88) 100%);"></div>
+                                        <div style="position:relative;z-index:2;">
+                                            <strong style="font-size:18px;color:#fff;">RViz 2</strong>
+                                            <p style="margin-top:2px;color:#c7fae5;">Câmera e tópicos</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -5523,7 +5529,7 @@
 
                             <div class="devflow-card" style="border-color:rgba(20,227,144,0.34);text-align:center;padding:16px;">
                                 <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-                                    <svg width="44" height="50" viewBox="0 0 24 28" fill="none"><path d="M12 6c-2-3-5.5-3.5-7-2s-.5 4 2.5 5c1-.5 3-.5 4.5-3zm0 0c2-3 5.5-3.5 7-2s.5 4-2.5 5c-1-.5-3-.5-4.5-3z" fill="#6CC04A"/><circle cx="12" cy="14" r="7.5" fill="#C51A4A"/><circle cx="9.2" cy="11.8" r="1.7" fill="#fff" fill-opacity="0.28"/><circle cx="14.8" cy="11.8" r="1.7" fill="#fff" fill-opacity="0.28"/><circle cx="12" cy="15.2" r="1.8" fill="#fff" fill-opacity="0.28"/><circle cx="8.8" cy="17.2" r="1.5" fill="#fff" fill-opacity="0.28"/><circle cx="15.2" cy="17.2" r="1.5" fill="#fff" fill-opacity="0.28"/></svg>
+                                    <img src="assets/logo_raspberry.png" alt="Raspberry Pi" style="width:46px;height:52px;object-fit:contain;">
                                     <h4>Raspberry Pi 4B · Docker Produção</h4>
                                     <p>Container ROS 2 enxuto, sem simulação, atualizado via SSH.</p>
                                 </div>
